@@ -101,6 +101,20 @@ struct MenuListRow<Leading: View, Title: View, Trailing: View>: View {
     }
 }
 
+struct DeviceMenuList<Item: Identifiable, Row: View>: View {
+    let items: [Item]
+    let rowHeight: CGFloat
+    let cap: CGFloat
+    @ViewBuilder let row: (Item) -> Row
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 2) { ForEach(items, content: row) }
+                .padding(.horizontal, 8)
+        }.frame(height: menuListHeight(count: items.count, rowHeight: rowHeight, cap: cap))
+    }
+}
+
 /// Height for a capped menu list: one row per item, never above `cap`.
 func menuListHeight(count: Int, rowHeight: CGFloat, cap: CGFloat) -> CGFloat {
     min(CGFloat(max(1, count)) * rowHeight, cap)

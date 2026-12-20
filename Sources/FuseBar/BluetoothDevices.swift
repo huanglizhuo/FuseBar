@@ -67,10 +67,10 @@ struct SystemBluetoothDeviceClient: BluetoothDeviceControlling {
         let aliases = BluetoothDeviceNames.shared.resolve(addresses: paired.compactMap(\.addressString), outputs: outputs ?? AudioDevice.outputs())
         return paired.compactMap { device in
             guard let address = device.addressString else { return nil }
-            let name = BluetoothDeviceNames.addressKey(address).flatMap { aliases[$0] } ?? device.name ?? L("蓝牙设备")
-            return PairedBluetoothDevice(id: address, name: name, connected: device.isConnected(),
+            let alias = BluetoothDeviceNames.addressKey(address).flatMap { aliases[$0] }
+            return PairedBluetoothDevice(id: address, name: alias ?? device.name ?? L("蓝牙设备"), connected: device.isConnected(),
                                          symbol: BluetoothPanelStore.symbol(major: device.deviceClassMajor, minor: device.deviceClassMinor),
-                                         isAudioDevice: device.deviceClassMajor == 4 || BluetoothDeviceNames.addressKey(address).flatMap { aliases[$0] } != nil)
+                                         isAudioDevice: device.deviceClassMajor == 4 || alias != nil)
         }.sorted {
             if $0.connected != $1.connected { return $0.connected }
             return nameIsBefore($0.name, $1.name)

@@ -24,6 +24,15 @@ targets:
         explicitFileType: folder.iconcomposer.icon
       - path: Sources/FuseBar/Assets.xcassets
         buildPhase: resources
+    # Only fusebar://awake/stop is handled (AwakeRemote); there is deliberately no start URL.
+    info:
+      path: Sources/FuseBar/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleURLTypes:
+          - CFBundleURLName: com.clothpath.fusebar
+            CFBundleURLSchemes: [fusebar]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.clothpath.fusebar
@@ -37,8 +46,8 @@ targets:
         INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: 'FuseBar shows paired Bluetooth devices and connects or disconnects them when you choose. Device names and status stay on your Mac.'
         INFOPLIST_KEY_NSLocationUsageDescription: 'FuseBar uses location permission to show your connected Wi-Fi name and list nearby networks when you open the Wi-Fi panel. Access is optional. FuseBar does not read your geographic location or upload network names.'
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: 'FuseBar uses location permission to show your connected Wi-Fi name and list nearby networks when you open the Wi-Fi panel. Access is optional. FuseBar does not read your geographic location or upload network names.'
-        MARKETING_VERSION: '1.5.1'
-        CURRENT_PROJECT_VERSION: '12'
+        MARKETING_VERSION: '1.6.0'
+        CURRENT_PROJECT_VERSION: '13'
   FuseBarTests:
     type: bundle.unit-test
     platform: macOS

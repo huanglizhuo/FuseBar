@@ -188,9 +188,7 @@ struct OrbMorphHero: View {
                 // The timeline keeps ticking after the duration but the scene then
                 // renders only the static landed orb; the guide page is short-lived.
                 TimelineView(.animation) { context in
-                    OrbMorphScene(time: context.date.timeIntervalSince(start),
-                                  layout: OrbMorphLayout.layout(in: proxy.size),
-                                  snapshot: snapshot, preferences: preferences)
+                    scene(time: context.date.timeIntervalSince(start), layout: .layout(in: proxy.size))
                 }
             }
         }
@@ -207,20 +205,12 @@ struct OrbMorphHero: View {
     private var orb: some View {
         OrbView(snapshot: snapshot, preferences: preferences, batteryRingTint: true).frame(width: OrbMorphChoreography.orbSide, height: OrbMorphChoreography.orbSide)
     }
-}
 
-/// One frame of the convergence; renders the real OrbView once fully crossfaded.
-private struct OrbMorphScene: View {
-    let time: TimeInterval
-    let layout: OrbMorphLayout
-    let snapshot: StatusSnapshot
-    let preferences: IndicatorPreferences
-
-    var body: some View {
+    private func scene(time: TimeInterval, layout: OrbMorphLayout) -> some View {
         let pose = OrbMorphPose(time: time, layout: layout, snapshot: snapshot, preferences: preferences)
         return ZStack {
             if pose.crossfade < 1 {
-                OrbMorphCanvas(pose: pose, layout: layout, snapshot: snapshot)
+                OrbMorphCanvas(pose: pose, layout: layout)
                     .opacity(1 - pose.crossfade)
             }
             if pose.crossfade > 0 {
@@ -229,21 +219,16 @@ private struct OrbMorphScene: View {
         }
     }
 
-    private var orb: some View {
-        OrbView(snapshot: snapshot, preferences: preferences, batteryRingTint: true)
-            .frame(width: OrbMorphChoreography.orbSide, height: OrbMorphChoreography.orbSide)
-    }
 }
 
 private struct OrbMorphCanvas: View {
     let pose: OrbMorphPose
     let layout: OrbMorphLayout
-    let snapshot: StatusSnapshot
 
     var body: some View {
         ZStack {
-            track
-            valueArc
+            ring(fraction: 1, color: .primary.opacity(pose.trackOpacity))
+            ring(fraction: pose.valueTrim, color: .primary)
             ForEach(pose.dots.indices, id: \.self) { index in
                 Circle()
                     .fill(Color.primary.opacity(pose.dots[index].opacity))
@@ -257,17 +242,7 @@ private struct OrbMorphCanvas: View {
         }
     }
 
-    private var track: some View {
-        ring(fraction: 1).stroke(Color.primary.opacity(pose.trackOpacity),
-                                 style: StrokeStyle(lineWidth: layout.ringLineWidth, lineCap: .round))
-    }
-
-    private var valueArc: some View {
-        ring(fraction: pose.valueTrim).stroke(Color.primary,
-                                              style: StrokeStyle(lineWidth: layout.ringLineWidth, lineCap: .round))
-    }
-
-    private func ring(fraction: Double) -> Path {
+    private func ring(fraction: Double, color: Color) -> some View {
         var path = Path()
         // One subpath per arc; a shared subpath would bridge the top opening with a line.
         for range in OrbGeometry.arcs(fraction, opened: pose.opened) {
@@ -275,7 +250,7 @@ private struct OrbMorphCanvas: View {
                                           startAngle: .degrees(range.lowerBound), endAngle: .degrees(range.upperBound),
                                           clockwise: false) })
         }
-        return path
+        return path.stroke(color, style: StrokeStyle(lineWidth: layout.ringLineWidth, lineCap: .round))
     }
 
     private func glyph(_ name: String, _ glyph: OrbMorphPose.Glyph) -> some View {

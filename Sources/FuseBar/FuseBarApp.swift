@@ -35,6 +35,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
     private var localEventMonitor: Any?
     private var previousApplication: NSRunningApplication?
     private var deactivateObserver: NSObjectProtocol?
+    private var activateObserver: NSObjectProtocol?
+    /// The app a grid switch just asked to activate; its takeover of focus is not a dismissal.
+    private var gridSwitch: (id: String, until: Date)?
     private var settingsWindow: NSWindow?
     let searchKeys = SearchKeys()
     /// Injectable for tests; production samples live workspace and window state.
@@ -43,8 +46,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
             frontmostBundleID: NSWorkspace.shared.frontmostApplication?.bundleIdentifier,
             onScreenOwnerNames: AppDelegate.onScreenWindowOwnerNames())
     }
+    /// Injectable for tests; production reads the live frontmost application.
+    var frontmostBundleID: () -> String? = { NSWorkspace.shared.frontmostApplication?.bundleIdentifier }
     /// Injectable for tests; production reads the store's pending CoreLocation request.
     var isLocationPermissionInFlight: () -> Bool = { false }
+
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        NSAppleEventManager.shared().setEventHandler(self, andSelector: #selector(handleURL(_:reply:)),
+                                                     forEventClass: AEEventClass(kInternetEventClass), andEventID: AEEventID(kAEGetURL))
+    }
+
+    /// fusebar://awake/stop is the only URL FuseBar acts on; see KeepAwake.isRemoteStop.
+    @objc private func handleURL(_ event: NSAppleEventDescriptor, reply: NSAppleEventDescriptor) {
+        guard let text = event.paramDescriptor(forKeyword: keyDirectObject)?.stringValue, let url = URL(string: text),
+              KeepAwake.isRemoteStop(url) else { return }
+        store?.keepAwake.stop(.remoteStop)
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
@@ -62,6 +79,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
                   (NSApp.keyWindow?.firstResponder as? RecordingButton)?.recording != true else { return }
             self?.togglePanel(focusSearch: true)
         }
+        GlobalShortcut.shared.onSwitchKey = { [weak self] id in self?.handleSwitchKey(id) }
         GlobalShortcut.shared.start()
         let item = NSStatusBar.system.statusItem(withLength: 28)
         self.item = item
@@ -149,9 +167,46 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
                 // A permission alert taking key focus looks like a resignation but is
                 // the same consent flow; keep the menus up until it is answered.
                 guard self?.isPermissionAlertShowing() != true else { return }
+                // Our own grid switch hands focus to the chosen app: the menu stays up behind it.
+                if self?.isGridSwitchDeactivation() == true { self?.syncEscapeKey(); return }
                 self?.closeAllMenus()
             }
         }
+        activateObserver = NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification,
+                                                                  object: NSApp, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.syncEscapeKey() }
+        }
+        GlobalShortcut.shared.setSwitchKeys(true)
+        syncEscapeKey()
+    }
+
+    /// Esc is a global hot key only while the menu is open behind another app; while FuseBar
+    /// is active the local key monitor owns it. A permission alert in front keeps its own Esc.
+    private func syncEscapeKey() {
+        GlobalShortcut.shared.setEscapeKey(outsideClickMonitor != nil && !NSApp.isActive && !isPermissionAlertShowing())
+    }
+
+    func noteGridSwitch(to id: String) { gridSwitch = (id, Date().addingTimeInterval(2)) }
+
+    /// True when this deactivation is the one our grid switch just caused.
+    func isGridSwitchDeactivation() -> Bool {
+        guard let gridSwitch, gridSwitch.until > Date() else { return false }
+        return frontmostBundleID() == gridSwitch.id
+    }
+
+    /// ⌘1–9 / Esc hot keys delivered while the menu is open (see GlobalShortcut.onSwitchKey).
+    func handleSwitchKey(_ id: Int) {
+        guard !SystemPanelPresentation.shared.isPresenting, NSApp.modalWindow == nil else { return }
+        if id == GlobalShortcut.escapeKeyID { closeAllMenus() } else { searchKeys.activateSlot?(id - 1) }
+    }
+
+    /// Running-apps grid: activate the app and keep the menu open for the next switch.
+    func switchApplication(_ app: ShelfApplication) {
+        guard let url = app.url else { return }
+        noteGridSwitch(to: app.id)
+        // From the hot key FuseBar is not active; a direct activation is what works from there.
+        NSRunningApplication.runningApplications(withBundleIdentifier: app.id).first?.activate(options: [])
+        openApplication(url, title: app.name, keepMenuOpen: true)
     }
 
     /// CoreLocation's consent alert is owned by this process, unlike the Bluetooth
@@ -247,6 +302,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
 
     private func removeDismissalMonitors() {
         searchKeys.commandHeld = false
+        GlobalShortcut.shared.setSwitchKeys(false)
+        GlobalShortcut.shared.setEscapeKey(false)
+        if let activate = activateObserver { NotificationCenter.default.removeObserver(activate) }
+        activateObserver = nil
+        gridSwitch = nil
         let outside = outsideClickMonitor
         let local = localEventMonitor
         let deactivate = deactivateObserver
@@ -318,6 +378,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
             self?.openApplication(url, title: url.deletingPathExtension().lastPathComponent)
         }, onOpenSettings: { [weak self] tab in
             self?.showSettings(tab)
+        }, onSwitchApplication: { [weak self] app in
+            self?.switchApplication(app)
         }, searchKeys: searchKeys))
     }
 
@@ -401,8 +463,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         openApplication(url, title: action.title)
     }
 
-    private func openApplication(_ url: URL, title: String) {
-        closeAllMenus()
+    private func openApplication(_ url: URL, title: String, keepMenuOpen: Bool = false) {
+        if !keepMenuOpen { closeAllMenus() }
         Task { @MainActor [weak self] in
             let scoped = url.startAccessingSecurityScopedResource()
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }

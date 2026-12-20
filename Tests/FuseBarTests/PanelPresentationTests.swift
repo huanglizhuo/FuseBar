@@ -56,6 +56,37 @@ final class PanelPresentationTests: XCTestCase {
         XCTAssertEqual(popover.closeRequests, 1, "Normal outside dismissal resumes once the alert is answered")
     }
 
+    @MainActor func testGridSwitchDeactivationKeepsMenusOpenButOtherDeactivationCloses() {
+        let popover = TrackingPopover()
+        let delegate = AppDelegate(popover: popover)
+        delegate.installDismissalMonitors()
+        defer { delegate.popoverDidClose(Notification(name: NSPopover.didCloseNotification)) }
+        delegate.isPermissionAlertShowing = { false }
+        delegate.noteGridSwitch(to: "test.target")
+        delegate.frontmostBundleID = { "test.other" }
+        NotificationCenter.default.post(name: NSApplication.didResignActiveNotification, object: NSApp)
+        XCTAssertEqual(popover.closeRequests, 1, "Losing focus to an app the grid did not pick still dismisses")
+        delegate.installDismissalMonitors()
+        delegate.noteGridSwitch(to: "test.target")
+        delegate.frontmostBundleID = { "test.target" }
+        NotificationCenter.default.post(name: NSApplication.didResignActiveNotification, object: NSApp)
+        XCTAssertEqual(popover.closeRequests, 1, "Focus handed to the app the grid just activated keeps the menu open")
+    }
+
+    @MainActor func testSwitchHotKeysActivateGridSlotsAndEscCloses() {
+        let popover = TrackingPopover()
+        let delegate = AppDelegate(popover: popover)
+        var slots: [Int] = []
+        delegate.searchKeys.activateSlot = { slots.append($0) }
+        delegate.handleSwitchKey(1)
+        delegate.handleSwitchKey(9)
+        XCTAssertEqual(slots, [0, 8], "Hot key ids 1...9 are grid slots 0...8")
+        XCTAssertEqual(popover.closeRequests, 0)
+        delegate.handleSwitchKey(GlobalShortcut.escapeKeyID)
+        XCTAssertEqual(popover.closeRequests, 1)
+        XCTAssertEqual(slots.count, 2, "Esc is not a slot")
+    }
+
     @MainActor func testLocationConsentClickInOwnAlertWindowKeepsMenusOpen() {
         let popover = TrackingPopover()
         let delegate = AppDelegate(popover: popover)

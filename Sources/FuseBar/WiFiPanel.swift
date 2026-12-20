@@ -7,15 +7,15 @@ struct NearbyNetwork: Identifiable, Equatable {
     let name: String
     let signal: Int
     let security: Security
-    let connected: Bool
+    var connected: Bool
     var signalFraction: Double { Double(WiFiStatus.bars(forRSSI: signal)) / 3 }
 
     static func ordered(_ networks: [NearbyNetwork]) -> [NearbyNetwork] {
         // Merge access points only when both SSID bytes and security class agree.
         let strongest: [NearbyNetwork] = Dictionary(grouping: networks, by: \.id).values.compactMap { group in
-            guard let best = group.max(by: { $0.signal < $1.signal }) else { return nil }
-            return NearbyNetwork(id: best.id, name: best.name, signal: best.signal, security: best.security,
-                                 connected: group.contains(where: \.connected))
+            guard var best = group.max(by: { $0.signal < $1.signal }) else { return nil }
+            best.connected = group.contains(where: \.connected)
+            return best
         }
         return strongest.sorted {
             if $0.connected != $1.connected { return $0.connected }
@@ -88,6 +88,13 @@ final class WiFiPanelStore: ObservableObject {
         return .system
     }
 
+    private func beginOperation() -> Int {
+        busy = true
+        generation += 1
+        failed = false
+        return generation
+    }
+
     func scan(access: NetworkNameAccess) {
         guard !busy else { return }
         // Use the long-lived manager in StatusStore. A newly created manager can
@@ -97,10 +104,7 @@ final class WiFiPanelStore: ObservableObject {
             message = L("请先允许定位读取网络名称，再点击扫描。不会读取设备位置。")
             return
         }
-        busy = true
-        generation += 1
-        failed = false
-        let revision = generation
+        let revision = beginOperation()
         message = L("正在扫描附近网络…")
         worker.async { [weak self] in
             guard let self else { return }
@@ -146,11 +150,8 @@ final class WiFiPanelStore: ObservableObject {
 
     func connect(_ network: NearbyNetwork, password: String, access: NetworkNameAccess, completed: @escaping @MainActor (Bool) -> Void) {
         guard !busy, access == .allowed, !network.connected, network.security != .system else { return }
-        busy = true
-        generation += 1
-        failed = false
+        let revision = beginOperation()
         connectingID = network.id
-        let revision = generation
         message = L("正在连接…")
         worker.async { [weak self] in
             guard let self else { return }
@@ -169,16 +170,19 @@ final class WiFiPanelStore: ObservableObject {
                 guard self.generation == revision else { return }
                 self.message = connected ? "" : message
                 self.failed = !connected
-                self.networks = self.networks.map {
-                    NearbyNetwork(id: $0.id, name: $0.name, signal: $0.signal, security: $0.security,
-                                  connected: connected && $0.id == network.id)
-                }
+                self.markConnected { connected && $0 == network.id }
                 self.connectingID = nil
                 self.busy = false
                 self.reconcileConnection()
                 completed(connected)
             }
         }
+    }
+
+    private func markConnected(_ matches: (String) -> Bool) {
+        var updated = networks
+        for index in updated.indices { updated[index].connected = matches(updated[index].id) }
+        networks = updated
     }
 
     /// Refresh association markers without scanning or discarding the user's list.
@@ -197,20 +201,14 @@ final class WiFiPanelStore: ObservableObject {
             })
             Task { @MainActor in
                 guard self.generation == revision, !self.busy else { return }
-                self.networks = self.networks.map {
-                    NearbyNetwork(id: $0.id, name: $0.name, signal: $0.signal, security: $0.security,
-                                  connected: connectedIDs.contains($0.id))
-                }
+                self.markConnected(connectedIDs.contains)
             }
         }
     }
 
     func setPower(_ enabled: Bool, completed: @escaping @MainActor () -> Void) {
         guard !busy else { return }
-        busy = true
-        generation += 1
-        failed = false
-        let revision = generation
+        let revision = beginOperation()
         worker.async { [weak self, writePower] in
             let message: String
             var confirmed = false
@@ -251,7 +249,6 @@ struct WiFiPanel: View {
     private var wifi: WiFiStatus { store.snapshot.wifi }
     private var powered: Bool { wifi.connection == .connected || wifi.connection == .disconnected }
     private var allowed: Bool { preview || store.networkNameAccess == .allowed }
-    private var others: [NearbyNetwork] { controller.networks.filter { !$0.connected } }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -339,32 +336,31 @@ struct WiFiPanel: View {
                     controller.scan(access: store.networkNameAccess)
                 }
             }.padding(.horizontal, 16)
-            if expanded && !others.isEmpty {
-                ScrollView {
-                    VStack(spacing: 2) {
-                        ForEach(others) { network in
-                            MenuListRow(action: {
-                                            if network.security == .system { SettingsDestination.wifi.open() }
-                                            else { password = ""; selected = network; passwordFocused = true }
-                                        },
-                                selected: selected?.id == network.id,
-                                disabled: controller.busy,
-                                verticalPadding: 9,
-                                leading: {
-                                    Image(systemName: "wifi", variableValue: network.signalFraction)
-                                        .font(.system(size: 15)).frame(width: 30)
-                                },
-                                title: { Text(network.name).font(.system(size: 13)).lineLimit(1) },
-                                trailing: {
-                                    if controller.connectingID == network.id { ProgressView().controlSize(.small) }
-                                    else if network.security == .system { Image(systemName: "arrow.up.forward").font(.caption) }
-                                    if network.security != .open { Image(systemName: "lock.fill").font(.system(size: 10)).foregroundStyle(.secondary) }
-                                })
-                                .help(network.name)
-                                .accessibilityValue(network.security == .open ? L("此网络未加密。") : network.security == .system ? L("企业或其他认证 · 系统设置") : L("需要密码"))
-                        }
-                    }.padding(.horizontal, 8)
-                }.frame(height: menuListHeight(count: others.count, rowHeight: 38, cap: selected == nil ? 228 : 114))
+            if expanded {
+                let others = controller.networks.filter { !$0.connected }
+                if !others.isEmpty {
+                    DeviceMenuList(items: others, rowHeight: 38, cap: selected == nil ? 228 : 114) { network in
+                        MenuListRow(action: {
+                                        if network.security == .system { SettingsDestination.wifi.open() }
+                                        else { password = ""; selected = network; passwordFocused = true }
+                                    },
+                            selected: selected?.id == network.id,
+                            disabled: controller.busy,
+                            verticalPadding: 9,
+                            leading: {
+                                Image(systemName: "wifi", variableValue: network.signalFraction)
+                                    .font(.system(size: 15)).frame(width: 30)
+                            },
+                            title: { Text(network.name).font(.system(size: 13)).lineLimit(1) },
+                            trailing: {
+                                if controller.connectingID == network.id { ProgressView().controlSize(.small) }
+                                else if network.security == .system { Image(systemName: "arrow.up.forward").font(.caption) }
+                                if network.security != .open { Image(systemName: "lock.fill").font(.system(size: 10)).foregroundStyle(.secondary) }
+                            })
+                            .help(network.name)
+                            .accessibilityValue(network.security == .open ? L("此网络未加密。") : network.security == .system ? L("企业或其他认证 · 系统设置") : L("需要密码"))
+                    }
+                }
             }
         }
     }

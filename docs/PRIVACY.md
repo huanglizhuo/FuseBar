@@ -14,6 +14,10 @@ FuseBar displays your running applications; it does not keep pinned or favorite 
 
 You can revoke permissions in System Settings and disable launch at login in the app or macOS settings. FuseBar does not automatically hide other menu bar icons.
 
+## Keep Awake
+
+Keep Awake only holds a standard macOS idle-sleep assertion while a session runs. It installs no helper, changes no system settings, and keeps its choices (duration) in local preferences. The `fusebar://awake/stop` link can only stop a session; no link can start one.
+
 ## External links and support
 
 Opening support, privacy, or release links launches your browser; FuseBar does not check for updates in the background. GitHub and Apple operate their own services under their own privacy policies. If you contact support or post a GitHub issue, information you voluntarily provide is used to respond to your request. GitHub issues are public; do not include passwords or sensitive personal information.

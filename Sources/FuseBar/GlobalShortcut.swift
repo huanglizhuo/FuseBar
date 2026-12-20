@@ -42,6 +42,13 @@ final class GlobalShortcut: ObservableObject {
     @Published private(set) var error: String?
     @Published private(set) var active = false
     var onInvoke: (() -> Void)?
+    /// Temporary menu-open keys: id 1...9 is ⌘1...⌘9 (grid slot id - 1), `escapeKeyID` is Esc.
+    var onSwitchKey: ((Int) -> Void)?
+    static let escapeKeyID = 10
+    private static let switchSignature: OSType = 0x46555357
+    private static let digitKeyCodes: [UInt32] = [18, 19, 20, 21, 23, 22, 26, 28, 25]
+    private var switchHotKeys: [EventHotKeyRef] = []
+    private var escapeHotKey: EventHotKeyRef?
     private let defaults: UserDefaults
     private var hotKey: EventHotKeyRef?
     private var handler: EventHandlerRef?
@@ -60,11 +67,11 @@ final class GlobalShortcut: ObservableObject {
             guard let context, let event else { return OSStatus(eventNotHandledErr) }
             var id = EventHotKeyID()
             guard GetEventParameter(event, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID), nil,
-                                    MemoryLayout<EventHotKeyID>.size, nil, &id) == noErr,
-                  id.signature == 0x46555345 else { return OSStatus(eventNotHandledErr) }
+                                    MemoryLayout<EventHotKeyID>.size, nil, &id) == noErr else { return OSStatus(eventNotHandledErr) }
             return MainActor.assumeIsolated {
                 let owner = Unmanaged<GlobalShortcut>.fromOpaque(context).takeUnretainedValue()
-                guard id.id == owner.serial else { return OSStatus(eventNotHandledErr) }
+                if id.signature == GlobalShortcut.switchSignature { owner.onSwitchKey?(Int(id.id)); return noErr }
+                guard id.signature == 0x46555345, id.id == owner.serial else { return OSStatus(eventNotHandledErr) }
                 owner.onInvoke?()
                 return noErr
             }
@@ -111,7 +118,33 @@ final class GlobalShortcut: ObservableObject {
         hotKey = nil; combination = nil; active = false; error = nil
         defaults.removeObject(forKey: "quickOpenShortcut")
     }
+
+    /// ⌘1…⌘9 while the menu is open, so switching keeps working once the target app has focus.
+    /// Without an installed handler (tests) nothing is registered.
+    func setSwitchKeys(_ on: Bool) {
+        switchHotKeys.forEach { UnregisterEventHotKey($0) }
+        switchHotKeys = []
+        guard on, handler != nil else { return }
+        for (index, code) in Self.digitKeyCodes.enumerated() {
+            var ref: EventHotKeyRef?
+            // A key another app already owns simply stays unregistered; the in-menu ⌘N still works.
+            if RegisterEventHotKey(code, UInt32(cmdKey), EventHotKeyID(signature: Self.switchSignature, id: UInt32(index + 1)),
+                                   GetApplicationEventTarget(), 0, &ref) == noErr, let ref { switchHotKeys.append(ref) }
+        }
+    }
+
+    /// Esc, only while the menu is open behind another app.
+    func setEscapeKey(_ on: Bool) {
+        if let escapeHotKey { UnregisterEventHotKey(escapeHotKey) }
+        escapeHotKey = nil
+        guard on, handler != nil else { return }
+        var ref: EventHotKeyRef?
+        if RegisterEventHotKey(53, 0, EventHotKeyID(signature: Self.switchSignature, id: UInt32(Self.escapeKeyID)),
+                               GetApplicationEventTarget(), 0, &ref) == noErr { escapeHotKey = ref }
+    }
+
     func stop() {
+        setSwitchKeys(false); setEscapeKey(false)
         if let hotKey { UnregisterEventHotKey(hotKey) }
         if let handler { RemoveEventHandler(handler) }
         hotKey = nil; handler = nil; active = false

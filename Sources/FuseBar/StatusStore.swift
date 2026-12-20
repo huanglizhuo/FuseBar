@@ -34,6 +34,8 @@ final class StatusStore: NSObject, ObservableObject, CBCentralManagerDelegate, C
     @Published private(set) var audioOutputsRefreshing = false
     private var audioOutputsRevision = 0
     let defaults: UserDefaults
+    let keepAwake: KeepAwake
+    private var awakeSubscription: AnyCancellable?
     private let worker = DispatchQueue(label: "com.fusebar.status", qos: .utility)
     private var audioRefreshPending = false
     private let audioWorker = DispatchQueue(label: "com.fusebar.audio", qos: .userInitiated)
@@ -65,6 +67,7 @@ final class StatusStore: NSObject, ObservableObject, CBCentralManagerDelegate, C
          readAudioChoices: @escaping @Sendable () -> [AudioOutput] = { StatusStore.currentAudioChoices() },
          selectOutput: (@Sendable (AudioOutput) -> String?)? = nil) {
         self.defaults = defaults
+        keepAwake = KeepAwake(defaults: defaults)
         self.demo = demo
         self.readAudioChoices = readAudioChoices
         self.selectOutput = selectOutput
@@ -78,6 +81,7 @@ final class StatusStore: NSObject, ObservableObject, CBCentralManagerDelegate, C
                                            center: CenterIndicator(rawValue: defaults.string(forKey: "centerIndicator") ?? "") ?? .network,
                                            bottomIndicator: BottomIndicator(rawValue: defaults.string(forKey: "bottomIndicator") ?? "") ?? .status)
         super.init()
+        awakeSubscription = keepAwake.$status.sink { [weak self] in self?.snapshot.keepAwake = $0 }
         if demo {
             snapshot = .normal
             audioOutputs = [AudioOutput(id: "built-in", name: snapshot.sound.deviceName, selected: true, transport: kAudioDeviceTransportTypeBuiltIn),
@@ -130,6 +134,7 @@ final class StatusStore: NSObject, ObservableObject, CBCentralManagerDelegate, C
     }
 
     func stop() {
+        keepAwake.stop(.exit)
         sleeping = true
         pendingDomains = []
         audioRefreshPending = false
@@ -248,6 +253,7 @@ final class StatusStore: NSObject, ObservableObject, CBCentralManagerDelegate, C
                 if domains.contains(.bluetooth) { current.bluetooth = value.bluetooth }
                 if domains.contains(.sound), self.soundRevision == revision { current.sound = value.sound }
                 if self.snapshot != current { self.snapshot = current }
+                if domains.contains(.battery) { self.keepAwake.batteryChanged() }
                 // A first path update can arrive while the initial hardware read is in flight.
                 if !self.pendingDomains.isEmpty { self.refresh(domains: []) }
             }
@@ -287,9 +293,7 @@ final class StatusStore: NSObject, ObservableObject, CBCentralManagerDelegate, C
         audioWorker.async { [weak self] in
             let error = AudioDevice.setMuted(muted)
             Task { @MainActor in
-                self?.finishAudioOperation()
-                self?.errorMessage = error
-                self?.refreshSound()
+                self?.finishAudioOperation(error: error)
             }
         }
     }
@@ -345,14 +349,12 @@ final class StatusStore: NSObject, ObservableObject, CBCentralManagerDelegate, C
             let outputs = readChoices()
             Task { @MainActor in
                 self?.audioOutputs = outputs
-                self?.finishAudioOperation()
-                self?.errorMessage = error
-                self?.refreshSound()
+                self?.finishAudioOperation(error: error)
             }
         }
     }
 
-    private func finishAudioOperation() {
+    private func finishAudioOperation(error: String?) {
         audioBusy = false
         audioSelectionID = nil
         audioConnectionStage = nil
@@ -360,6 +362,8 @@ final class StatusStore: NSObject, ObservableObject, CBCentralManagerDelegate, C
             audioRefreshPending = false
             refreshAudioOutputs()
         }
+        errorMessage = error
+        refreshSound()
     }
 
     func refreshLoginStatus() {

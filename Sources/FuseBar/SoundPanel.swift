@@ -99,23 +99,19 @@ struct SoundPanel: View {
             if outputs.isEmpty {
                 MenuNotice(text: store.audioOutputsRefreshing ? L("正在读取设备…") : L("没有可用的输出设备。请检查连接，或打开声音设置。"))
             } else {
-                ScrollView {
-                    VStack(spacing: 2) {
-                        ForEach(outputs) { output in
-                            MenuListRow(action: { if !output.selected { store.selectAudioOutput(output) } },
-                                        selected: output.selected,
-                                        disabled: store.audioBusy || volumeEdit.editing,
-                                        leading: { DeviceMenuIcon(symbol: output.symbol, selected: output.selected) },
-                                        title: { Text(output.name).font(.system(size: 13)).lineLimit(1).truncationMode(.middle) },
-                                        trailing: {
-                                            if store.audioSelectionID == output.id { ProgressView().controlSize(.small) }
-                                            else if output.bluetoothAddress != nil { Text(L("连接")).font(.caption).foregroundStyle(.secondary) }
-                                            else if output.selected { Image(systemName: "checkmark").font(.system(size: 12, weight: .semibold)) }
-                                        })
-                                .help(output.name).accessibilityValue(output.selected ? L("当前输出") : "")
-                        }
-                    }.padding(.horizontal, 8)
-                }.frame(height: menuListHeight(count: outputs.count, rowHeight: 44, cap: 220))
+                DeviceMenuList(items: outputs, rowHeight: 44, cap: 220) { output in
+                    MenuListRow(action: { if !output.selected { store.selectAudioOutput(output) } },
+                                selected: output.selected,
+                                disabled: store.audioBusy || volumeEdit.editing,
+                                leading: { DeviceMenuIcon(symbol: output.symbol, selected: output.selected) },
+                                title: { Text(output.name).font(.system(size: 13)).lineLimit(1).truncationMode(.middle) },
+                                trailing: {
+                                    if store.audioSelectionID == output.id { ProgressView().controlSize(.small) }
+                                    else if output.bluetoothAddress != nil { Text(L("连接")).font(.caption).foregroundStyle(.secondary) }
+                                    else if output.selected { Image(systemName: "checkmark").font(.system(size: 12, weight: .semibold)) }
+                                })
+                        .help(output.name).accessibilityValue(output.selected ? L("当前输出") : "")
+                }
             }
             if let stage = store.audioConnectionStage {
                 Text(stage.title).font(.caption2).foregroundStyle(.secondary)

@@ -111,16 +111,11 @@ enum AudioDevice {
 
     static func read() -> SoundStatus {
         guard let device = output() else { return SoundStatus() }
-        var nameProperty = address(kAudioObjectPropertyName, scope: kAudioObjectPropertyScopeGlobal)
-        var name: Unmanaged<CFString>?
-        var size = UInt32(MemoryLayout<Unmanaged<CFString>?>.size)
-        let nameResult = AudioObjectGetPropertyData(device, &nameProperty, 0, nil, &size, &name)
-        let deviceName = nameResult == noErr ? (name?.takeRetainedValue() as String? ?? defaultAudioDeviceName) : defaultAudioDeviceName
         let properties = volumeProperties(device)
         let volumes = properties.compactMap { scalar(device, $0, initial: Float(0)) }
         let mute: UInt32? = scalar(device, address(kAudioDevicePropertyMute), initial: UInt32(0))
         let volume = volumes.isEmpty ? nil : min(1, max(0, volumes.reduce(0, +) / Float(volumes.count)))
-        return SoundStatus(available: true, deviceName: deviceName, volume: volume,
+        return SoundStatus(available: true, deviceName: text(device, selector: kAudioObjectPropertyName) ?? defaultAudioDeviceName, volume: volume,
                            muted: mute.map { $0 != 0 },
                            canSetVolume: !properties.isEmpty && properties.allSatisfy { isSettable(device, $0) },
                            canSetMute: mute != nil && isSettable(device, address(kAudioDevicePropertyMute)),

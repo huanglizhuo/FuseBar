@@ -145,18 +145,21 @@ struct IndicatorPreferences: Equatable {
     var anyEnabled: Bool { battery || wifi || sound }
 }
 
-enum OrbBadge: Equatable { case none, critical, networkWarning, lowBattery, charging, muted }
+enum OrbBadge: Equatable { case none, critical, networkWarning, lowBattery, keepAwake, charging, muted }
 
 struct StatusSnapshot: Equatable {
     var battery = BatteryStatus()
     var wifi = WiFiStatus()
     var bluetooth = BluetoothStatus()
     var sound = SoundStatus()
+    /// Non-nil while a keep-awake session runs; shown regardless of the indicator toggles.
+    var keepAwake: AwakeStatus?
 
     func badge(_ preferences: IndicatorPreferences) -> OrbBadge {
         if preferences.battery && battery.critical { return .critical }
         if preferences.wifi && (wifi.connection == .disconnected || wifi.pathUnavailable) { return .networkWarning }
         if preferences.battery && battery.low { return .lowBattery }
+        if keepAwake != nil { return .keepAwake }
         if preferences.battery && battery.availability == .available && battery.charging { return .charging }
         if preferences.sound && sound.effectivelyMuted { return .muted }
         return .none
@@ -189,6 +192,7 @@ struct StatusSnapshot: Equatable {
         case .critical: return L("电量不足 10%，请连接电源")
         case .networkWarning: return wifi.pathUnavailable ? L("Wi-Fi 已连接，但网络不可用") : L("Wi-Fi 尚未连接")
         case .lowBattery: return L("电量较低")
+        case .keepAwake: return L("保持唤醒 · %@", keepAwake?.remaining() ?? "")
         case .charging: return L("正在为下一程充电")
         case .muted: return L("声音已静音")
         case .none: return preferences.anyEnabled ? L("常用状态，一眼可见") : L("所有图标指标已隐藏")
@@ -197,6 +201,9 @@ struct StatusSnapshot: Equatable {
 
     func accessibilitySummary(_ p: IndicatorPreferences) -> String {
         var parts = ["FuseBar"]
+        if let keepAwake {
+            parts.append(L("保持唤醒 · %@", keepAwake.until))
+        }
         if p.battery { parts.append(battery.detail) }
         if p.wifi { parts.append("Wi-Fi: " + wifi.detail) }
         if p.bluetooth { parts.append(L("蓝牙：") + bluetooth.detail) }

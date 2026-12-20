@@ -15,11 +15,15 @@ final class FileShortcuts: ObservableObject {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        items = defaults.data(forKey: "fileShortcuts").flatMap { try? JSONDecoder().decode([FileShortcut].self, from: $0) } ?? []
+        items = Self.load(defaults)
     }
 
     func reload() {
-        items = defaults.data(forKey: "fileShortcuts").flatMap { try? JSONDecoder().decode([FileShortcut].self, from: $0) } ?? []
+        items = Self.load(defaults)
+    }
+
+    private static func load(_ defaults: UserDefaults) -> [FileShortcut] {
+        defaults.data(forKey: "fileShortcuts").flatMap { try? JSONDecoder().decode([FileShortcut].self, from: $0) } ?? []
     }
 
     func add(panel: NSOpenPanel = NSOpenPanel()) {
@@ -30,10 +34,8 @@ final class FileShortcuts: ObservableObject {
         panel.allowsMultipleSelection = true
         guard SystemPanelPresentation.shared.run(panel) == .OK else { return }
         do {
-            var additions: [FileShortcut] = []
-            for url in panel.urls {
-                let data = try ScopedBookmark.readScope(for: url)
-                additions.append(FileShortcut(id: UUID(), name: url.lastPathComponent, bookmark: data))
+            let additions = try panel.urls.map { url in
+                FileShortcut(id: UUID(), name: url.lastPathComponent, bookmark: try ScopedBookmark.readScope(for: url))
             }
             let updated = items + additions
             defaults.set(try JSONEncoder().encode(updated), forKey: "fileShortcuts")

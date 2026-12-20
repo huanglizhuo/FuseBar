@@ -3,6 +3,7 @@ import SwiftUI
 /// Public SF Symbols available on the macOS 14 deployment target.
 enum StatusSymbols {
     static let charging = "bolt.fill"
+    static let keepAwake = "cup.and.saucer.fill"
     // SF Symbols has no Bluetooth glyph; these app-defined names resolve to the
     // drawn rune in StatusIcon.
     static let bluetooth = "fusebar.bluetooth"
@@ -72,19 +73,50 @@ enum OrbGeometry {
     }
 }
 
+/// Shared by the draw pass and its invalidation key.
+private struct OrbGlyph: Equatable {
+    let name: String
+    let size: CGFloat
+    var value: Double? = nil
+    var weight: Font.Weight? = nil
+
+    static func center(_ snapshot: StatusSnapshot, _ preferences: IndicatorPreferences) -> Self? {
+        guard preferences.centerEnabled else { return nil }
+        if preferences.center == .sound { return Self(name: StatusSymbols.sound(snapshot.sound), size: 7) }
+        let wifi = snapshot.wifi
+        switch wifi.connection {
+        case .connected:
+            if wifi.hotspotStyle { return Self(name: "personalhotspot", size: 6.5) }
+            return Self(name: "wifi", size: OrbGeometry.wifiSymbolSize, value: wifi.bars == 0 ? nil : Double(wifi.bars) / 3)
+        case .disconnected: return Self(name: "xmark", size: 6)
+        case .off: return Self(name: "wifi.slash", size: 8)
+        case .unknown, .unavailable: return Self(name: "questionmark", size: 7)
+        }
+    }
+
+    static func bottom(_ badge: OrbBadge) -> Self? {
+        switch badge {
+        case .critical, .networkWarning, .lowBattery: return Self(name: "exclamationmark", size: 6.5, weight: .bold)
+        case .keepAwake: return Self(name: StatusSymbols.keepAwake, size: 6, weight: .regular)
+        case .charging: return Self(name: StatusSymbols.charging, size: 6.5, weight: .regular)
+        case .muted: return Self(name: "speaker.slash.fill", size: 5.5, weight: .regular)
+        case .none: return nil
+        }
+    }
+}
+
 /// Only pixels used by the menu-bar orb; names and raw readings belong to its summary.
 struct OrbPresentation: Equatable {
     let batteryAvailability: Availability?
     let batteryFraction: Double?
     let batteryNumber: String?
     let alert: Bool
-    let centerSymbol: String?
-    let wifiBars: Int?
+    private let center: OrbGlyph?
     let sourceID: String?
     let sourceImage: NSImage?
     let sourceFallback: String?
     let bottomNumber: String?
-    let bottomSymbol: String?
+    private let bottom: OrbGlyph?
     let volumeDots: Int?
     let neutralAnchor: Bool
     let scale: CGFloat
@@ -98,32 +130,10 @@ struct OrbPresentation: Equatable {
         sourceID = inputSource?.id
         sourceImage = inputSource?.templateIcon
         sourceFallback = inputSource?.fallback
-        if inputSource != nil || !preferences.centerEnabled {
-            centerSymbol = nil
-            wifiBars = nil
-        } else if preferences.center == .sound {
-            centerSymbol = StatusSymbols.sound(snapshot.sound)
-            wifiBars = nil
-        } else {
-            switch snapshot.wifi.connection {
-            case .connected: centerSymbol = snapshot.wifi.hotspotStyle ? "personalhotspot" : "wifi"
-            case .disconnected: centerSymbol = "xmark"
-            case .off: centerSymbol = "wifi.slash"
-            case .unknown, .unavailable: centerSymbol = "questionmark"
-            }
-            wifiBars = centerSymbol == "wifi" ? snapshot.wifi.bars : nil
-        }
+        center = inputSource == nil ? OrbGlyph.center(snapshot, preferences) : nil
         bottomNumber = snapshot.bottomNumber(preferences)
-        if bottomNumber != nil { bottomSymbol = nil }
-        else {
-            switch snapshot.badge(preferences) {
-            case .critical, .networkWarning, .lowBattery: bottomSymbol = "exclamationmark"
-            case .charging: bottomSymbol = StatusSymbols.charging
-            case .muted: bottomSymbol = "speaker.slash.fill"
-            case .none: bottomSymbol = nil
-            }
-        }
-        volumeDots = bottomNumber == nil && bottomSymbol == nil ? snapshot.volumeDots(preferences) : nil
+        bottom = bottomNumber == nil ? OrbGlyph.bottom(snapshot.badge(preferences)) : nil
+        volumeDots = bottomNumber == nil && bottom == nil && preferences.sound ? snapshot.sound.volumeDots : nil
         neutralAnchor = inputSource == nil && !preferences.centerEnabled && (!preferences.battery || snapshot.battery.availability == .unavailable)
         self.scale = scale
     }
@@ -188,43 +198,22 @@ struct OrbView: View {
                 } else {
                     context.draw(Text(inputSource.fallback).font(.system(size: 6, weight: .semibold)).foregroundStyle(ink), at: CGPoint(x: 11, y: 10))
                 }
-            } else if preferences.center == .sound && preferences.sound {
-                symbol(StatusSymbols.sound(snapshot.sound), x: 11, y: 10, size: 7)
-            } else if preferences.center == .network && preferences.wifi {
-                switch snapshot.wifi.connection {
-                case .connected:
-                    // The menu bar keeps the plain glyph; a missing path shows in the bottom alert slot.
-                    symbol(snapshot.wifi.hotspotStyle ? "personalhotspot" : "wifi", x: OrbGeometry.center.x, y: OrbGeometry.center.y, size: snapshot.wifi.hotspotStyle ? 6.5 : OrbGeometry.wifiSymbolSize,
-                           value: snapshot.wifi.hotspotStyle || snapshot.wifi.bars == 0 ? nil : Double(snapshot.wifi.bars) / 3)
-                case .disconnected:
-                    // The full wifi.exclamationmark is reserved for the larger popover row.
-                    symbol("xmark", x: 11, y: 10, size: 6)
-                case .off: symbol("wifi.slash", x: 11, y: 10, size: 8)
-                case .unknown, .unavailable: symbol("questionmark", x: 11, y: 10, size: 7)
-                }
+            } else if let glyph = OrbGlyph.center(snapshot, preferences) {
+                symbol(glyph.name, x: OrbGeometry.center.x, y: OrbGeometry.center.y, size: glyph.size, value: glyph.value)
             }
             if let number = snapshot.bottomNumber(preferences) {
                 context.draw(Text(number).font(.system(size: number.count > 2 ? 5.4 : 6, weight: .semibold)).monospacedDigit()
                     .foregroundStyle(ink), at: CGPoint(x: 11, y: 18.1))
-            } else {
-                switch snapshot.badge(preferences) {
-                case .critical, .networkWarning, .lowBattery:
-                    symbol("exclamationmark", x: 11, y: 18.1, size: 6.5, weight: .bold)
-                case .charging:
-                    symbol(StatusSymbols.charging, x: 11, y: 18.1, size: 6.5, weight: .regular)
-                case .muted:
-                    symbol("speaker.slash.fill", x: 11, y: 18.1, size: 5.5, weight: .regular)
-                case .none:
-                    if let filled = snapshot.volumeDots(preferences) {
-                        for index in 0..<4 {
-                            let angle = OrbGeometry.dotAngles[index] * .pi / 180
-                            let center = CGPoint(x: OrbGeometry.center.x + OrbGeometry.ringRadius * cos(angle),
-                                                 y: OrbGeometry.center.y + OrbGeometry.ringRadius * sin(angle))
-                            let dot = Path(ellipseIn: CGRect(x: center.x - OrbGeometry.dotDiameter / 2, y: center.y - OrbGeometry.dotDiameter / 2,
-                                                             width: OrbGeometry.dotDiameter, height: OrbGeometry.dotDiameter))
-                            context.fill(dot, with: .color(ink.opacity(index < filled ? 1 : OrbGeometry.dimDotOpacity)))
-                        }
-                    }
+            } else if let glyph = OrbGlyph.bottom(snapshot.badge(preferences)) {
+                symbol(glyph.name, x: 11, y: 18.1, size: glyph.size, weight: glyph.weight)
+            } else if preferences.sound, let filled = snapshot.sound.volumeDots {
+                for index in 0..<4 {
+                    let angle = OrbGeometry.dotAngles[index] * .pi / 180
+                    let center = CGPoint(x: OrbGeometry.center.x + OrbGeometry.ringRadius * cos(angle),
+                                         y: OrbGeometry.center.y + OrbGeometry.ringRadius * sin(angle))
+                    let dot = Path(ellipseIn: CGRect(x: center.x - OrbGeometry.dotDiameter / 2, y: center.y - OrbGeometry.dotDiameter / 2,
+                                                     width: OrbGeometry.dotDiameter, height: OrbGeometry.dotDiameter))
+                    context.fill(dot, with: .color(ink.opacity(index < filled ? 1 : OrbGeometry.dimDotOpacity)))
                 }
             }
             if inputSource == nil && !preferences.centerEnabled && (!preferences.battery || snapshot.battery.availability == .unavailable) {

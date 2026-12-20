@@ -20,7 +20,7 @@ enum ApplicationShelfModel {
     /// Running apps by recent use. The app the panel was opened from takes the last visible
     /// slot: still reachable (e.g. to force quit it) without holding the most useful first one.
     static func home(running: [ShelfApplication], recentIDs: [String] = [], frontmostID: String? = nil, limit: Int = 12) -> [ShelfApplication] {
-        let apps = recent(visible(running.filter(\.running), query: ""), ids: recentIDs)
+        let apps = recent(running.filter(\.running), ids: recentIDs)
         guard let current = apps.first(where: { $0.id == frontmostID }) else { return Array(apps.prefix(limit)) }
         return Array(apps.filter { $0.id != current.id }.prefix(limit - 1)) + [current]
     }
@@ -31,6 +31,11 @@ enum ApplicationShelfModel {
         let order = normalizedOrder(ids)
         let recorded = Set(order)
         return order.compactMap { byID[$0] } + apps.filter { !recorded.contains($0.id) }
+    }
+
+    /// The app behind ⌘1–9 (slot 0...8) in the displayed grid order.
+    static func slot(_ slot: Int, in apps: [ShelfApplication]) -> ShelfApplication? {
+        (0..<9).contains(slot) && slot < apps.count ? apps[slot] : nil
     }
 
     static func stable(previous: [ShelfApplication], current: [ShelfApplication]) -> [ShelfApplication] {
@@ -86,17 +91,14 @@ final class ApplicationShelf: ObservableObject {
             observers.append(center.addObserver(forName: name, object: nil, queue: .main) { [weak self] notification in
                 MainActor.assumeIsolated {
                     guard let self else { return }
-                    if name == NSWorkspace.didActivateApplicationNotification || name == NSWorkspace.didLaunchApplicationNotification,
-                       let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
-                       app.activationPolicy == .regular, let id = app.bundleIdentifier {
-                        self.recordRecentApplication(id)
-                    }
+                    let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+                    let id = app?.activationPolicy == .regular ? app?.bundleIdentifier : nil
                     if name == NSWorkspace.didActivateApplicationNotification {
-                        if let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
-                           app.activationPolicy == .regular, app.bundleIdentifier != Bundle.main.bundleIdentifier {
-                            if let id = app.bundleIdentifier { self.recordActivation(id) }
-                        }
-                    } else { self.refresh() }
+                        if let id { self.recordActivation(id) }
+                    } else {
+                        if name == NSWorkspace.didLaunchApplicationNotification, let id { self.recordRecentApplication(id) }
+                        self.refresh()
+                    }
                 }
             })
         }
@@ -146,13 +148,13 @@ final class ApplicationShelf: ObservableObject {
     }
 
     nonisolated private static func readApplications() -> [ShelfApplication] {
-        ApplicationShelfModel.visible(NSWorkspace.shared.runningApplications.sorted {
+        NSWorkspace.shared.runningApplications.sorted {
             ($0.launchDate ?? .distantPast) > ($1.launchDate ?? .distantPast)
         }.compactMap { app in
             guard app.activationPolicy == .regular, !app.isTerminated,
                   let id = app.bundleIdentifier, id != Bundle.main.bundleIdentifier else { return nil }
             return ShelfApplication(id: id, name: app.localizedName ?? id, url: app.bundleURL, running: true)
-        }, query: "")
+        }
     }
 
     /// Refresh only on demand, at most once per minute; no filesystem polling.
@@ -200,19 +202,21 @@ final class ApplicationShelf: ObservableObject {
     }
 
     func terminate(_ app: ShelfApplication, force: Bool = false) -> String? {
-        let targets = NSRunningApplication.runningApplications(withBundleIdentifier: app.id).filter { !$0.isTerminated }
-        guard !targets.isEmpty else { refresh(); return L("应用已经退出，请刷新后重试。") }
-        let succeeded = targets.map { force ? $0.forceTerminate() : $0.terminate() }.allSatisfy { $0 }
-        refresh()
-        return succeeded ? nil : force ? L("系统未接受强制退出，请重试。") : L("系统未接受退出请求，请切换到该应用操作。")
+        perform(app, failure: force ? L("系统未接受强制退出，请重试。") : L("系统未接受退出请求，请切换到该应用操作。")) {
+            force ? $0.forceTerminate() : $0.terminate()
+        }
     }
 
     func setHidden(_ hidden: Bool, app: ShelfApplication) -> String? {
+        perform(app, failure: L("系统未接受显示状态请求，请切换到该应用操作。")) { hidden ? $0.hide() : $0.unhide() }
+    }
+
+    private func perform(_ app: ShelfApplication, failure: @autoclosure () -> String,
+                         action: (NSRunningApplication) -> Bool) -> String? {
+        defer { refresh() }
         let targets = NSRunningApplication.runningApplications(withBundleIdentifier: app.id).filter { !$0.isTerminated }
-        guard !targets.isEmpty else { refresh(); return L("应用已经退出，请刷新后重试。") }
-        let succeeded = targets.map { hidden ? $0.hide() : $0.unhide() }.allSatisfy { $0 }
-        refresh()
-        return succeeded ? nil : L("系统未接受显示状态请求，请切换到该应用操作。")
+        guard !targets.isEmpty else { return L("应用已经退出，请刷新后重试。") }
+        return targets.map(action).allSatisfy { $0 } ? nil : failure()
     }
 }
 
@@ -222,21 +226,19 @@ private enum ApplicationIconCache {
     static let worker = DispatchQueue(label: "com.fusebar.application-icons", qos: .utility)
     static func cached(_ url: URL) -> NSImage? { images.object(forKey: url as NSURL) }
     static func prewarm(_ urls: [URL]) {
-        worker.async {
-            for url in urls where images.object(forKey: url as NSURL) == nil {
-                images.setObject(NSWorkspace.shared.icon(forFile: url.path), forKey: url as NSURL)
-            }
-        }
+        worker.async { urls.forEach { _ = image(for: $0) } }
     }
     static func load(_ url: URL) async -> NSImage {
         await withCheckedContinuation { continuation in
-            worker.async {
-                if let image = images.object(forKey: url as NSURL) { continuation.resume(returning: image); return }
-                let image = NSWorkspace.shared.icon(forFile: url.path)
-                images.setObject(image, forKey: url as NSURL)
-                continuation.resume(returning: image)
-            }
+            worker.async { continuation.resume(returning: image(for: url)) }
         }
+    }
+    // Called on the serial worker so prewarming and on-demand loads share one lookup.
+    private static func image(for url: URL) -> NSImage {
+        if let image = cached(url) { return image }
+        let image = NSWorkspace.shared.icon(forFile: url.path)
+        images.setObject(image, forKey: url as NSURL)
+        return image
     }
 }
 

@@ -6,14 +6,9 @@ final class SideSubmenu: NSObject, ObservableObject, NSPopoverDelegate {
     static let shared = SideSubmenu()
     @Published private(set) var selection: String?
     private let popover: NSPopover
-    private var anchors: [String: WeakAnchor] = [:]
+    private let anchors = NSMapTable<NSString, NSView>.strongToWeakObjects()
     private weak var parentWindow: NSWindow?
     private var pointerWindow: NSWindow?
-
-    private final class WeakAnchor {
-        weak var view: NSView?
-        init(_ view: NSView) { self.view = view }
-    }
 
     init(popover: NSPopover? = nil) {
         self.popover = popover ?? NSPopover()
@@ -33,15 +28,19 @@ final class SideSubmenu: NSObject, ObservableObject, NSPopoverDelegate {
         guard isShown, let window = popover.contentViewController?.view.window else { return false }
         return window.frame.contains(point)
     }
-    func register(_ view: NSView, for id: String) { anchors[id] = WeakAnchor(view) }
+    func register(_ view: NSView, for id: String) { anchors.setObject(view, forKey: id as NSString) }
 
     func toggle(_ id: String, content: AnyView) {
         if selection == id, isShown { close(restoreParent: true); return }
-        guard let anchor = anchors[id]?.view, let window = anchor.window else { return }
+        guard let anchor = anchors.object(forKey: id as NSString), let window = anchor.window else { return }
         close()
         parentWindow = window
         selection = id
-        popover.contentViewController = NSHostingController(rootView: content)
+        // Publish the content's ideal size as preferredContentSize: that is what NSPopover follows when a
+        // page grows or shrinks after it is shown (Until field, notices); otherwise contentSize stays at its 320x320 default.
+        let host = NSHostingController(rootView: content)
+        host.sizingOptions.insert(.preferredContentSize)
+        popover.contentViewController = host
         // AppKit constrains the popover to the visible screen and flips edges when necessary.
         popover.show(relativeTo: anchor.bounds, of: anchor, preferredEdge: .maxX)
         if popover.isShown {
@@ -116,16 +115,10 @@ final class AnchorPointerView: NSView {
         super.layout()
         effect.frame = bounds
         let path = CGMutablePath()
-        let b = bounds
-        if pointsLeft {
-            path.move(to: CGPoint(x: b.minX, y: b.midY))
-            path.addLine(to: CGPoint(x: b.maxX, y: b.maxY))
-            path.addLine(to: CGPoint(x: b.maxX, y: b.minY))
-        } else {
-            path.move(to: CGPoint(x: b.maxX, y: b.midY))
-            path.addLine(to: CGPoint(x: b.minX, y: b.maxY))
-            path.addLine(to: CGPoint(x: b.minX, y: b.minY))
-        }
+        let baseX = pointsLeft ? bounds.maxX : bounds.minX
+        path.move(to: CGPoint(x: pointsLeft ? bounds.minX : bounds.maxX, y: bounds.midY))
+        path.addLine(to: CGPoint(x: baseX, y: bounds.maxY))
+        path.addLine(to: CGPoint(x: baseX, y: bounds.minY))
         path.closeSubpath()
         let mask = CAShapeLayer()
         mask.path = path

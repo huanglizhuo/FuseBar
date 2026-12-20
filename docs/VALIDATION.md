@@ -592,6 +592,13 @@ Added Applications launcher and Mission Control buttons to the status panel. Ver
 - 未安装到本机 `/Applications`，未提交 App Store。签名和公证不替代前述真实设备路由、休眠唤醒、低分辨率菜单栏、VoiceOver 与按键投递等待验证项；本次不新增硬件或能耗覆盖声明。
 
 
+### 2026-11-01：1.5.0 (11) 本机替换安装
+
+- 按维护者要求，于约 01:58:37（Asia/Singapore）将公开发布 ZIP 中的 1.5.0 (11) 安装到 `/Applications/FuseBar.app`。替换前暂存副本通过严格/深度签名、旧版指定要求兼容性、Team `N9Q47Y2LQ4`、stapler 与 spctl 校验。旧版 1.4.0 (9) 完整移到 `/Users/lizhuo/.Trash/FuseBar-1.4.0-backup-cadc42e32f.app`。
+- 确认旧进程 PID 15495 的应用路径后以 SIGTERM 退出；从准确安装路径启动新版，PID 45807，独立确认持续存活超过 20 秒，版本 1.5.0 (11)。安装后 codesign、Developer ID 指定要求、stapler、spctl（Notarized Developer ID）均通过。未修改偏好、TCC 授权或沙盒数据。
+- 启动统一日志包含 CFBundle `AddInstanceForFactory`、CoreAudio `1852797029` 与 CoreBluetooth `No name or address` 错误，不能称零错误启动。尚无测量证据判断其硬件影响；未执行真实连接、音量或界面交互测试，前述硬件验证限制继续适用。
+
+
 ## 2026-11-08：Issue #2 Wi-Fi 关闭确认留在子菜单内
 
 - 将 Wi-Fi 的 SwiftUI `confirmationDialog` 替换为同一子菜单内的说明、取消与关闭按钮，避免确认按钮属于额外窗口而被外部点击逻辑提前关闭。确认期间收起网络选择列表并清理密码输入；取消、面板消失或电源不再开启时清理确认状态。重复确认有状态与 busy 守卫，真实写入仍使用原有 CoreWLAN 后台调用、回读和失败反馈。
@@ -613,3 +620,38 @@ Added Applications launcher and Mission Control buttons to the status panel. Ver
 - GitHub「Verify and publish release」run `42474853022` 首次在访问 Apple 公证票据服务时发生 `NSURLError -1005` 网络断连；重跑同一 job 后所有检查通过，并于 2026-11-08 19:16:27（Asia/Singapore）公开发布 [1.5.1](https://github.com/huanglizhuo/FuseBar/releases/tag/v1.5.1)，附签名 ZIP 和 `SHA256SUMS.txt`。API 确认 `draft=false`。
 - 按维护者要求，在 [Issue #2 评论](https://github.com/huanglizhuo/FuseBar/issues/2#issuecomment-6720810193) 中 @SwanTane，附新版下载链接并请其在 M1 / macOS 15.8.1 上验证确认、取消和重新打开操作。Issue 保持打开等待反馈；Issue #1 未处理。连接器缺少重跑与评论权限，相关操作使用本机 GitHub CLI 的 REST 接口完成。
 - 本次未替换 `/Applications/FuseBar.app`，未提交 App Store；真实断网及反馈者环境的交互验证仍待完成。发布前已有的本机安装记录和两份未跟踪草稿保持原样。
+
+### 2026-12-07 生产代码精简验证
+
+- 以提交 `00094a0` 为基线，按 `wc -l Sources/FuseBar/*.swift` 统计，5,444 行降至 5,394 行，净减 50 行（0.92%）。测试、资源和工程文件均在该口径之外。50% 的目标尚未达到。
+- 改动前后各运行 `zsh Scripts/test.sh`，95 项 XCTest 和 28 项 Swift Testing 均通过。最终工作区的 `zsh Scripts/build.sh` 通过。
+- 分别构建基线与工作区，并以 `--render-gallery` 导出模拟图。浅色圆环图谱、深色圆环图谱及界面预览三对 PNG 的 SHA-256 分别一致。
+- 用 `swiftc -O` 单独编译两版 ApplicationShelfModel。输入 100 个运行中的应用、倒序最近使用列表，轮换前台应用，每组调用 home 10,000 次。8 轮交替测试的中位耗时由 305.3 ms 降至 248.1 ms，每组校验和均为 179000。此项测量覆盖应用架排序，整机 CPU、内存、能耗及外接设备实测仍待验证。
+
+### 2026-12-07 隐式不变量审计
+
+- [审计报告与复核命令](audits/INVARIANTS.md) 对当前生产代码列出 40 条有前提的契约及 25 个反例。独立 Swift 探针复现 C1–C12，额外的截图入口类型检查复现 C13。
+- 音量写入控制模型穷尽 7 个可达状态、20 条转移；回退轮询穷举 20 个输入组合。标准构建与 123 项测试通过。音频/Wi-Fi 写入见证使用注入替身。
+
+### 2026-12-20 保持唤醒：合盖运行已放弃
+
+- V7：沙盒主 app 通过 `SMAppService.daemon` 注册 helper 被 BTM 拒绝，合盖运行功能因此放弃并删除（helper、mach-lookup 例外、合盖/电池确认逻辑）。保留沙盒。
+- 2026-12-20 按维护者要求，预设精简为 关闭 / 不限时 / 1 小时 / 5 小时 / 直到…，并删除电池 20% 自动停止；下方 15/2 小时与电量停止的描述已作废。
+- 保持唤醒现仅阻止空闲睡眠。面板为单一列表（关闭 / 不限时 / 15 分钟 / 1 小时 / 2 小时 / 5 小时 / 直到…）；运行中的行显示剩余时间与结束时刻。
+- 侧边子菜单改为由 `NSHostingController.sizingOptions` 的 `.preferredContentSize` 驱动 popover 尺寸；离屏渲染（NSHostingView，宽 300，深色）确认各状态内容完整，包括“直到…”的时间输入框。这是模拟渲染，不是实机截图。
+- 以下项目**未在真机上验证**：空闲睡眠断言在锁屏/熄屏下是否阻止系统睡眠；热保护停止；`open "fusebar://awake/stop"`；真实应用里侧边 popover 在内容变化时的尺寸跟随。
+
+## 2026-12-20 运行应用网格连续切换（待真机验证）
+
+⌘1–9 或点击网格图标切换应用后菜单保持打开；弹窗展示期间临时注册全局热键 ⌘1–9，FuseBar 非活动时另注册 Esc。
+
+已观察（macOS 26.6，临时脚本，非 FuseBar 构建）：`.applicationDefined` 的 NSPopover 在其他应用成为前台后仍可见（`hidesOnDeactivate` 为 false，窗口在屏幕上）；Carbon 注册 ⌘1–9 与 Esc 返回 noErr；非活动进程调用 `NSRunningApplication.activate(options: [])` 能把 Finder 切到前台。单元测试 113 项通过（含失活判定与热键 ID → 槽位映射）。
+
+| 项 | 内容 | 状态 |
+|---|---|---|
+| C1 | 切换到其他应用后按 ⌘1–9，热键是否触发并继续切换（焦点在目标应用中） | 待真机验证 |
+| C2 | 点击图标连续切换（FuseBar 非活动时第一次点击是否直接生效） | 待真机验证 |
+| C3 | 目标应用在前台时按 Esc 关闭菜单；FuseBar 活动时 Esc 仍走本地逻辑（先关子菜单） | 待真机验证 |
+| C4 | 点击目标应用窗口、点击状态按钮、打开设置仍关闭菜单；关闭后 ⌘1–9 / Esc 在其他应用中恢复原样 | 待真机验证 |
+| C5 | 目标应用已隐藏/最小化/无窗口时切换是否可见（`activate` 加 `openApplication`） | 待真机验证 |
+| C6 | 其他应用已占用 ⌘数字热键时的表现（注册失败则回退为菜单内 ⌘N） | 待真机验证 |

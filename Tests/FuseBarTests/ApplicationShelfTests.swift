@@ -36,9 +36,9 @@ final class ApplicationShelfTests: XCTestCase {
         shelf.refresh()
         let deadline = Date().addingTimeInterval(2)
         while shelf.running.count < 3 && Date() < deadline { RunLoop.main.run(until: Date().addingTimeInterval(0.02)) }
-        var opened: [URL] = []
+        var opened: [String] = []
         let view = PopoverView(store: StatusStore(defaults: defaults, demo: true), preview: true, focusSearch: true,
-                               onOpenApplication: { opened.append($0) }, shelf: shelf)
+                               onSwitchApplication: { opened.append($0.id) }, shelf: shelf)
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 320, height: 600), styleMask: .titled, backing: .buffered, defer: false)
         window.alphaValue = 0
         window.contentView = NSHostingView(rootView: view)
@@ -49,7 +49,16 @@ final class ApplicationShelfTests: XCTestCase {
                                                     windowNumber: window.windowNumber, context: nil, characters: "2",
                                                     charactersIgnoringModifiers: "2", isARepeat: false, keyCode: 19))
         XCTAssertTrue(window.performKeyEquivalent(with: event))
-        XCTAssertEqual(opened, [apps[1].url!])
+        XCTAssertEqual(opened, [apps[1].id])
+    }
+
+    func testSlotMapsDigitsToGridOrderAndIgnoresOutOfRange() {
+        let apps = (0..<12).map { ShelfApplication(id: "a\($0)", name: "a\($0)", url: nil, running: true) }
+        XCTAssertEqual(ApplicationShelfModel.slot(0, in: apps)?.id, "a0")
+        XCTAssertEqual(ApplicationShelfModel.slot(8, in: apps)?.id, "a8")
+        XCTAssertNil(ApplicationShelfModel.slot(9, in: apps), "Only ⌘1–9 have slots")
+        XCTAssertNil(ApplicationShelfModel.slot(2, in: Array(apps.prefix(2))))
+        XCTAssertNil(ApplicationShelfModel.slot(-1, in: apps))
     }
 
     @MainActor func testRecentUsePersistsAndIgnoresFuseBarAndRefresh() throws {

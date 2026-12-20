@@ -28,12 +28,13 @@ struct PopoverView: View {
     private let preview: Bool
     private let isSubmenu: Bool
     private let onOpenApplication: ((URL) -> Void)?
+    private let onSwitchApplication: ((ShelfApplication) -> Void)?
     private let onQuickAction: ((QuickAction) -> Void)?
     private let onOpenSettings: ((SettingsTab) -> Void)?
     private let searchKeys: SearchKeys?
-    enum Page: Hashable { case battery, status, guide, sound, wifi, bluetooth, files, inputSources }
+    enum Page: String, Hashable { case battery, status, guide, sound, wifi, bluetooth, files, inputSources, keepAwake }
 
-    init(store: StatusStore, initialPage: Page = .status, preview: Bool = false, initialQuery: String = "", isSubmenu: Bool = false, focusSearch: Bool = false, onSelectInputSource: ((String) -> Void)? = nil, onQuickAction: ((QuickAction) -> Void)? = nil, onOpenApplication: ((URL) -> Void)? = nil, onOpenSettings: ((SettingsTab) -> Void)? = nil, searchKeys: SearchKeys? = nil, shelf: ApplicationShelf? = nil) {
+    init(store: StatusStore, initialPage: Page = .status, preview: Bool = false, initialQuery: String = "", isSubmenu: Bool = false, focusSearch: Bool = false, onSelectInputSource: ((String) -> Void)? = nil, onQuickAction: ((QuickAction) -> Void)? = nil, onOpenApplication: ((URL) -> Void)? = nil, onOpenSettings: ((SettingsTab) -> Void)? = nil, onSwitchApplication: ((ShelfApplication) -> Void)? = nil, searchKeys: SearchKeys? = nil, shelf: ApplicationShelf? = nil) {
         _shelf = StateObject(wrappedValue: shelf ?? ApplicationShelf.shared)
         _projects = StateObject(wrappedValue: CodingProjects(defaults: store.defaults))
         _files = StateObject(wrappedValue: FileShortcuts(defaults: store.defaults))
@@ -49,6 +50,7 @@ struct PopoverView: View {
         self.isSubmenu = isSubmenu
         self.onQuickAction = onQuickAction
         self.onOpenApplication = onOpenApplication
+        self.onSwitchApplication = onSwitchApplication
         self.onOpenSettings = onOpenSettings
         self.searchKeys = searchKeys
         _page = State(initialValue: initialPage)
@@ -68,28 +70,17 @@ struct PopoverView: View {
     }
 
     private func openSubmenu(_ destination: Page, anchor: String? = nil) {
-        SideSubmenu.shared.toggle(anchor ?? String(describing: destination), content: AnyView(
+        SideSubmenu.shared.toggle(anchor ?? destination.rawValue, content: AnyView(
             PopoverView(store: store, initialPage: destination, preview: preview, isSubmenu: true,
                         onSelectInputSource: onSelectInputSource, onQuickAction: onQuickAction,
                         onOpenApplication: onOpenApplication, shelf: shelf)))
     }
 
-    private var submenuTitle: String {
-        switch page {
-        case .battery: return L("电池")
-        case .wifi: return "Wi-Fi"
-        case .sound: return L("声音")
-        case .bluetooth: return L("蓝牙")
-        case .inputSources: return L("输入源")
-        default: return "FuseBar"
-        }
-    }
-
     private var submenuContent: some View {
         VStack(spacing: 0) {
-            if ![.wifi, .sound, .bluetooth].contains(page) {
+            if ![.wifi, .sound, .bluetooth, .keepAwake].contains(page) {
                 HStack {
-                    Text(submenuTitle).font(.headline)
+                    Text(page == .battery ? L("电池") : page == .inputSources ? L("输入源") : "FuseBar").font(.headline)
                     Spacer()
                     Button { SideSubmenu.shared.close(restoreParent: true) } label: {
                         Image(systemName: "xmark").frame(width: 20, height: 20)
@@ -113,8 +104,9 @@ struct PopoverView: View {
                         Button(L("打开电池系统设置")) { SettingsDestination.battery.open() }
                     }.frame(maxWidth: .infinity, alignment: .leading).padding(18)
                 case .wifi: WiFiPanel(store: store, preview: preview, isSubmenu: isSubmenu)
-                case .sound: soundOutputs
+                case .sound: SoundPanel(store: store, preview: preview, isSubmenu: isSubmenu)
                 case .bluetooth: BluetoothPanel(store: store, preview: preview, isSubmenu: isSubmenu)
+                case .keepAwake: KeepAwakePanel(awake: store.keepAwake, isSubmenu: isSubmenu)
                 case .inputSources: inputSourceList
                 default: EmptyView()
                 }
@@ -124,7 +116,7 @@ struct PopoverView: View {
             }
         }.frame(width: 300)
             .onKeyPress(.leftArrow) {
-                guard page != .wifi && page != .sound else { return .ignored }
+                guard page != .wifi && page != .sound && page != .keepAwake else { return .ignored }
                 SideSubmenu.shared.close(restoreParent: true); return .handled
             }
             .background(.regularMaterial).environment(\.locale, L10n.locale)
@@ -165,11 +157,9 @@ struct PopoverView: View {
                 VStack(spacing: 0) {
                     runningApplications
                     searchField
-                    if showingSearchResults { searchResults }
-                    if appQuery.isEmpty {
-                        if codingLayout { codingHome }
-                        else { status }
-                    }
+                    if !appQuery.isEmpty { searchResults }
+                    else if codingLayout { codingHome }
+                    else { status }
                 }
             }
             if let error = store.errorMessage {
@@ -208,10 +198,13 @@ struct PopoverView: View {
             }
             if !preview || focusSearch { DispatchQueue.main.async { searchFocused = true } }
             commandHeld = searchKeys?.commandHeld ?? false
-            searchKeys?.handler = { handleSearchKey($0) }
+            searchKeys?.handler = { page == .status && handleSearchKey($0) }
+            searchKeys?.activateSlot = { slot in
+                if page == .status, let app = ApplicationShelfModel.slot(slot, in: displayedApplications) { onSwitchApplication?(app) }
+            }
         }
         .onReceive(searchKeys?.$commandHeld.eraseToAnyPublisher() ?? Just(false).eraseToAnyPublisher()) { commandHeld = $0 }
-        .onDisappear { searchKeys?.handler = nil }
+        .onDisappear { searchKeys?.handler = nil; searchKeys?.activateSlot = nil }
         .onChange(of: page) { _, newPage in
             SideSubmenu.shared.close(); appQuery = ""; searchFocused = false; files.reload()
             // Home always comes back ready to type, as it does when the panel opens.
@@ -249,28 +242,16 @@ struct PopoverView: View {
     }
 
     private var inputSourcePicker: some View {
-        Button { openSubmenu(.inputSources) } label: {
-            HStack(spacing: 10) {
-                Group {
-                    if let current = inputSources.current { InputSourceGlyph(source: current).scaleEffect(0.9) }
-                    else { Image(systemName: "keyboard") }
-                }.frame(width: 20)
-                Text(L("输入源")).font(.system(size: 12, weight: .medium))
-                Spacer(minLength: 8)
-                Text(inputSources.current?.name ?? L("输入源未知"))
-                    .font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
-                // Native macOS menus mark submenu rows with a filled triangle.
-                Image(systemName: "arrowtriangle.right.fill").font(.system(size: 8)).foregroundStyle(.tertiary)
-            }.padding(.horizontal, 10).frame(height: 36).contentShape(Rectangle())
-        }.buttonStyle(MenuButtonStyle(selected: submenu.selection == "inputSources"))
-            .padding(.horizontal, 8).help(inputSources.current?.name ?? L("切换输入源"))
-            .background(SideSubmenuAnchor(id: "inputSources"))
-            .menuRowFocus(.inputSources, focus: $focusedStatus, open: { openSubmenu($0) }, move: moveStatusFocus)
+        let source = inputSources.current
+        return submenuRow(.inputSources, title: L("输入源"), detail: source?.name ?? L("输入源未知"),
+                          help: source?.name ?? L("切换输入源")) {
+            if let source { InputSourceGlyph(source: source).scaleEffect(0.9) }
+            else { Image(systemName: "keyboard") }
+        }
     }
 
     private var inputSourceList: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if !isSubmenu { Text(L("输入源")).font(.headline) }
             ScrollView {
                 VStack(spacing: 6) {
                     if inputSources.sources.isEmpty { Text(L("暂无可用输入源")).font(.caption).foregroundStyle(.secondary) }
@@ -290,7 +271,7 @@ struct PopoverView: View {
                             .disabled(!preview && onSelectInputSource == nil)
                     }
                 }
-            }.frame(height: isSubmenu ? menuListHeight(count: inputSources.sources.count, rowHeight: 46, cap: 240) : 240)
+            }.frame(height: menuListHeight(count: inputSources.sources.count, rowHeight: 46, cap: 240))
         }.padding(18).onAppear {
             if !preview {
                 inputSources.refresh()
@@ -300,7 +281,7 @@ struct PopoverView: View {
     }
 
     private func moveSourceFocus(_ id: String, offset: Int) {
-        guard let index = inputSources.sources.firstIndex(where: { $0.id == id }), !inputSources.sources.isEmpty else { return }
+        guard let index = inputSources.sources.firstIndex(where: { $0.id == id }) else { return }
         focusedSource = inputSources.sources[min(max(0, index + offset), inputSources.sources.count - 1)].id
     }
 
@@ -342,7 +323,11 @@ struct PopoverView: View {
             ("inputSources", L("输入源"), "keyboard"), ("settings", L("设置…"), "gearshape"),
             ("files", L("文件与文件夹"), "folder"), ("projects", L("项目工作台"), "hammer"),
             ("applications", L("应用启动器"), "square.grid.3x3"), ("windows", L("所有窗口"), "rectangle.3.group")]
-        return apps + outputs + sources + devices + projectEntries + shortcuts + panes + actions.map {
+        let awake = store.keepAwake.status == nil
+            ? [MenuSearchEntry(id: "action:awakeStart", title: L("保持唤醒"), category: L("操作"), symbol: StatusSymbols.keepAwake, destination: .action("awakeStart"), aliases: ["keep awake", "caffeinate"]),
+               MenuSearchEntry(id: "action:awakeHour", title: L("保持唤醒 1 小时"), category: L("操作"), symbol: StatusSymbols.keepAwake, destination: .action("awakeHour"), aliases: ["keep awake", "caffeinate"])]
+            : [MenuSearchEntry(id: "action:awakeStop", title: L("停止保持唤醒"), category: L("操作"), symbol: StatusSymbols.keepAwake, destination: .action("awakeStop"), aliases: ["stop keep awake", "caffeinate"])]
+        return apps + outputs + sources + devices + projectEntries + shortcuts + panes + awake + actions.map {
             // The English key keeps actions findable in every interface language ("sound" → 声音输出).
             MenuSearchEntry(id: "action:" + $0.0, title: $0.1, category: L("操作"), symbol: $0.2, destination: .action($0.0), aliases: [$0.0])
         }
@@ -350,10 +335,6 @@ struct PopoverView: View {
     private var searchMatches: [MenuSearchEntry] {
         MenuSearchModel.results(searchEntries, query: appQuery)
     }
-    private var showingSearchResults: Bool {
-        !appQuery.isEmpty
-    }
-
     private var searchField: some View {
         TextField(L("搜索应用、设备与设置…"), text: $appQuery)
             .textFieldStyle(.roundedBorder).focused($searchFocused)
@@ -362,9 +343,9 @@ struct PopoverView: View {
                 searchIndex = 0
                 if !preview { shelf.discoverApplications() }
             }
-            .onSubmit { openSearchSelection() }
+            .onSubmit { _ = handleSearchKey(.open) }
             .onKeyPress(.downArrow) {
-                if searchMatches.isEmpty && appQuery.isEmpty { searchFocused = false; focusedStatus = .battery }
+                if appQuery.isEmpty { searchFocused = false; focusedStatus = .battery }
                 else { searchIndex = min(searchIndex + 1, max(0, searchMatches.count - 1)) }
                 return .handled
             }
@@ -375,20 +356,15 @@ struct PopoverView: View {
     /// ↑/↓ move through the results and Return opens the selection, even while an input method is
     /// composing. Without results the keys stay with the field, so the input method can still use them.
     private func handleSearchKey(_ key: SearchKeys.Key) -> Bool {
-        guard page == .status, !appQuery.isEmpty else { return false }
-        let count = searchMatches.count
-        guard count > 0 else { return false }
+        guard !appQuery.isEmpty else { return false }
+        let matches = searchMatches
+        guard !matches.isEmpty else { return false }
         switch key {
         case .up: searchIndex = max(0, searchIndex - 1)
-        case .down: searchIndex = min(searchIndex + 1, count - 1)
-        case .open: openSearchSelection()
+        case .down: searchIndex = min(searchIndex + 1, matches.count - 1)
+        case .open: if matches.indices.contains(searchIndex) { performSearchEntry(matches[searchIndex]) }
         }
         return true
-    }
-
-    private func openSearchSelection() {
-        guard searchMatches.indices.contains(searchIndex) else { return }
-        performSearchEntry(searchMatches[searchIndex])
     }
 
     private func performSearchEntry(_ entry: MenuSearchEntry) {
@@ -415,8 +391,7 @@ struct PopoverView: View {
             projects.open(project)
         case .settings(let destination): destination.open()
         case .action(let id):
-            let statusPages: [String: Page] = ["battery": .battery, "wifi": .wifi, "sound": .sound, "bluetooth": .bluetooth, "inputSources": .inputSources]
-            if let destination = statusPages[id] {
+            if let destination = Page(rawValue: id), Self.codingStatusPages.contains(destination) {
                 openSubmenu(destination, anchor: searchAnchor(entry))
                 return
             }
@@ -426,6 +401,9 @@ struct PopoverView: View {
             case "settings": onOpenSettings?(.general)
             case "files": page = .files
             case "projects": onOpenSettings?(.projects)
+            case "awakeStart": store.keepAwake.start(.indefinite)
+            case "awakeHour": store.keepAwake.start(.h1)
+            case "awakeStop": store.keepAwake.stop()
             case "applications": onQuickAction?(.applications)
             case "windows": onQuickAction?(.allWindows)
             default: break
@@ -479,32 +457,29 @@ struct PopoverView: View {
         }.padding(.horizontal, 18).padding(.bottom, 10)
     }
 
+    private func codingButton(_ page: Page, help: String, @ViewBuilder label: () -> some View) -> some View {
+        Button { openSubmenu(page) } label: { label() }
+            .help(help).background(SideSubmenuAnchor(id: page.rawValue))
+            .buttonStyle(MenuButtonStyle(selected: submenu.selection == page.rawValue, inset: 6))
+            .menuRowFocus(page, focus: $focusedStatus, open: { openSubmenu($0) }, move: moveStatusFocus)
+    }
+
     private var codingHome: some View {
         VStack(spacing: 0) {
             HStack {
-                Button { openSubmenu(.battery) } label: {
+                codingButton(.battery, help: store.snapshot.battery.detail) {
                     Label(store.snapshot.battery.availability == .available ? "\(store.snapshot.battery.level)%" : "—", systemImage: StatusSymbols.battery(store.snapshot.battery))
-                }.help(store.snapshot.battery.detail).background(SideSubmenuAnchor(id: "battery"))
-                    .buttonStyle(MenuButtonStyle(selected: submenu.selection == "battery", inset: 6))
-                    .menuRowFocus(.battery, focus: $focusedStatus, open: { openSubmenu($0) }, move: moveStatusFocus)
-                Button { openSubmenu(.wifi) } label: { Image(systemName: StatusSymbols.wifi(store.snapshot.wifi)) }.help(store.snapshot.wifi.detail).background(SideSubmenuAnchor(id: "wifi"))
-                    .buttonStyle(MenuButtonStyle(selected: submenu.selection == "wifi", inset: 6))
-                    .menuRowFocus(.wifi, focus: $focusedStatus, open: { openSubmenu($0) }, move: moveStatusFocus)
+                }
+                codingButton(.wifi, help: store.snapshot.wifi.detail) { Image(systemName: StatusSymbols.wifi(store.snapshot.wifi)) }
                     .accessibilityLabel("Wi-Fi")
-                Button { openSubmenu(.sound) } label: { Image(systemName: StatusSymbols.sound(store.snapshot.sound)) }.help(store.snapshot.sound.detail).background(SideSubmenuAnchor(id: "sound"))
-                    .buttonStyle(MenuButtonStyle(selected: submenu.selection == "sound", inset: 6))
-                    .menuRowFocus(.sound, focus: $focusedStatus, open: { openSubmenu($0) }, move: moveStatusFocus)
+                codingButton(.sound, help: store.snapshot.sound.detail) { Image(systemName: StatusSymbols.sound(store.snapshot.sound)) }
                     .accessibilityLabel(L("声音"))
-                Button { openSubmenu(.bluetooth) } label: { StatusIcon(name: StatusSymbols.bluetooth, size: 15, weight: .medium) }.help(store.snapshot.bluetooth.detail).background(SideSubmenuAnchor(id: "bluetooth"))
-                    .buttonStyle(MenuButtonStyle(selected: submenu.selection == "bluetooth", inset: 6))
-                    .menuRowFocus(.bluetooth, focus: $focusedStatus, open: { openSubmenu($0) }, move: moveStatusFocus)
+                codingButton(.bluetooth, help: store.snapshot.bluetooth.detail) { StatusIcon(name: StatusSymbols.bluetooth, size: 15, weight: .medium) }
                     .accessibilityLabel(L("蓝牙"))
-                Button { openSubmenu(.inputSources) } label: {
+                codingButton(.inputSources, help: L("切换输入源")) {
                     if let current = inputSources.current { InputSourceGlyph(source: current).frame(width: 14, height: 14) }
                     else { Image(systemName: "keyboard") }
-                }.help(L("切换输入源")).accessibilityLabel(L("输入源")).background(SideSubmenuAnchor(id: "inputSources"))
-                    .buttonStyle(MenuButtonStyle(selected: submenu.selection == "inputSources", inset: 6))
-                    .menuRowFocus(.inputSources, focus: $focusedStatus, open: { openSubmenu($0) }, move: moveStatusFocus)
+                }.accessibilityLabel(L("输入源"))
             }.controlSize(.small).foregroundStyle(.primary).padding(.horizontal, 18).padding(.bottom, 10)
             Divider()
             VStack(alignment: .leading, spacing: 10) {
@@ -533,10 +508,6 @@ struct PopoverView: View {
         }
     }
 
-    private var soundOutputs: some View {
-        SoundPanel(store: store, preview: preview, isSubmenu: isSubmenu)
-    }
-
     private var status: some View {
         VStack(spacing: 0) {
             statusRow(L("电池"), detail: store.snapshot.battery.availability == .available ? "\(store.snapshot.battery.level)%" + (store.snapshot.battery.charging ? " · " + L("正在充电") : store.snapshot.battery.low ? " · " + L("电量较低") : "") : store.snapshot.battery.detail, symbol: StatusSymbols.battery(store.snapshot.battery), destination: .battery)
@@ -561,6 +532,7 @@ struct PopoverView: View {
                 }
             }
             inputSourcePicker
+            statusRow(L("保持唤醒"), detail: store.snapshot.keepAwake?.until ?? L("已关闭"), symbol: StatusSymbols.keepAwake, destination: .keepAwake)
             HStack(spacing: 12) {
                 MuteButton(sound: store.snapshot.sound, store: store,
                            iconFont: .system(size: 14, weight: .medium), iconSize: 24)
@@ -579,7 +551,7 @@ struct PopoverView: View {
                 }.buttonStyle(MenuButtonStyle(selected: submenu.selection == "sound", inset: 4))
                     .help(fullStatusDetail(.sound))
                     .accessibilityLabel(L("声音") + ": " + fullStatusDetail(.sound))
-                    .menuRowFocus(statusPage(.sound), focus: $focusedStatus, open: { openSubmenu($0) }, move: moveStatusFocus)
+                    .menuRowFocus(.sound, focus: $focusedStatus, open: { openSubmenu($0) }, move: moveStatusFocus)
             }.padding(.horizontal, 16).padding(.bottom, 12)
             .background(SideSubmenuAnchor(id: "sound"))
             if store.snapshot.sound.muted == true {
@@ -592,22 +564,26 @@ struct PopoverView: View {
         ApplicationShelfModel.home(running: shelf.running, recentIDs: shelf.recentIDs, frontmostID: shelf.frontmostID)
     }
 
+    /// Positions freeze while the panel is open: launches append, quits close the gap.
+    private var displayedApplications: [ShelfApplication] {
+        frozenApplications.map { ApplicationShelfModel.stable(previous: $0, current: liveApplications) } ?? liveApplications
+    }
+
     private var runningApplications: some View {
-        // Positions freeze while the panel is open: launches append, quits close the gap.
-        let apps = frozenApplications.map { ApplicationShelfModel.stable(previous: $0, current: liveApplications) } ?? liveApplications
+        let apps = displayedApplications
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text(L("运行中的应用")).font(.caption2).foregroundStyle(.secondary)
                 Spacer()
                 Text("⌘1–9").font(.caption2).foregroundStyle(.secondary)
-                    .help(L("按 ⌘1–9 打开应用；搜索时按 ↑↓ 选择，Return 打开"))
+                    .help(L("按 ⌘1–9 切换应用，菜单保持打开，Esc 关闭；搜索时按 ↑↓ 选择，Return 打开"))
             }
             if apps.isEmpty {
                 Text(L("暂无运行中的应用")).font(.caption).foregroundStyle(.secondary)
             } else {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 6), spacing: 5) {
                     ForEach(Array(apps.prefix(12).enumerated()), id: \.element.id) { index, app in
-                        Button { if let url = app.url { onOpenApplication?(url) } } label: {
+                        Button { onSwitchApplication?(app) } label: {
                             Group {
                                 if let url = app.url {
                                     ApplicationIcon(url: url).frame(width: 28, height: 28)
@@ -627,7 +603,7 @@ struct PopoverView: View {
                             .help(index < 9 ? "\(app.name)  ⌘\(index + 1)" : app.name).accessibilityLabel(L("打开 %@", app.name))
                             .accessibilityValue(shelf.frontmostID == app.id ? L("当前应用") : L("正在运行"))
                             .contextMenu { applicationMenu(app) }
-                            .disabled(app.url == nil || (!preview && onOpenApplication == nil))
+                            .disabled(app.url == nil || (!preview && onSwitchApplication == nil))
                     }
                 }
             }
@@ -668,17 +644,20 @@ struct PopoverView: View {
         else { store.errorMessage = shelf.terminate(app, force: true) }
     }
 
-    private func statusRow(_ title: String, detail: String, symbol: String, destination: SettingsDestination) -> some View {
-        Button {
-            if destination == .sound { openSubmenu(.sound) }
-            else if destination == .wifi { openSubmenu(.wifi) }
-            else if destination == .bluetooth { openSubmenu(.bluetooth) }
-            else if destination == .battery { openSubmenu(.battery) }
-            else { destination.open() }
-        } label: {
-            HStack(alignment: .center, spacing: 12) {
-                StatusIcon(name: symbol, size: 14, weight: .medium).frame(width: 20).foregroundStyle(.primary)
-                Text(title).font(.system(size: 12, weight: .medium)).fixedSize()
+    private func statusRow(_ title: String, detail: String, symbol: String, destination: Page) -> some View {
+        let help = fullStatusDetail(destination)
+        return submenuRow(destination, title: title, detail: detail, help: help) {
+            StatusIcon(name: symbol, size: 14, weight: .medium).foregroundStyle(.primary)
+        }.accessibilityLabel(title + ": " + help)
+    }
+
+    private func submenuRow(_ destination: Page, title: String, detail: String, help: String,
+                            @ViewBuilder icon: () -> some View) -> some View {
+        Button { openSubmenu(destination) } label: {
+            HStack(spacing: destination == .inputSources ? 10 : 12) {
+                icon().frame(width: 20)
+                Text(title).font(.system(size: 12, weight: .medium))
+                    .fixedSize(horizontal: destination != .inputSources, vertical: destination != .inputSources)
                 Spacer(minLength: 8)
                 if statusWarning(destination) {
                     Image(systemName: "exclamationmark.circle").font(.system(size: 11)).foregroundStyle(.orange)
@@ -686,38 +665,32 @@ struct PopoverView: View {
                 Text(detail).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
                 Image(systemName: "arrowtriangle.right.fill").font(.system(size: 8)).foregroundStyle(.tertiary)
             }.padding(.horizontal, 10).frame(height: 36).contentShape(Rectangle())
-        }.buttonStyle(MenuButtonStyle(selected: submenu.selection == String(describing: destination)))
-            .padding(.horizontal, 8).help(fullStatusDetail(destination))
-            .accessibilityLabel(title + ": " + fullStatusDetail(destination))
-            .background(SideSubmenuAnchor(id: String(describing: destination)))
-            .menuRowFocus(statusPage(destination), focus: $focusedStatus, open: { openSubmenu($0) }, move: moveStatusFocus)
+        }.buttonStyle(MenuButtonStyle(selected: submenu.selection == destination.rawValue))
+            .padding(.horizontal, 8).help(help)
+            .background(SideSubmenuAnchor(id: destination.rawValue))
+            .menuRowFocus(destination, focus: $focusedStatus, open: { openSubmenu($0) }, move: moveStatusFocus)
     }
 
-    private func fullStatusDetail(_ destination: SettingsDestination) -> String {
+    private func fullStatusDetail(_ destination: Page) -> String {
         switch destination {
         case .battery: return store.snapshot.battery.detail
         case .wifi: return store.snapshot.wifi.detail
         case .bluetooth: return store.snapshot.bluetooth.detail
+        case .keepAwake: return store.snapshot.keepAwake?.until ?? L("已关闭")
         default: return store.snapshot.sound.detail
         }
     }
 
-    private func statusPage(_ destination: SettingsDestination) -> Page {
-        switch destination {
-        case .battery: return .battery
-        case .wifi: return .wifi
-        case .bluetooth: return .bluetooth
-        default: return .sound
-        }
-    }
+    private static let codingStatusPages: [Page] = [.battery, .wifi, .sound, .bluetooth, .inputSources]
+
     private func moveStatusFocus(from current: Page, offset: Int) {
-        let order: [Page] = codingLayout ? [.battery, .wifi, .sound, .bluetooth, .inputSources] : [.battery, .wifi, .bluetooth, .inputSources, .sound]
+        let order: [Page] = codingLayout ? Self.codingStatusPages : [.battery, .wifi, .bluetooth, .inputSources, .keepAwake, .sound]
         guard let index = order.firstIndex(of: current) else { return }
         let next = index + offset
         if next < 0 { searchFocused = true }
         else { focusedStatus = order[min(next, order.count - 1)] }
     }
-    private func statusWarning(_ destination: SettingsDestination) -> Bool {
+    private func statusWarning(_ destination: Page) -> Bool {
         switch destination {
         case .battery: return store.snapshot.battery.low
         case .wifi: return store.snapshot.wifi.connection == .disconnected || store.snapshot.wifi.pathUnavailable
@@ -760,6 +733,8 @@ struct PopoverView: View {
 /// pinyin input method would otherwise claim ↑/↓/Return for its candidate window.
 @MainActor final class SearchKeys: ObservableObject {
     @Published var commandHeld = false
+    /// Activates running-apps grid slot 0...8 (⌘1–9); set by the home page while it is on screen.
+    var activateSlot: ((Int) -> Void)?
     enum Key { case up, down, open }
     var handler: ((Key) -> Bool)?
 
