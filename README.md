@@ -28,7 +28,7 @@ Move FuseBar to Applications and open it. It lives in the menu bar and has no Do
 - **Running apps.** Up to 12 above search, most recent first. ⌘1–⌘9 open the first nine; hold Command to see their numbers. Right-click to hide, reveal in Finder, quit normally, or confirm a force quit.
 - **Input sources.** Pick any enabled input source by its native icon. After a switch, the ring shows the new source for two seconds, or always if you prefer.
 - **Coding layout.** Compact status icons plus each project's folder, preview, and repository links. Open the folder in the app you choose, such as Finder, Visual Studio Code, Cursor, Zed, Xcode, or Terminal.
-- **Keep Awake** (`caffeinate`). Prevent idle sleep indefinitely, for 1 or 5 hours, or until a set time; it stops if the Mac runs hot. It blocks idle sleep only; closing the lid still sleeps the Mac.
+- **Keep Awake** (`caffeinate`). Keep the screen on and the Mac awake, like Caffeine, indefinitely, for 1 or 5 hours, or until a set time; it stops if the Mac runs hot. Closing the lid still sleeps the Mac.
 - **Keyboard.** Record a quick-open shortcut to open FuseBar with search focused. ↑/↓ and Return pick a result, even while pinyin is composing; → opens a status's side menu and ← closes it; Escape closes the side menu, then the panel.
 - **Diagnostics.** Settings can copy a summary without Wi-Fi, device, file, or project names for a bug report. Error text is withheld from the copy and stays visible inside the app. FuseBar never checks for updates in the background.
 

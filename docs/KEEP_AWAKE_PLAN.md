@@ -27,7 +27,7 @@
 
 | 级别 | 作用 | 实现 | 权限 |
 | --- | --- | --- | --- |
-| A 防闲置 | 阻止闲置导致的系统睡眠（屏幕照常按系统设置熄灭；2026-12-20 去掉“屏幕保持常亮”选项） | `IOPMAssertionCreateWithName`：`kIOPMAssertPreventUserIdleSystemSleep`（等价 `caffeinate -i`） | 无 |
+| A 防闲置 | 按 Caffeine 行为：屏幕保持常亮，系统随之不睡眠；不提供开关（2026-12-20 改，原先只防系统睡眠，屏幕熄灭后用户以为失效） | `IOPMAssertionCreateWithName`：`kIOPMAssertionTypePreventUserIdleDisplaySleep`（等价 `caffeinate -d`） | 无 |
 | B 合盖运行 | 合盖、苹果菜单“睡眠”以外的情况下保持运行 | 特权 helper 设置 `SleepDisabled`（等价 `pmset -a disablesleep 1`），结束时恢复 | 管理员一次性批准后台项目 |
 | 外接显示器 | 系统原生合盖模式（显示器 + 电源 + 输入设备） | 不需要 B，只给说明 | 无 |
 

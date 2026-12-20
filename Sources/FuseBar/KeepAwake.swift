@@ -60,7 +60,7 @@ struct AwakeStatus: Equatable {
     }
 }
 
-/// IOPM idle-sleep assertions held for one session; they block idle sleep only.
+/// IOPM display-sleep assertion held for one session, like Caffeine: the screen stays on, so the system stays awake too. Lid close still sleeps.
 /// The assertions belong to this process, so the system drops them on exit.
 @MainActor
 final class KeepAwake: ObservableObject {
@@ -167,7 +167,7 @@ final class KeepAwake: ObservableObject {
     private func hold() -> Bool {
         release()
         var id = IOPMAssertionID(0)
-        guard IOPMAssertionCreateWithName(kIOPMAssertionTypePreventUserIdleSystemSleep as CFString, IOPMAssertionLevel(kIOPMAssertionLevelOn),
+        guard IOPMAssertionCreateWithName(kIOPMAssertionTypePreventUserIdleDisplaySleep as CFString, IOPMAssertionLevel(kIOPMAssertionLevelOn),
                                           "FuseBar keep awake" as CFString, &id) == kIOReturnSuccess else { return false }
         assertions = [id]
         return true
@@ -203,8 +203,8 @@ struct KeepAwakePanel: View {
     var body: some View {
         VStack(spacing: 0) {
             SystemMenuHeader(title: L("保持唤醒"), closesSubmenu: isSubmenu) { EmptyView() }
-            // Same idle-sleep assertion as `caffeinate -i`; the command name is not translated.
-            Text(verbatim: "caffeinate").font(.system(size: 11, design: .monospaced)).foregroundStyle(.secondary)
+            // Same display-sleep assertion as `caffeinate -d`; the command is not translated.
+            Text(verbatim: "caffeinate -d").font(.system(size: 11, design: .monospaced)).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 16).padding(.top, -8).padding(.bottom, 4)
             if awake.status == nil, let notice = awake.lastEnd?.notice { MenuNotice(text: notice, error: true) }
             TimelineView(.periodic(from: .now, by: 30)) { context in

@@ -641,6 +641,12 @@ Added Applications launcher and Mission Control buttons to the status panel. Ver
 - 侧边子菜单改为由 `NSHostingController.sizingOptions` 的 `.preferredContentSize` 驱动 popover 尺寸；离屏渲染（NSHostingView，宽 300，深色）确认各状态内容完整，包括“直到…”的时间输入框。这是模拟渲染，不是实机截图。
 - 以下项目**未在真机上验证**：空闲睡眠断言在锁屏/熄屏下是否阻止系统睡眠；热保护停止；`open "fusebar://awake/stop"`；真实应用里侧边 popover 在内容变化时的尺寸跟随。
 
+### 2026-12-20 保持唤醒改为 Caffeine 行为（屏幕常亮）
+
+- 用户反馈“保持唤醒不工作”。`pmset -g assertions` 显示 FuseBar 的 `PreventUserIdleSystemSleep` 已持有 1 小时 43 分，断言本身有效；实际现象是只防系统睡眠，屏幕照常熄灭并锁屏。
+- 断言改为 `kIOPMAssertionTypePreventUserIdleDisplaySleep`（等价 `caffeinate -d`），不提供开关；面板标注改为 `caffeinate -d`。build 与 test 通过。
+- 已观察（本机，安装到 /Applications 后重启）：上次会话自动恢复，`pmset -g assertions` 列出 `pid FuseBar PreventUserIdleDisplaySleep named: "FuseBar keep awake"`。尚未在真机上观察屏幕超过显示器睡眠时间仍保持常亮，也未验证屏保是否被阻止。
+
 ## 2026-12-20 运行应用网格连续切换（待真机验证）
 
 ⌘1–9 或点击网格图标切换应用后菜单保持打开；弹窗展示期间临时注册全局热键 ⌘1–9，FuseBar 非活动时另注册 Esc。

@@ -1,6 +1,6 @@
 # FuseBar · 产品与实施计划
 
-> 2026-12-20：App Store 渠道暂停，只发 GitHub；此决定取代下文 2026-10-19 的恢复商店决定。新增“保持唤醒”（仅防空闲睡眠，不含合盖运行，不安装特权 helper，无产品原则例外），见 [KEEP_AWAKE_PLAN.md](KEEP_AWAKE_PLAN.md)。菜单栏图标管理（Thaw 类）经评估不做，下文“不移动或注入其他菜单栏项目、不申请屏幕录制或辅助功能权限”继续有效。
+> 2026-12-20：App Store 渠道暂停，只发 GitHub；此决定取代下文 2026-10-19 的恢复商店决定。新增“保持唤醒”（按 Caffeine 行为保持屏幕常亮、防空闲睡眠，不含合盖运行，不安装特权 helper，无产品原则例外），见 [KEEP_AWAKE_PLAN.md](KEEP_AWAKE_PLAN.md)。菜单栏图标管理（Thaw 类）经评估不做，下文“不移动或注入其他菜单栏项目、不申请屏幕录制或辅助功能权限”继续有效。
 
 > 2026-10-19：按维护者新要求恢复 Mac App Store 发布，创建使用 `com.clothpath.fusebar` 的新商店条目，替代旧 `com.clothpath.mergebar` 条目。1.4.1 (10) 明确五种语言的定位权限用途与 Wi-Fi 面板入口；权限仍可选，不读取地理位置。GitHub 增加本机 self-hosted runner 的手动构建/发布流程，GitHub 渠道继续由独立托管 runner 验证公证后发布。此决定取代下文 2026-10-05 的“只走 GitHub”决定。
 
