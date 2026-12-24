@@ -188,10 +188,10 @@ struct StatusSnapshot: Equatable {
     /// Low battery on battery power turns the whole orb red, menu bar included.
     func batteryAlert(_ preferences: IndicatorPreferences) -> Bool { preferences.battery && battery.low }
 
-    /// Dedicated menu-bar battery + exclamation symbol replacing the orb when enabled.
-    func lowBatteryIconSymbol(_ preferences: IndicatorPreferences) -> String? {
+    /// Battery level for the red percentage + exclamation menu-bar icon replacing the orb when enabled.
+    func lowBatteryIconLevel(_ preferences: IndicatorPreferences) -> Int? {
         guard preferences.lowBatteryIcon, batteryAlert(preferences) else { return nil }
-        return StatusSymbols.battery(battery)
+        return min(100, max(0, battery.level))
     }
 
     func headline(_ preferences: IndicatorPreferences) -> String {

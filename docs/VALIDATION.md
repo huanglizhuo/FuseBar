@@ -668,3 +668,8 @@ Added Applications launcher and Mission Control buttons to the status panel. Ver
 - `zsh Scripts/build.sh` 通过；`zsh Scripts/test.sh` 通过（108 项 XCTest + 29 项 Swift Testing，共 137 项，零失败），日志 `/tmp/fusebar-lowbattery-build.log`、`/tmp/fusebar-lowbattery-tests.log`。`git diff --check` 通过。未新增源文件或依赖，无需重新生成 Xcode 工程。
 - 离屏渲染 `LowBatteryMenuIcon`（4 倍，浅/深背景，10% 与 19% 电池档位）确认仅显示红色电池与感叹号、无其他圆环或文字残留（模拟渲染 `/tmp/lowbattery-preview.png`，非真机菜单栏截图）；像素测试确认非模板且含不透明红色像素。未在真实菜单栏低电量硬件状态下观察切换，未安装到 `/Applications`、未发布。
 - 本机更新（2026-12-24）：代码与测试提交推送到 `origin/main`（未升版本号、未创建公开 release tag）。用 `xcodebuild archive` + `Distribution/DeveloperID.plist` 导出 Release 通用架构（arm64 + x86_64）构建；导出的 designated requirement 与原 `/Applications` 安装完全一致，Developer ID Team `N9Q47Y2LQ4`，严格签名验证通过。旧版 1.6.1 (14) 备份至 `/tmp/FuseBar-before-lowbattery-icon.Pm8AE3/FuseBar.app`，新包经 `ditto` 安装到 `/Applications/FuseBar.app`，安装后 `codesign --verify --deep --strict` 通过；`open` 重启后确认进程（PID 78940）从 `/Applications/FuseBar.app/Contents/MacOS/FuseBar` 运行，用户偏好未重置。
+
+### 2026-12-24 低电量警示改为百分比数字（按反馈修正）
+
+- 用户反馈「需要显示剩余电量数字+感叹号，不是电池框的 icon」。`LowBatteryMenuIcon` 改为单个 `Text("\(level)%!")`（12.5pt bold、monospacedDigit、红色、38×22 pt 固定宽度），不再绘制电池框；触发条件、默认开启与持久化键 `lowBatteryIcon` 不变。5 种语言设置文案同步改为「红色电量数字/百分比和感叹号」。首次预览发现 34pt 宽截断为 `1…`，改为单 Text + 38pt 宽后离屏预览确认 `19%!`、`10%!`、`9%!`、`3%!` 在浅/深背景下完整无截断（`/tmp/lowbattery-num-preview.png`，模拟渲染非真机菜单栏截图）。
+- `zsh Scripts/test.sh` 通过（108 项 XCTest + 29 项 Swift Testing，零失败，日志 `/tmp/fusebar-lowbattery-num-tests.log`）；Release 通用架构 Developer ID 归档导出通过，严格签名与 designated requirement 校验通过。替换 `/Applications/FuseBar.app` 并重启后进程从该路径运行（PID 81365），二进制 SHA-256 与导出包一致，旧包备份至 `/tmp/FuseBar-before-lowbattery-num.uoEq6q/FuseBar.app`。

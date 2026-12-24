@@ -249,22 +249,22 @@ struct BatteryAlertTests {
         var status = StatusSnapshot.normal
         status.battery.level = 20
         let enabled = IndicatorPreferences()
-        #expect(status.lowBatteryIconSymbol(enabled) == nil)
+        #expect(status.lowBatteryIconLevel(enabled) == nil)
         status.battery.level = 19
-        #expect(status.lowBatteryIconSymbol(enabled) == "battery.25percent")
+        #expect(status.lowBatteryIconLevel(enabled) == 19)
         status.battery.level = 9
-        #expect(status.lowBatteryIconSymbol(enabled) == "battery.0percent")
+        #expect(status.lowBatteryIconLevel(enabled) == 9)
         status.battery.externalPower = true
-        #expect(status.lowBatteryIconSymbol(enabled) == nil)
+        #expect(status.lowBatteryIconLevel(enabled) == nil)
         status.battery.externalPower = false
         var off = enabled
         off.lowBatteryIcon = false
-        #expect(status.lowBatteryIconSymbol(off) == nil)
+        #expect(status.lowBatteryIconLevel(off) == nil)
         #expect(status.batteryAlert(off))
         var hidden = enabled
         hidden.battery = false
-        #expect(status.lowBatteryIconSymbol(hidden) == nil)
-        #expect(StatusSnapshot().lowBatteryIconSymbol(enabled) == nil)
+        #expect(status.lowBatteryIconLevel(hidden) == nil)
+        #expect(StatusSnapshot().lowBatteryIconLevel(enabled) == nil)
     }
 }
 

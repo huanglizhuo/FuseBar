@@ -76,9 +76,9 @@
 "底部显示" = "Bottom slot";
 "状态提醒与音量四点" = "Alerts & volume dots";
 "电量百分比数字" = "Battery percentage";
-"低电量显示红色电池和感叹号" = "Show red battery and exclamation mark on low battery";
+"低电量显示红色电量数字和感叹号" = "Show red battery percentage and exclamation mark on low battery";
 "音量百分比数字" = "Volume percentage";
-"电量数字显示在外环顶部的缺口中。选择音量数字后，圆环底部常显音量百分比，不可读时回落到提醒与四点。未接电源且电量低于 20% 时，默认把菜单栏图标换成红色电池和感叹号（关闭此选项后整个圆环变为红色）；面板中的圆环充电时为绿色。" = "The battery percentage sits in the opening at the top of the ring. With the volume number chosen, the bottom of the orb always shows the volume and falls back to alerts and dots when it can’t be read. Below 20% on battery power the menu bar icon becomes a red battery and exclamation mark by default (turn this option off to tint the whole orb red instead); in the panel the ring turns green while charging.";
+"电量数字显示在外环顶部的缺口中。选择音量数字后，圆环底部常显音量百分比，不可读时回落到提醒与四点。未接电源且电量低于 20% 时，默认把菜单栏图标换成红色电量百分比和感叹号（关闭此选项后整个圆环变为红色）；面板中的圆环充电时为绿色。" = "The battery percentage sits in the opening at the top of the ring. With the volume number chosen, the bottom of the orb always shows the volume and falls back to alerts and dots when it can’t be read. Below 20% on battery power the menu bar icon becomes red battery percentage digits and an exclamation mark by default (turn this option off to tint the whole orb red instead); in the panel the ring turns green while charging.";
 "悬停摘要包含蓝牙状态" = "Include Bluetooth in hover summary";
 "登录时启动" = "Launch at login";
 "在系统设置中批准登录启动" = "Approve launch at login in System Settings";

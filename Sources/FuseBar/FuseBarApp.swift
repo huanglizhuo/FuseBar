@@ -4,7 +4,7 @@ import SwiftUI
 
 private enum StatusItemIcon: Equatable {
     case orb(OrbPresentation)
-    case lowBattery(String)
+    case lowBattery(Int)
 }
 
 @main
@@ -331,15 +331,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
 
     private func updateIcon(_ snapshot: StatusSnapshot, _ preferences: IndicatorPreferences, inputSource: KeyboardSource? = nil) {
         let scale = item?.button?.window?.backingScaleFactor ?? NSScreen.main?.backingScaleFactor ?? 2
-        let lowBatterySymbol = snapshot.lowBatteryIconSymbol(preferences)
-        let icon: StatusItemIcon = lowBatterySymbol.map(StatusItemIcon.lowBattery)
+        let lowBatteryLevel = snapshot.lowBatteryIconLevel(preferences)
+        let icon: StatusItemIcon = lowBatteryLevel.map(StatusItemIcon.lowBattery)
             ?? .orb(OrbPresentation(snapshot, preferences, inputSource: inputSource, scale: scale))
-        let baseLength: CGFloat = lowBatterySymbol != nil ? 32 : 28
-        let criticalLevel = lowBatterySymbol == nil && preferences.battery && snapshot.battery.critical ? snapshot.battery.level : nil
+        let baseLength: CGFloat = lowBatteryLevel != nil ? 38 : 28
+        let criticalLevel = lowBatteryLevel == nil && preferences.battery && snapshot.battery.critical ? snapshot.battery.level : nil
         if icon != renderedIcon {
             switch icon {
-            case .lowBattery(let symbol):
-                let renderer = ImageRenderer(content: LowBatteryMenuIcon(batterySymbol: symbol).environment(\.colorScheme, .light))
+            case .lowBattery(let level):
+                let renderer = ImageRenderer(content: LowBatteryMenuIcon(level: level).environment(\.colorScheme, .light))
                 renderer.scale = scale
                 if let image = renderer.nsImage {
                     image.isTemplate = false

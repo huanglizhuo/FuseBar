@@ -131,7 +131,7 @@ final class CenterIndicatorTests: XCTestCase {
     }
 
     @MainActor func testLowBatteryMenuIconRendersOpaqueRedPixelsAndNotTemplate() throws {
-        let renderer = ImageRenderer(content: LowBatteryMenuIcon(batterySymbol: "battery.25percent")
+        let renderer = ImageRenderer(content: LowBatteryMenuIcon(level: 15)
             .environment(\.colorScheme, .light))
         renderer.scale = 2
         let image = try XCTUnwrap(renderer.nsImage)

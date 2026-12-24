@@ -139,21 +139,19 @@ struct OrbPresentation: Equatable {
     }
 }
 
-/// Menu-bar replacement for low battery: only a red level battery symbol and an exclamation mark.
+/// Menu-bar replacement for low battery: red percentage digits and an exclamation mark, no battery frame.
 struct LowBatteryMenuIcon: View {
-    let batterySymbol: String
+    let level: Int
 
     var body: some View {
-        HStack(spacing: 1) {
-            Image(systemName: batterySymbol)
-                .font(.system(size: 13, weight: .semibold))
-            Image(systemName: "exclamationmark")
-                .font(.system(size: 12, weight: .bold))
-        }
-        .symbolRenderingMode(.monochrome)
-        .foregroundStyle(Color.red)
-        .frame(width: 32, height: 22)
-        .accessibilityHidden(true)
+        Text("\(min(100, max(0, level)))%!")
+            .font(.system(size: 12.5, weight: .bold))
+            .monospacedDigit()
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
+            .foregroundStyle(Color.red)
+            .frame(width: 38, height: 22)
+            .accessibilityHidden(true)
     }
 }
 
