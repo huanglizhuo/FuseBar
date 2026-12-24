@@ -141,6 +141,7 @@ struct IndicatorPreferences: Equatable {
     var sound = true
     var center: CenterIndicator = .network
     var bottomIndicator: BottomIndicator = .status
+    var lowBatteryIcon = true
     var centerEnabled: Bool { center == .network ? wifi : sound }
     var anyEnabled: Bool { battery || wifi || sound }
 }
@@ -186,6 +187,12 @@ struct StatusSnapshot: Equatable {
 
     /// Low battery on battery power turns the whole orb red, menu bar included.
     func batteryAlert(_ preferences: IndicatorPreferences) -> Bool { preferences.battery && battery.low }
+
+    /// Dedicated menu-bar battery + exclamation symbol replacing the orb when enabled.
+    func lowBatteryIconSymbol(_ preferences: IndicatorPreferences) -> String? {
+        guard preferences.lowBatteryIcon, batteryAlert(preferences) else { return nil }
+        return StatusSymbols.battery(battery)
+    }
 
     func headline(_ preferences: IndicatorPreferences) -> String {
         switch badge(preferences) {

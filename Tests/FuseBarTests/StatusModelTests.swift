@@ -237,6 +237,18 @@ final class StatusModelTests: XCTestCase {
         XCTAssertTrue(second.preferences.battery)
     }
 
+    @MainActor func testLowBatteryIconPreferenceDefaultsOnAndPersistsOff() {
+        let suite = "FuseBarTests.LowBatteryIcon.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let first = StatusStore(defaults: defaults, demo: true)
+        XCTAssertTrue(first.preferences.lowBatteryIcon)
+        first.preferences.lowBatteryIcon = false
+        XCTAssertFalse(StatusStore(defaults: defaults, demo: true).preferences.lowBatteryIcon)
+        first.preferences.lowBatteryIcon = true
+        XCTAssertTrue(StatusStore(defaults: defaults, demo: true).preferences.lowBatteryIcon)
+    }
+
     @MainActor func testRetiredBottomBatteryModeKeepsTheNumberAtTheTop() {
         let suite = "FuseBarTests.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite)!

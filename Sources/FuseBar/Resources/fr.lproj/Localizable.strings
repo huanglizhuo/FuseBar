@@ -76,8 +76,9 @@
 "底部显示" = "Zone inférieure";
 "状态提醒与音量四点" = "Alertes et points de volume";
 "电量百分比数字" = "Pourcentage de batterie";
+"低电量显示红色电池和感叹号" = "Batterie rouge et point d’exclamation si batterie faible";
 "音量百分比数字" = "Pourcentage de volume";
-"电量数字显示在外环顶部的缺口中。选择音量数字后，圆环底部常显音量百分比，不可读时回落到提醒与四点。未接电源且电量低于 20% 时，整个图标变为红色；面板中的圆环充电时为绿色。" = "Le pourcentage de batterie s’affiche dans l’ouverture en haut de l’anneau. Avec le chiffre du volume, le bas de l’anneau affiche en permanence le volume et revient aux alertes et aux points s’il est illisible. Sous 20 % sur batterie, toute l’icône passe au rouge ; dans le panneau, l’anneau devient vert pendant la charge.";
+"电量数字显示在外环顶部的缺口中。选择音量数字后，圆环底部常显音量百分比，不可读时回落到提醒与四点。未接电源且电量低于 20% 时，默认把菜单栏图标换成红色电池和感叹号（关闭此选项后整个圆环变为红色）；面板中的圆环充电时为绿色。" = "Le pourcentage de batterie s’affiche dans l’ouverture en haut de l’anneau. Avec le chiffre du volume, le bas de l’anneau affiche en permanence le volume et revient aux alertes et aux points s’il est illisible. Sous 20 % sur batterie, l’icône de la barre de menus devient par défaut une batterie rouge avec un point d’exclamation (désactivez cette option pour colorer tout l’anneau en rouge) ; dans le panneau, l’anneau devient vert pendant la charge.";
 "悬停摘要包含蓝牙状态" = "Inclure Bluetooth dans l’infobulle";
 "登录时启动" = "Ouvrir à la connexion";
 "在系统设置中批准登录启动" = "Autoriser l’ouverture dans Réglages Système";

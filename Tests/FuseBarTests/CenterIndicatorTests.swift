@@ -129,4 +129,25 @@ final class CenterIndicatorTests: XCTestCase {
         XCTAssertEqual(OrbPresentation(original, .init(), scale: 2), OrbPresentation(changed, .init(), scale: 2))
         XCTAssertEqual(try pixels(original), try pixels(changed))
     }
+
+    @MainActor func testLowBatteryMenuIconRendersOpaqueRedPixelsAndNotTemplate() throws {
+        let renderer = ImageRenderer(content: LowBatteryMenuIcon(batterySymbol: "battery.25percent")
+            .environment(\.colorScheme, .light))
+        renderer.scale = 2
+        let image = try XCTUnwrap(renderer.nsImage)
+        image.isTemplate = false
+        XCTAssertFalse(image.isTemplate)
+        let cgImage = try XCTUnwrap(image.cgImage(forProposedRect: nil, context: nil, hints: nil))
+        let rep = NSBitmapImageRep(cgImage: cgImage)
+        var foundRed = false
+        for y in 0..<rep.pixelsHigh {
+            for x in 0..<rep.pixelsWide {
+                guard let color = rep.colorAt(x: x, y: y)?.usingColorSpace(.sRGB) else { continue }
+                if color.alphaComponent > 0.9, color.redComponent > 0.8, color.greenComponent < 0.4, color.blueComponent < 0.4 {
+                    foundRed = true
+                }
+            }
+        }
+        XCTAssertTrue(foundRed)
+    }
 }

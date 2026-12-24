@@ -2,6 +2,11 @@ import AppKit
 import Combine
 import SwiftUI
 
+private enum StatusItemIcon: Equatable {
+    case orb(OrbPresentation)
+    case lowBattery(String)
+}
+
 @main
 struct FuseBarApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
@@ -11,7 +16,7 @@ struct FuseBarApp: App {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSWindowDelegate {
     private var item: NSStatusItem?
-    private var renderedOrb: OrbPresentation?
+    private var renderedIcon: StatusItemIcon?
     private var displayedCriticalLevel: Int?
     private let popover: NSPopover
     private let sideSubmenu: SideSubmenu
@@ -326,21 +331,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
 
     private func updateIcon(_ snapshot: StatusSnapshot, _ preferences: IndicatorPreferences, inputSource: KeyboardSource? = nil) {
         let scale = item?.button?.window?.backingScaleFactor ?? NSScreen.main?.backingScaleFactor ?? 2
-        let presentation = OrbPresentation(snapshot, preferences, inputSource: inputSource, scale: scale)
-        if presentation != renderedOrb {
-            let renderer = ImageRenderer(content: OrbView(snapshot: snapshot, preferences: preferences, ink: .black, emphasized: true, inputSource: inputSource)
-                .frame(width: 22, height: 22).environment(\.colorScheme, .light))
-            renderer.scale = scale
-            if let image = renderer.nsImage {
-                // A low battery keeps the orb's own red; otherwise the menu bar tints the template.
-                image.isTemplate = !snapshot.batteryAlert(preferences)
-                item?.button?.image = image
-                renderedOrb = presentation
+        let lowBatterySymbol = snapshot.lowBatteryIconSymbol(preferences)
+        let icon: StatusItemIcon = lowBatterySymbol.map(StatusItemIcon.lowBattery)
+            ?? .orb(OrbPresentation(snapshot, preferences, inputSource: inputSource, scale: scale))
+        let baseLength: CGFloat = lowBatterySymbol != nil ? 32 : 28
+        let criticalLevel = lowBatterySymbol == nil && preferences.battery && snapshot.battery.critical ? snapshot.battery.level : nil
+        if icon != renderedIcon {
+            switch icon {
+            case .lowBattery(let symbol):
+                let renderer = ImageRenderer(content: LowBatteryMenuIcon(batterySymbol: symbol).environment(\.colorScheme, .light))
+                renderer.scale = scale
+                if let image = renderer.nsImage {
+                    image.isTemplate = false
+                    item?.button?.image = image
+                    item?.length = baseLength
+                    renderedIcon = icon
+                }
+            case .orb:
+                let renderer = ImageRenderer(content: OrbView(snapshot: snapshot, preferences: preferences, ink: .black, emphasized: true, inputSource: inputSource)
+                    .frame(width: 22, height: 22).environment(\.colorScheme, .light))
+                renderer.scale = scale
+                if let image = renderer.nsImage {
+                    // A low battery keeps the orb's own red; otherwise the menu bar tints the template.
+                    image.isTemplate = !snapshot.batteryAlert(preferences)
+                    item?.button?.image = image
+                    item?.length = criticalLevel != nil ? NSStatusItem.variableLength : baseLength
+                    renderedIcon = icon
+                }
             }
         }
-        // A critical battery gets a persistent symbol + level readout next to the
-        // orb, red like the orb itself (critical is always also low).
-        let criticalLevel = preferences.battery && snapshot.battery.critical ? snapshot.battery.level : nil
+        // With the dedicated low-battery icon off, critical battery also appends its red level readout.
         if let criticalLevel, criticalLevel != displayedCriticalLevel {
             let attachment = NSTextAttachment()
             let glyph = NSImage(systemSymbolName: "battery.25percent", accessibilityDescription: nil)?
@@ -358,7 +378,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
             item?.length = NSStatusItem.variableLength
         } else if criticalLevel == nil, displayedCriticalLevel != nil, let item {
             item.button?.attributedTitle = NSAttributedString()
-            item.length = 28
+            item.length = baseLength
         }
         displayedCriticalLevel = criticalLevel
         let summary = snapshot.accessibilitySummary(preferences) + (inputSource.map { " · " + $0.name } ?? "")

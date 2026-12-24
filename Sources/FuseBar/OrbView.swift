@@ -139,6 +139,24 @@ struct OrbPresentation: Equatable {
     }
 }
 
+/// Menu-bar replacement for low battery: only a red level battery symbol and an exclamation mark.
+struct LowBatteryMenuIcon: View {
+    let batterySymbol: String
+
+    var body: some View {
+        HStack(spacing: 1) {
+            Image(systemName: batterySymbol)
+                .font(.system(size: 13, weight: .semibold))
+            Image(systemName: "exclamationmark")
+                .font(.system(size: 12, weight: .bold))
+        }
+        .symbolRenderingMode(.monochrome)
+        .foregroundStyle(Color.red)
+        .frame(width: 32, height: 22)
+        .accessibilityHidden(true)
+    }
+}
+
 /// Single geometry shared by the actual status item, onboarding and the fixture gallery.
 struct OrbView: View {
     let snapshot: StatusSnapshot

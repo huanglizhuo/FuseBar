@@ -661,3 +661,10 @@ Added Applications launcher and Mission Control buttons to the status panel. Ver
 | C4 | 点击目标应用窗口、点击状态按钮、打开设置仍关闭菜单；关闭后 ⌘1–9 / Esc 在其他应用中恢复原样 | 待真机验证 |
 | C5 | 目标应用已隐藏/最小化/无窗口时切换是否可见（`activate` 加 `openApplication`） | 待真机验证 |
 | C6 | 其他应用已占用 ⌘数字热键时的表现（注册失败则回退为菜单内 ⌘N） | 待真机验证 |
+
+## 2026-12-24 低电量红色电池警示图标（默认开启）
+
+- 新增 `IndicatorPreferences.lowBatteryIcon`（持久化键 `lowBatteryIcon`，默认 true）与设置项「低电量显示红色电池和感叹号」，关闭电池外环时该开关禁用。未接电源且电量低于 20%（沿用 `battery.low`）时，菜单栏图标替换为 32×22 pt 非模板图：红色 `battery.0percent` / `battery.25percent` 加红色 `exclamationmark`；不再叠加严重低电百分比文字，输入法图标不抢占。关闭选项后恢复原红圆环及 <10% 的百分比后缀；电量回到 20% 或接上电源恢复普通圆环，长度回到 28 pt。
+- `zsh Scripts/build.sh` 通过；`zsh Scripts/test.sh` 通过（108 项 XCTest + 29 项 Swift Testing，共 137 项，零失败），日志 `/tmp/fusebar-lowbattery-build.log`、`/tmp/fusebar-lowbattery-tests.log`。`git diff --check` 通过。未新增源文件或依赖，无需重新生成 Xcode 工程。
+- 离屏渲染 `LowBatteryMenuIcon`（4 倍，浅/深背景，10% 与 19% 电池档位）确认仅显示红色电池与感叹号、无其他圆环或文字残留（模拟渲染 `/tmp/lowbattery-preview.png`，非真机菜单栏截图）；像素测试确认非模板且含不透明红色像素。未在真实菜单栏低电量硬件状态下观察切换，未安装到 `/Applications`、未发布。
+- 本机更新（2026-12-24）：代码与测试提交推送到 `origin/main`（未升版本号、未创建公开 release tag）。用 `xcodebuild archive` + `Distribution/DeveloperID.plist` 导出 Release 通用架构（arm64 + x86_64）构建；导出的 designated requirement 与原 `/Applications` 安装完全一致，Developer ID Team `N9Q47Y2LQ4`，严格签名验证通过。旧版 1.6.1 (14) 备份至 `/tmp/FuseBar-before-lowbattery-icon.Pm8AE3/FuseBar.app`，新包经 `ditto` 安装到 `/Applications/FuseBar.app`，安装后 `codesign --verify --deep --strict` 通过；`open` 重启后确认进程（PID 78940）从 `/Applications/FuseBar.app/Contents/MacOS/FuseBar` 运行，用户偏好未重置。

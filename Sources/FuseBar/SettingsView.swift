@@ -57,6 +57,8 @@ struct SettingsView: View {
             Toggle(L("电池 · 外环"), isOn: $store.preferences.battery)
             Toggle(L("电量百分比数字"), isOn: $store.preferences.batteryNumber)
                 .disabled(!store.preferences.battery).padding(.leading, 18)
+            Toggle(L("低电量显示红色电池和感叹号"), isOn: $store.preferences.lowBatteryIcon)
+                .disabled(!store.preferences.battery).padding(.leading, 18)
             Toggle(L("网络状态与提醒"), isOn: $store.preferences.wifi)
             Toggle(L("声音状态与音量"), isOn: $store.preferences.sound)
             Picker(L("底部显示"), selection: $store.preferences.bottomIndicator) {
@@ -65,7 +67,7 @@ struct SettingsView: View {
             }
             Text(L("平时四点表示约 25%、50%、75%、100% 的音量；有提醒时替换为最重要的一项：严重低电、断网、低电、充电或静音。全部状态可在详情中查看。"))
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            Text(L("电量数字显示在外环顶部的缺口中。选择音量数字后，圆环底部常显音量百分比，不可读时回落到提醒与四点。未接电源且电量低于 20% 时，整个图标变为红色；面板中的圆环充电时为绿色。"))
+            Text(L("电量数字显示在外环顶部的缺口中。选择音量数字后，圆环底部常显音量百分比，不可读时回落到提醒与四点。未接电源且电量低于 20% 时，默认把菜单栏图标换成红色电池和感叹号（关闭此选项后整个圆环变为红色）；面板中的圆环充电时为绿色。"))
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             Divider()
             Toggle(L("悬停摘要包含蓝牙状态"), isOn: $store.preferences.bluetooth)

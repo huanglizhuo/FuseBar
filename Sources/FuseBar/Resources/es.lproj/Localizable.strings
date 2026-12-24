@@ -76,8 +76,9 @@
 "底部显示" = "Indicador inferior";
 "状态提醒与音量四点" = "Alertas y puntos de volumen";
 "电量百分比数字" = "Porcentaje de batería";
+"低电量显示红色电池和感叹号" = "Mostrar batería roja y exclamación con batería baja";
 "音量百分比数字" = "Porcentaje de volumen";
-"电量数字显示在外环顶部的缺口中。选择音量数字后，圆环底部常显音量百分比，不可读时回落到提醒与四点。未接电源且电量低于 20% 时，整个图标变为红色；面板中的圆环充电时为绿色。" = "El porcentaje de batería aparece en la abertura superior del anillo. Con el número de volumen, la parte inferior del anillo muestra siempre el volumen y vuelve a las alertas y a los puntos si no se puede leer. Por debajo del 20 % con batería, todo el icono se vuelve rojo; en el panel, el anillo se vuelve verde durante la carga.";
+"电量数字显示在外环顶部的缺口中。选择音量数字后，圆环底部常显音量百分比，不可读时回落到提醒与四点。未接电源且电量低于 20% 时，默认把菜单栏图标换成红色电池和感叹号（关闭此选项后整个圆环变为红色）；面板中的圆环充电时为绿色。" = "El porcentaje de batería aparece en la abertura superior del anillo. Con el número de volumen, la parte inferior del anillo muestra siempre el volumen y vuelve a las alertas y a los puntos si no se puede leer. Por debajo del 20 % con batería, el icono de la barra de menús pasa por defecto a ser una batería roja con un signo de exclamación (desactiva esta opción para que todo el anillo se vuelva rojo); en el panel, el anillo se vuelve verde durante la carga.";
 "悬停摘要包含蓝牙状态" = "Incluir Bluetooth en la descripción";
 "登录时启动" = "Abrir al iniciar sesión";
 "在系统设置中批准登录启动" = "Permitir el inicio en Ajustes del Sistema";

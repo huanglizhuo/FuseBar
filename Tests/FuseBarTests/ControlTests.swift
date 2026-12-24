@@ -244,6 +244,28 @@ struct BatteryAlertTests {
         status.battery.availability = .unavailable
         #expect(!status.batteryAlert(IndicatorPreferences()))
     }
+
+    @Test func lowBatteryMenuIconDefaultsOnAndRespectsBoundariesAndToggles() {
+        var status = StatusSnapshot.normal
+        status.battery.level = 20
+        let enabled = IndicatorPreferences()
+        #expect(status.lowBatteryIconSymbol(enabled) == nil)
+        status.battery.level = 19
+        #expect(status.lowBatteryIconSymbol(enabled) == "battery.25percent")
+        status.battery.level = 9
+        #expect(status.lowBatteryIconSymbol(enabled) == "battery.0percent")
+        status.battery.externalPower = true
+        #expect(status.lowBatteryIconSymbol(enabled) == nil)
+        status.battery.externalPower = false
+        var off = enabled
+        off.lowBatteryIcon = false
+        #expect(status.lowBatteryIconSymbol(off) == nil)
+        #expect(status.batteryAlert(off))
+        var hidden = enabled
+        hidden.battery = false
+        #expect(status.lowBatteryIconSymbol(hidden) == nil)
+        #expect(StatusSnapshot().lowBatteryIconSymbol(enabled) == nil)
+    }
 }
 
 struct OrbRingTests {

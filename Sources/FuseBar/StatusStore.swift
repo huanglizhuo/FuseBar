@@ -19,6 +19,7 @@ final class StatusStore: NSObject, ObservableObject, CBCentralManagerDelegate, C
             defaults.set(preferences.sound, forKey: "showSound")
             defaults.set(preferences.center.rawValue, forKey: "centerIndicator")
             defaults.set(preferences.bottomIndicator.rawValue, forKey: "bottomIndicator")
+            defaults.set(preferences.lowBatteryIcon, forKey: "lowBatteryIcon")
         }
     }
     @Published private(set) var networkNameAccess: NetworkNameAccess = .unknown
@@ -74,12 +75,13 @@ final class StatusStore: NSObject, ObservableObject, CBCentralManagerDelegate, C
         // A stored "batteryLevel" bottom mode no longer parses and falls back to .status;
         // its battery number now shows at the top, which is on by default.
         defaults.register(defaults: ["showBattery": true, "showBatteryNumber": true, "showWiFi": true, "showBluetooth": true, "showSound": true,
-                                     "bottomIndicator": BottomIndicator.status.rawValue])
+                                     "bottomIndicator": BottomIndicator.status.rawValue, "lowBatteryIcon": true])
         preferences = IndicatorPreferences(battery: defaults.bool(forKey: "showBattery"), batteryNumber: defaults.bool(forKey: "showBatteryNumber"),
                                            wifi: defaults.bool(forKey: "showWiFi"),
                                            bluetooth: defaults.bool(forKey: "showBluetooth"), sound: defaults.bool(forKey: "showSound"),
                                            center: CenterIndicator(rawValue: defaults.string(forKey: "centerIndicator") ?? "") ?? .network,
-                                           bottomIndicator: BottomIndicator(rawValue: defaults.string(forKey: "bottomIndicator") ?? "") ?? .status)
+                                           bottomIndicator: BottomIndicator(rawValue: defaults.string(forKey: "bottomIndicator") ?? "") ?? .status,
+                                           lowBatteryIcon: defaults.bool(forKey: "lowBatteryIcon"))
         super.init()
         awakeSubscription = keepAwake.$status.sink { [weak self] in self?.snapshot.keepAwake = $0 }
         if demo {
