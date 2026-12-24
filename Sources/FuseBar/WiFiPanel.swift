@@ -258,27 +258,30 @@ struct WiFiPanel: View {
                     if enabled { controller.setPower(true) { store.refresh() } }
                     else { clearSelection(); confirmPowerOff = true }
                 })).labelsHidden().toggleStyle(.switch).controlSize(.small)
+                    .accessibilityLabel("Wi-Fi")
                     .disabled(controller.busy || (wifi.connection != .off && !powered))
             }
             if wifi.connection == .connected {
                 HStack(spacing: 10) {
                     DeviceMenuIcon(symbol: StatusSymbols.wifi(wifi), selected: true)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(wifi.name ?? L("已连接 · 网络名称暂不可用")).font(.system(size: 13, weight: .medium)).lineLimit(1)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(wifi.name ?? L("已连接 · 网络名称暂不可用")).font(.system(size: 13, weight: .medium))
+                            .lineLimit(1).truncationMode(.tail)
                         Text(wifi.pathUnavailable ? L("已连接 · 系统报告网络不可用") : wifi.hotspotStyle ? L("热点 / 按流量计费网络 · 已连接") : L("已连接"))
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.caption).foregroundStyle(.secondary).lineLimit(1)
                     }
-                    Spacer(minLength: 4)
+                    Spacer(minLength: 8)
                     Image(systemName: "checkmark").font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(Color.accentColor).accessibilityHidden(true)
                 }.padding(10).background(Color.accentColor.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
-                    .padding(.horizontal, 8).padding(.bottom, 8).help(wifi.detail)
+                    .padding(.horizontal, 12).padding(.top, 12).padding(.bottom, 8).help(wifi.detail)
             } else {
-                MenuNotice(text: wifi.detail)
+                MenuNotice(text: wifi.detail).padding(.top, 4)
             }
             if confirmPowerOff {
                 VStack(alignment: .leading, spacing: 10) {
                     Text(L("关闭 Wi-Fi 会中断当前无线网络。"))
-                        .font(.system(size: 12, weight: .semibold)).fixedSize(horizontal: false, vertical: true)
+                        .font(.system(size: 13, weight: .semibold)).fixedSize(horizontal: false, vertical: true)
                     HStack {
                         Button(L("取消")) { confirmPowerOff = false }.keyboardShortcut(.cancelAction)
                         Spacer()
@@ -288,15 +291,18 @@ struct WiFiPanel: View {
                             controller.setPower(false) { store.refresh() }
                         }.disabled(controller.busy || !powered)
                     }
-                }.padding(12).background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 8))
-                    .padding(8)
+                }.padding(12).background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 8))
+                    .padding(.horizontal, 12).padding(.vertical, 4)
             } else if powered {
                 if !allowed {
                     MenuNotice(text: L("需要定位权限以显示附近网络；不会读取设备位置。"))
-                    Button(store.networkNameAccess == .blocked ? L("检查定位权限") : L("允许网络名称")) {
-                        store.requestNetworkName()
-                    }.disabled(store.networkNameAccess == .unknown)
-                        .padding(.horizontal, 16).padding(.bottom, 12)
+                    HStack {
+                        Button(store.networkNameAccess == .blocked ? L("检查定位权限") : L("允许网络名称")) {
+                            store.requestNetworkName()
+                        }.buttonStyle(.borderedProminent)
+                            .disabled(store.networkNameAccess == .unknown)
+                        Spacer(minLength: 0)
+                    }.padding(.horizontal, 16).padding(.bottom, 12)
                 } else {
                     networkList
                 }
@@ -323,39 +329,51 @@ struct WiFiPanel: View {
     private var networkList: some View {
         VStack(spacing: 0) {
             Divider().padding(.horizontal, 16)
-            HStack(spacing: 6) {
+            HStack(spacing: 8) {
                 Button { expanded.toggle() } label: {
                     HStack(spacing: 6) {
-                        Image(systemName: expanded ? "chevron.down" : "chevron.right").font(.system(size: 9, weight: .semibold))
-                        Text(L("其他网络")).font(.system(size: 11, weight: .semibold))
-                    }.foregroundStyle(.secondary).padding(.vertical, 8)
-                }.buttonStyle(.plain)
-                Spacer()
+                        Image(systemName: expanded ? "chevron.down" : "chevron.right")
+                            .font(.system(size: 10, weight: .semibold)).accessibilityHidden(true)
+                        Text(L("其他网络")).font(.system(size: 12, weight: .semibold))
+                    }.foregroundStyle(.primary)
+                        .padding(.horizontal, 8).padding(.vertical, 6)
+                        .contentShape(Rectangle())
+                }.buttonStyle(MenuButtonStyle())
+                Spacer(minLength: 8)
                 if controller.busy { ProgressView().controlSize(.small) }
                 MenuRefreshButton(title: L("扫描"), disabled: controller.busy || selected != nil) {
                     controller.scan(access: store.networkNameAccess)
                 }
-            }.padding(.horizontal, 16)
+            }.padding(.horizontal, 8).padding(.vertical, 4)
             if expanded {
                 let others = controller.networks.filter { !$0.connected }
                 if !others.isEmpty {
-                    DeviceMenuList(items: others, rowHeight: 38, cap: selected == nil ? 228 : 114) { network in
+                    DeviceMenuList(items: others, rowHeight: 40, cap: selected == nil ? 228 : 114) { network in
                         MenuListRow(action: {
                                         if network.security == .system { SettingsDestination.wifi.open() }
                                         else { password = ""; selected = network; passwordFocused = true }
                                     },
                             selected: selected?.id == network.id,
                             disabled: controller.busy,
-                            verticalPadding: 9,
+                            verticalPadding: 8,
                             leading: {
                                 Image(systemName: "wifi", variableValue: network.signalFraction)
-                                    .font(.system(size: 15)).frame(width: 30)
+                                    .font(.system(size: 15)).foregroundStyle(.primary)
+                                    .frame(width: 28, height: 22).accessibilityHidden(true)
                             },
-                            title: { Text(network.name).font(.system(size: 13)).lineLimit(1) },
+                            title: { Text(network.name).font(.system(size: 13)).lineLimit(1).truncationMode(.tail) },
                             trailing: {
-                                if controller.connectingID == network.id { ProgressView().controlSize(.small) }
-                                else if network.security == .system { Image(systemName: "arrow.up.forward").font(.caption) }
-                                if network.security != .open { Image(systemName: "lock.fill").font(.system(size: 10)).foregroundStyle(.secondary) }
+                                HStack(spacing: 6) {
+                                    if controller.connectingID == network.id { ProgressView().controlSize(.small) }
+                                    else if network.security == .system {
+                                        Image(systemName: "arrow.up.forward").font(.system(size: 11, weight: .medium))
+                                            .foregroundStyle(.secondary).accessibilityHidden(true)
+                                    }
+                                    if network.security != .open {
+                                        Image(systemName: "lock.fill").font(.system(size: 10))
+                                            .foregroundStyle(.secondary).accessibilityHidden(true)
+                                    }
+                                }
                             })
                             .help(network.name)
                             .accessibilityValue(network.security == .open ? L("此网络未加密。") : network.security == .system ? L("企业或其他认证 · 系统设置") : L("需要密码"))
@@ -367,10 +385,14 @@ struct WiFiPanel: View {
 
     private func joinForm(_ network: NearbyNetwork) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(L("连接到 %@？", network.name)).font(.system(size: 12, weight: .semibold)).lineLimit(2)
+            Text(L("连接到 %@？", network.name)).font(.system(size: 13, weight: .semibold))
+                .lineLimit(2).fixedSize(horizontal: false, vertical: true)
             if network.security == .personal {
-                SecureField(L("网络密码（不保存）"), text: $password).textFieldStyle(.roundedBorder)
-                    .focused($passwordFocused).onSubmit { join(network) }
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(L("网络密码")).font(.caption).foregroundStyle(.secondary)
+                    SecureField(L("网络密码（不保存）"), text: $password).textFieldStyle(.roundedBorder)
+                        .focused($passwordFocused).onSubmit { join(network) }
+                }
             } else { Text(L("此网络未加密。")).font(.caption).foregroundStyle(.secondary) }
             HStack {
                 Button(L("取消")) { clearSelection() }.disabled(controller.busy)
@@ -379,8 +401,8 @@ struct WiFiPanel: View {
                     .buttonStyle(.borderedProminent)
                     .disabled(controller.busy || (network.security == .personal && password.isEmpty))
             }
-        }.padding(12).background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 8))
-            .padding(8)
+        }.padding(12).background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 8))
+            .padding(.horizontal, 12).padding(.vertical, 4)
     }
 
     private func join(_ network: NearbyNetwork) {

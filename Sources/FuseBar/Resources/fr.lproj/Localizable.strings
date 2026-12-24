@@ -322,3 +322,13 @@
 "已到设定时间，保持唤醒已停止。" = "Le temps est écoulé. Rester éveillé est arrêté.";
 "Mac 温度过高，保持唤醒已停止。" = "Le Mac est trop chaud. Rester éveillé est arrêté.";
 "已通过链接远程停止，保持唤醒已关闭。" = "Rester éveillé a été arrêté à distance par un lien.";
+
+"圆环与菜单栏" = "Anneau et barre des menus";
+"快捷操作与工作台" = "Raccourcis et espace de travail";
+"通用与隐私" = "Général et confidentialité";
+"已保存" = "Enregistré";
+"试试应用名、设备名或系统设置关键词" = "Essayez un nom d’app, un appareil ou un réglage système";
+"底部四点约对应 25%、50%、75%、100% 音量，有重要提醒时改为显示提醒；电量数字显示在外环顶部缺口，电量过低时菜单栏显示红色提醒。" = "Les quatre points en bas correspondent environ à 25 %, 50 %, 75 % et 100 % du volume et laissent place aux alertes importantes. Le pourcentage de batterie s’affiche dans l’espace en haut de l’anneau ; une alerte rouge apparaît dans la barre des menus en cas de batterie faible.";
+"网络密码" = "Mot de passe";
+
+"使用指南" = "Guide";

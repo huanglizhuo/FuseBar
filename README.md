@@ -34,28 +34,29 @@ Move FuseBar to Applications and open it. It lives in the menu bar and has no Do
 
 ## Screenshots
 
-<img src="docs/previews/side-wifi-en.png" alt="FuseBar main panel with running apps, search, and status rows, next to the Wi-Fi side submenu" width="664">
+<img src="docs/previews/side-wifi-en.png" alt="FuseBar main panel with running apps, search, and status rows, next to the Wi-Fi side submenu" width="682">
 
-<img src="docs/previews/coding-en.png" alt="FuseBar coding layout with running apps, compact status icons, and project links" width="352">
-<img src="docs/previews/search-en.png" alt="FuseBar search listing sound outputs and a Bluetooth device, each labeled with the action Return performs" width="352">
+<img src="docs/previews/coding-en.png" alt="FuseBar coding layout with running apps, compact status icons, and project links" width="336">
+<img src="docs/previews/search-en.png" alt="FuseBar search listing sound outputs and a Bluetooth device, each labeled with the action Return performs" width="336">
 
 <details>
-<summary>More: side submenus, dark appearance, input sources, first-run guide, and Settings</summary>
+<summary>More: side submenus, dark appearance, input sources, Keep Awake, first-run guide, and Settings</summary>
 
-<img src="docs/previews/side-input-sources-en.png" alt="Composed layout preview of the main panel with an input-source side submenu" width="664">
+<img src="docs/previews/side-input-sources-en.png" alt="Composed layout preview of the main panel with an input-source side submenu" width="682">
 
-<img src="docs/previews/status-en.png" alt="FuseBar status layout with running apps, search, status rows, and a centered shortcut footer" width="352">
-<img src="docs/previews/status-dark-en.png" alt="FuseBar status layout in dark appearance" width="352">
+<img src="docs/previews/status-en.png" alt="FuseBar status layout with running apps, search, status rows, volume control, and a centered shortcut footer" width="336">
+<img src="docs/previews/status-dark-en.png" alt="FuseBar status layout in dark appearance" width="336">
 
-<img src="docs/previews/input-sources-en.png" alt="Input-source selection with native icons and the current selection" width="352">
-<img src="docs/previews/guide-en.png" alt="First-run guide with the quick-open shortcut recorder and search tips" width="352">
+<img src="docs/previews/input-sources-en.png" alt="Input-source selection with native icons and the current selection" width="316">
+<img src="docs/previews/keep-awake-en.png" alt="Keep Awake side menu with duration presets and the current selection" width="316">
+<img src="docs/previews/guide-en.png" alt="First-run guide with the quick-open shortcut recorder and search tips" width="336">
 
-<img src="docs/previews/settings-en.png" alt="Settings window, General tab: coding layout, quick-open shortcut, and ring preferences" width="460">
-<img src="docs/previews/projects-en.png" alt="Settings window, Projects tab: project folder, the app that opens it, preview, and repository" width="460">
+<img src="docs/previews/settings-en.png" alt="Settings window, General tab: center icon, ring preferences, and bottom slot options" width="556">
+<img src="docs/previews/projects-en.png" alt="Settings window, Projects tab: project folder, the app that opens it, preview, and repository" width="556">
 
 </details>
 
-The intro and screenshots use offscreen renders of FuseBar with sample data, not recordings of live hardware. See the [screenshot index](docs/previews/README.md) for all five languages.
+The intro and screenshots use sample data with native FuseBar views, not recordings of live hardware. See the [screenshot index](docs/previews/README.md) for all five languages.
 
 ## Privacy
 

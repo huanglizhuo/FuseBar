@@ -137,63 +137,124 @@ final class CodingProjects: ObservableObject {
 struct ProjectEditorView: View {
     @ObservedObject var projects: CodingProjects
     @State private var draft = CodingProject(name: "", preview: "", repository: "")
+    @State private var savedDraft: CodingProject?
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text(L("项目工作台")).font(.headline)
-                Spacer()
-                Button(L("新建")) { draft = CodingProject(name: "", preview: "", repository: ""); projects.error = nil }
+        Form {
+            Section {
+                if !projects.items.isEmpty {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 6) {
+                            ForEach(projects.items) { project in
+                                Button(project.name) { draft = project; projects.error = nil; savedDraft = nil }
+                                    .font(.system(size: 12)).lineLimit(1).fixedSize()
+                                    .buttonStyle(MenuButtonStyle(selected: draft.id == project.id, inset: 5))
+                            }
+                            newButton
+                        }.padding(2)
+                    }
+                } else {
+                    newButton
+                }
             }
-            if !projects.items.isEmpty {
-                ScrollView(.horizontal) {
-                    HStack {
-                        ForEach(projects.items) { project in
-                            Button(project.name) { draft = project; projects.error = nil }
+
+            Section {
+                TextField(L("项目名称"), text: $draft.name).accessibilityLabel(L("项目名称"))
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(L("目录")).font(.caption).foregroundStyle(.secondary)
+                    HStack(spacing: 8) {
+                        Button(L("选择项目目录")) {
+                            if let (bookmark, name) = projects.chooseFolder() {
+                                draft.folder = bookmark; draft.folderName = name
+                            }
+                        }.controlSize(.small).fixedSize()
+                        Text(draft.folderName ?? "—").font(.caption)
+                            .foregroundStyle(draft.folderName == nil ? .secondary : .primary)
+                            .lineLimit(1).truncationMode(.tail)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        if draft.folder != nil {
+                            Button { draft.folder = nil; draft.folderName = nil } label: {
+                                Image(systemName: "minus.circle").font(.system(size: 12, weight: .medium))
+                                    .frame(width: 28, height: 28)
+                            }.buttonStyle(MenuButtonStyle())
+                                .help(L("移除目录入口")).accessibilityLabel(L("移除目录入口"))
                         }
                     }
                 }
-            }
-            TextField(L("项目名称"), text: $draft.name).accessibilityLabel(L("项目名称"))
-            HStack {
-                Button(L("选择项目目录")) {
-                    if let (bookmark, name) = projects.chooseFolder() { draft.folder = bookmark; draft.folderName = name }
-                }
-                Text(draft.folderName ?? "—").font(.caption).lineLimit(1)
-                if draft.folder != nil {
-                    Button { draft.folder = nil; draft.folderName = nil } label: { Image(systemName: "minus.circle") }
-                        .accessibilityLabel(L("移除目录入口"))
-                }
-            }
-            HStack {
-                Picker(L("打开方式"), selection: $draft.opener) {
-                    Text("Finder").tag(String?.none)
-                    ForEach(CodingProject.openerChoices(current: draft.opener, installed: {
-                        NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0) != nil
-                    }), id: \.self) { Text(CodingProject.openerName($0)).tag(Optional($0)) }
-                }
-                Button(L("其他应用…")) { if let id = projects.chooseOpener() { draft.opener = id } }
-            }
-            Text(L("预览")).font(.caption).foregroundStyle(.secondary)
-            TextField(L("预览地址，例如 http://localhost:3000"), text: $draft.preview).accessibilityLabel(L("预览"))
-            Text(L("仓库")).font(.caption).foregroundStyle(.secondary)
-            TextField(L("仓库地址，例如 https://github.com/…"), text: $draft.repository).accessibilityLabel(L("仓库"))
-            Text(L("仅打开你保存的入口。不会运行命令、启动服务器或恢复应用会话。"))
-                .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            HStack {
-                Button(L("保存")) {
-                    draft.name = draft.name.trimmingCharacters(in: .whitespacesAndNewlines)
-                    draft.preview = draft.preview.trimmingCharacters(in: .whitespacesAndNewlines)
-                    draft.repository = draft.repository.trimmingCharacters(in: .whitespacesAndNewlines)
-                    projects.save(draft)
-                }.disabled(!draft.valid)
-                if projects.items.contains(where: { $0.id == draft.id }) {
-                    Button(L("移除项目")) { projects.remove(draft.id); draft = CodingProject(name: "", preview: "", repository: "") }
+                HStack(spacing: 8) {
+                    Picker(L("打开方式"), selection: $draft.opener) {
+                        Text("Finder").tag(String?.none)
+                        ForEach(CodingProject.openerChoices(current: draft.opener, installed: {
+                            NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0) != nil
+                        }), id: \.self) { Text(CodingProject.openerName($0)).tag(Optional($0)) }
+                    }
+                    Button(L("其他应用…")) { if let id = projects.chooseOpener() { draft.opener = id } }
+                        .controlSize(.small).fixedSize()
                 }
             }
-            Text(L("移除项目只删除此处配置，不删除文件。"))
-                .font(.caption2).foregroundStyle(.secondary)
-            if let error = projects.error { Text(error).font(.caption).foregroundStyle(.red) }
-        }.textFieldStyle(.roundedBorder).padding(18)
+
+            Section {
+                TextField(L("预览"), text: $draft.preview, prompt: Text(L("预览地址，例如 http://localhost:3000")))
+                    .accessibilityLabel(L("预览"))
+                TextField(L("仓库"), text: $draft.repository, prompt: Text(L("仓库地址，例如 https://github.com/…")))
+                    .accessibilityLabel(L("仓库"))
+                if let error = projects.error {
+                    HStack(alignment: .top, spacing: 6) {
+                        Image(systemName: "exclamationmark.circle.fill").foregroundStyle(.red)
+                            .accessibilityHidden(true)
+                        Text(error).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true)
+                    }.font(.system(size: 11)).padding(.vertical, 2)
+                }
+            } footer: {
+                Text(L("仅打开你保存的入口。不会运行命令、启动服务器或恢复应用会话。"))
+            }
+
+            Section {
+                HStack(spacing: 12) {
+                    if projects.items.contains(where: { $0.id == draft.id }) {
+                        Button(role: .destructive) {
+                            projects.remove(draft.id)
+                            draft = CodingProject(name: "", preview: "", repository: "")
+                            savedDraft = nil
+                        } label: { Text(L("移除项目")) }
+                    }
+                    Spacer()
+                    if savedDraft == draft {
+                        Label(L("已保存"), systemImage: "checkmark.circle.fill")
+                            .font(.caption).foregroundStyle(.green)
+                    }
+                    Button(L("保存"), action: saveDraft).buttonStyle(.borderedProminent)
+                }
+            } footer: {
+                Text(L("移除项目只删除此处配置，不删除文件。"))
+            }
+        }
+        .formStyle(.grouped)
+        .textFieldStyle(.roundedBorder)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .onAppear { if let current = projects.current { draft = current } }
+    }
+
+    private var newButton: some View {
+        Button { newDraft() } label: { Label(L("新建"), systemImage: "plus").lineLimit(1) }
+            .font(.system(size: 12)).fixedSize()
+            .buttonStyle(MenuButtonStyle(inset: 5))
+    }
+
+    private func newDraft() {
+        draft = CodingProject(name: "", preview: "", repository: "")
+        projects.error = nil
+        savedDraft = nil
+    }
+
+    private func saveDraft() {
+        var trimmed = draft
+        trimmed.name = trimmed.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        trimmed.preview = trimmed.preview.trimmingCharacters(in: .whitespacesAndNewlines)
+        trimmed.repository = trimmed.repository.trimmingCharacters(in: .whitespacesAndNewlines)
+        if projects.save(trimmed) {
+            draft = trimmed
+            savedDraft = trimmed
+        }
     }
 }

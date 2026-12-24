@@ -17,17 +17,30 @@ private struct MenuButtonBody: View {
     @Environment(\.isFocused) private var focused
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var hovered = false
+
+    private var fillColor: Color {
+        if selected { return Color.accentColor.opacity(0.12) }
+        guard enabled else { return .clear }
+        if configuration.isPressed { return Color.primary.opacity(0.12) }
+        return hovered ? Color.primary.opacity(0.06) : .clear
+    }
+
+    private var strokeColor: Color {
+        if focused { return Color.accentColor.opacity(0.95) }
+        return selected ? Color.accentColor.opacity(0.22) : .clear
+    }
+
     var body: some View {
         configuration.label.padding(inset)
-            .background {
-                RoundedRectangle(cornerRadius: 6)
-                    .fill(selected ? Color.accentColor.opacity(0.14) : Color.primary.opacity(configuration.isPressed ? 0.12 : hovered && enabled ? 0.06 : 0))
-            }
+            .background(RoundedRectangle(cornerRadius: 6).fill(fillColor))
             .overlay {
-                if selected || focused { RoundedRectangle(cornerRadius: 6).strokeBorder(Color.accentColor.opacity(0.4), lineWidth: 1) }
+                RoundedRectangle(cornerRadius: 6)
+                    .strokeBorder(strokeColor, lineWidth: focused ? 1.5 : 1)
             }
             .opacity(enabled ? 1 : 0.45)
             .onHover { hovered = $0 }
             .animation(reduceMotion ? nil : .easeOut(duration: 0.1), value: hovered)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.1), value: configuration.isPressed)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: focused)
     }
 }

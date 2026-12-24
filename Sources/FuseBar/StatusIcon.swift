@@ -7,24 +7,28 @@ import SwiftUI
 /// symbols use, so mixed rows keep their metrics.
 struct StatusIcon: View {
     let name: String
-    var size: CGFloat?
-    var weight: Font.Weight = .regular
+    var size: CGFloat? = nil
+    var weight: Font.Weight? = nil
     @ScaledMetric(relativeTo: .body) private var scaledSize: CGFloat = 16
 
     var body: some View {
         if name == StatusSymbols.bluetooth || name == StatusSymbols.bluetoothOff {
             ZStack {
-                Image("logo.bluetooth")
-                    .font(.system(size: side, weight: weight))
+                Image("logo.bluetooth").font(iconFont)
                 if name == StatusSymbols.bluetoothOff { SlashMark().fill() }
             }
             .accessibilityHidden(true)
         } else {
-            Image(systemName: name)
+            Image(systemName: name).font(iconFont)
         }
     }
 
     private var side: CGFloat { size ?? scaledSize }
+
+    private var iconFont: Font {
+        if let weight { return .system(size: side, weight: weight) }
+        return .system(size: side)
+    }
 }
 
 /// The Bluetooth logo ships with no slashed variant; the strike-through matches

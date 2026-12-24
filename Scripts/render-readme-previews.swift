@@ -1,19 +1,44 @@
 import AppKit
 import SwiftUI
 
-// Offscreen native views with explicit sample status and the local running-app shelf.
+// Offscreen native views with explicit sample status and deterministic sample apps.
 // No hardware controls are invoked. This is not a live menu-bar capture.
+private final class PreviewWindow: NSWindow {
+    override var canBecomeKey: Bool { true }
+}
+
 @main
 struct ReadmePreviews {
     @MainActor static func main() throws {
         let app = NSApplication.shared
-        app.setActivationPolicy(.prohibited)
+        // Launched via `open` in an isolated .app; accessory activation lets native
+        // controls render their active state and returns focus when the process exits.
+        app.setActivationPolicy(.accessory)
         let suite = "FuseBar.ReadmePreview"
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = StatusStore(defaults: defaults, demo: true)
-        let shelf = ApplicationShelf(defaults: defaults)
+        let sampleApps: [ShelfApplication] = [
+            ("/Applications/Safari.app", "Safari", "com.apple.Safari"),
+            ("/System/Applications/Notes.app", "Notes", "com.apple.Notes"),
+            ("/System/Applications/Calendar.app", "Calendar", "com.apple.iCal"),
+            ("/System/Applications/Utilities/Terminal.app", "Terminal", "com.apple.Terminal"),
+            ("/System/Library/CoreServices/Finder.app", "Finder", "com.apple.finder")
+        ].map { ShelfApplication(id: $0.2, name: $0.1, url: URL(fileURLWithPath: $0.0), running: true) }
+        defaults.set(["com.apple.Safari", "com.apple.Terminal", "com.apple.Notes", "com.apple.iCal"], forKey: "recentApplications")
+        let shelf = ApplicationShelf(defaults: defaults, readApplications: { sampleApps }, readInstalledApplications: { sampleApps })
         shelf.refresh()
+        let shelfDeadline = Date().addingTimeInterval(2)
+        while shelf.running.count < sampleApps.count && Date() < shelfDeadline {
+            RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+        }
+        shelf.recordActivation("com.apple.finder")
+        let projectDefaults = CodingProjects(defaults: defaults)
+        if projectDefaults.items.isEmpty {
+            // Synthetic bookmark data only feeds static enabled/disabled states; no file is opened.
+            projectDefaults.save(CodingProject(name: "FuseBar", folder: Data("preview-only".utf8), folderName: "fusebar", preview: "http://localhost:3000", repository: "https://github.com/huanglizhuo/FuseBar"))
+        }
+
         let output = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
         try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
         let inputSources = SystemInputSourceClient().read().sources
@@ -37,80 +62,110 @@ struct ReadmePreviews {
                 try data.write(to: output.appendingPathComponent(file))
             }
         }
-        var pages: [(String, PopoverView.Page)] = [("status", .status),
-            ("guide", .guide), ("wifi", .wifi), ("bluetooth", .bluetooth), ("sound", .sound),
-            ("coding", .status), ("input-sources", .inputSources)]
-        if L10n.language == "en" { pages += [("status-dark", .status), ("wifi-dark", .wifi), ("sound-dark", .sound), ("bluetooth-dark", .bluetooth), ("search", .status), ("search-empty", .status)] }
-        for (name, page) in pages {
-            let dark = name.hasSuffix("-dark")
-            defaults.set(name == "coding", forKey: "codingLayout")
-            let projects = CodingProjects(defaults: defaults)
-            if projects.items.isEmpty { projects.save(CodingProject(name: "FuseBar", preview: "http://localhost:3000", repository: "https://github.com/huanglizhuo/FuseBar")) }
-            let content = PopoverView(store: store, initialPage: page, preview: true, initialQuery: name == "search" ? "studio" : name == "search-empty" ? "zz-no-match" : "", isSubmenu: [.wifi, .sound, .bluetooth, .inputSources].contains(page),
-                                      onQuickAction: { _ in }, onOpenApplication: { _ in }, shelf: shelf)
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-                .padding(16).background(Color(nsColor: .windowBackgroundColor))
-                .environment(\.colorScheme, dark ? .dark : .light)
-            let hosting = NSHostingView(rootView: content)
-            let size = hosting.fittingSize
-            let window = NSWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: .borderless,
-                                  backing: .buffered, defer: false)
+
+        func card<V: View>(_ view: V) -> some View {
+            view.clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.primary.opacity(0.10), lineWidth: 1))
+                .padding(8)
+        }
+
+        func capture<V: View>(in window: PreviewWindow, _ root: V, size: NSSize, dark: Bool) -> Data? {
+            let hosting = NSHostingView(rootView: root.environment(\.colorScheme, dark ? .dark : .light))
             window.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
             window.contentView = hosting
+            window.setContentSize(size)
             hosting.setFrameSize(size)
-            RunLoop.main.run(until: Date().addingTimeInterval(0.15))
+            let mouse = NSEvent.mouseLocation
+            let candidates = [NSPoint(x: 100, y: 120), NSPoint(x: 420, y: 120), NSPoint(x: 100, y: 420), NSPoint(x: 800, y: 120)]
+            let origin = candidates.first { !NSRect(origin: $0, size: size).contains(mouse) } ?? candidates[0]
+            window.setFrameOrigin(origin)
+            if !window.isVisible { window.makeKeyAndOrderFront(nil) }
+            NSApp.activate(ignoringOtherApps: true)
+            window.orderFrontRegardless()
+            window.makeKey()
+            window.makeFirstResponder(nil)
+            RunLoop.main.run(until: Date().addingTimeInterval(0.25))
             hosting.layoutSubtreeIfNeeded()
-            hosting.displayIfNeeded()
-            guard let bitmap = hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds),
-                  let _ = bitmap.representation(using: .png, properties: [:]) else { continue }
-            hosting.cacheDisplay(in: hosting.bounds, to: bitmap)
-            try bitmap.representation(using: .png, properties: [:])!.write(to: output.appendingPathComponent("\(name)-\(L10n.language).png"))
-            print("\(L10n.language) \(name): \(size)")
+            let rect = hosting.bounds
+            guard let bitmap = hosting.bitmapImageRepForCachingDisplay(in: rect) else { return nil }
+            hosting.cacheDisplay(in: rect, to: bitmap)
+            return bitmap.representation(using: .png, properties: [:])
         }
-        // Settings and the project editor live in their own window.
-        for (name, tab) in [("settings", SettingsTab.general), ("projects", .projects)] {
-            let content = SettingsView(store: store, tab: tab, preview: true)
-                .background(Color(nsColor: .windowBackgroundColor))
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-                .overlay(RoundedRectangle(cornerRadius: 12).stroke(.primary.opacity(0.08)))
-                .padding(16).background(Color(nsColor: .windowBackgroundColor))
-                .environment(\.colorScheme, .light)
-            let hosting = NSHostingView(rootView: content)
-            let size = hosting.fittingSize
-            let window = NSWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: .borderless, backing: .buffered, defer: false)
-            window.appearance = NSAppearance(named: .aqua)
-            window.contentView = hosting
-            hosting.setFrameSize(size)
-            RunLoop.main.run(until: Date().addingTimeInterval(0.15))
-            hosting.layoutSubtreeIfNeeded()
-            guard let bitmap = hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds) else { continue }
-            hosting.cacheDisplay(in: hosting.bounds, to: bitmap)
-            try bitmap.representation(using: .png, properties: [:])!.write(to: output.appendingPathComponent("\(name)-\(L10n.language).png"))
-            print("\(L10n.language) \(name): \(size)")
-        }
-        if L10n.language == "en" {
-            defaults.set(false, forKey: "codingLayout")
-            for (name, page) in [("battery", PopoverView.Page.battery), ("wifi", .wifi), ("sound", .sound), ("input-sources", .inputSources)] {
-                // Composed offscreen layout preview, not evidence of live popover placement.
-                let content = HStack(alignment: .top, spacing: 12) {
-                    PopoverView(store: store, preview: true, onQuickAction: { _ in }, onOpenApplication: { _ in }, shelf: shelf)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                    PopoverView(store: store, initialPage: page, preview: true, isSubmenu: true)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                }.padding(16).background(Color(nsColor: .windowBackgroundColor)).environment(\.colorScheme, .light)
-                let hosting = NSHostingView(rootView: content)
-                let size = hosting.fittingSize
-                let window = NSWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: .borderless, backing: .buffered, defer: false)
-                window.appearance = NSAppearance(named: .aqua)
-                window.contentView = hosting
-                hosting.setFrameSize(size)
-                RunLoop.main.run(until: Date().addingTimeInterval(0.15))
-                hosting.layoutSubtreeIfNeeded()
-                if let bitmap = hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds) {
-                    hosting.cacheDisplay(in: hosting.bounds, to: bitmap)
-                    try bitmap.representation(using: .png, properties: [:])!.write(to: output.appendingPathComponent("side-\(name)-en.png"))
-                }
+
+        func render<V: View>(_ root: V, fixedSize: NSSize? = nil, dark: Bool = false, to file: String) throws {
+            let measure = NSHostingView(rootView: root.environment(\.colorScheme, dark ? .dark : .light))
+            let size = fixedSize ?? measure.fittingSize
+            let window = PreviewWindow(contentRect: NSRect(origin: NSPoint(x: 100, y: 120), size: size),
+                                       styleMask: .borderless, backing: .buffered, defer: false)
+            window.ignoresMouseEvents = true
+            defer { window.orderOut(nil) }
+            guard let data = capture(in: window, root, size: size, dark: dark) else {
+                throw NSError(domain: "FuseBarPreview", code: 1, userInfo: [NSLocalizedDescriptionKey: "Could not render \(file)"])
             }
+            try data.write(to: output.appendingPathComponent(file))
+            print("\(file): \(Int(size.width))x\(Int(size.height))")
+        }
+
+        var pages: [(String, PopoverView.Page, Bool)] = [
+            ("status", .status, false), ("guide", .guide, false),
+            ("battery", .battery, true), ("wifi", .wifi, true), ("bluetooth", .bluetooth, true),
+            ("sound", .sound, true), ("input-sources", .inputSources, true), ("keep-awake", .keepAwake, true),
+            ("coding", .status, false)
+        ]
+        if L10n.language == "en" {
+            pages += [("status-dark", .status, false), ("battery-dark", .battery, true), ("wifi-dark", .wifi, true),
+                      ("sound-dark", .sound, true), ("bluetooth-dark", .bluetooth, true),
+                      ("keep-awake-dark", .keepAwake, true), ("coding-dark", .status, false)]
+        }
+        for (name, page, sub) in pages {
+            let dark = name.hasSuffix("-dark")
+            defaults.set(name == "coding" || name == "coding-dark", forKey: "codingLayout")
+            let query = name == "search" ? "studio" : name == "search-empty" ? "zz-no-match" : ""
+            let content = card(PopoverView(store: store, initialPage: page, preview: true, initialQuery: query, isSubmenu: sub,
+                                           onQuickAction: { _ in }, onOpenApplication: { _ in }, shelf: shelf))
+            try render(content, dark: dark, to: "\(name)-\(L10n.language).png")
+        }
+        defaults.set(false, forKey: "codingLayout")
+
+        if L10n.language == "en" {
+            for (name, query) in [("search", "studio"), ("search-empty", "zz-no-match")] {
+                let content = card(PopoverView(store: store, preview: true, initialQuery: query,
+                                               onQuickAction: { _ in }, onOpenApplication: { _ in }, shelf: shelf))
+                try render(content, to: "\(name)-en.png")
+            }
+        }
+
+        var settingsShots: [(String, SettingsTab, Bool)] = [("settings", .general, false), ("projects", .projects, false)]
+        if L10n.language == "en" {
+            settingsShots += [("settings-dark", .general, true), ("projects-dark", .projects, true)]
+        }
+        for (name, tab, dark) in settingsShots {
+            // Fixed ideal size captures the complete grouped sections; ScrollView/Form stays inside.
+            try render(card(SettingsView(store: store, tab: tab, preview: true)),
+                       fixedSize: NSSize(width: 556, height: 726), dark: dark, to: "\(name)-\(L10n.language).png")
+        }
+
+        if L10n.language == "en" {
+            let sideWindow = PreviewWindow(contentRect: NSRect(x: 100, y: 120, width: 600, height: 480), styleMask: .borderless, backing: .buffered, defer: false)
+            sideWindow.ignoresMouseEvents = true
+            let sidePages: [(String, PopoverView.Page)] = [
+                ("battery", .battery), ("wifi", .wifi), ("sound", .sound),
+                ("bluetooth", .bluetooth), ("input-sources", .inputSources), ("keep-awake", .keepAwake)
+            ]
+            for (name, page) in sidePages {
+                // Composed offscreen layout preview, not evidence of live popover placement.
+                let composition = HStack(alignment: .top, spacing: 14) {
+                    card(PopoverView(store: store, preview: true, onQuickAction: { _ in }, onOpenApplication: { _ in }, shelf: shelf))
+                    card(PopoverView(store: store, initialPage: page, preview: true, isSubmenu: true, shelf: shelf))
+                }.padding(8).background(Color.clear)
+                let size = NSHostingView(rootView: composition.environment(\.colorScheme, .light)).fittingSize
+                guard let data = capture(in: sideWindow, composition, size: size, dark: false) else {
+                    throw NSError(domain: "FuseBarPreview", code: 3)
+                }
+                try data.write(to: output.appendingPathComponent("side-\(name)-en.png"))
+                print("side-\(name)-en.png: \(Int(size.width))x\(Int(size.height))")
+            }
+            sideWindow.orderOut(nil)
         }
         store.stop()
     }

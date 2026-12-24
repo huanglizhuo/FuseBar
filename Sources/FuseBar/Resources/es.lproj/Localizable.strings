@@ -322,3 +322,13 @@
 "已到设定时间，保持唤醒已停止。" = "Se acabó el tiempo. Mantener activo se ha detenido.";
 "Mac 温度过高，保持唤醒已停止。" = "El Mac está demasiado caliente. Mantener activo se ha detenido.";
 "已通过链接远程停止，保持唤醒已关闭。" = "Mantener activo se detuvo de forma remota mediante un enlace.";
+
+"圆环与菜单栏" = "Anillo y barra de menús";
+"快捷操作与工作台" = "Atajos y espacio de trabajo";
+"通用与隐私" = "General y privacidad";
+"已保存" = "Guardado";
+"试试应用名、设备名或系统设置关键词" = "Prueba con un nombre de app, dispositivo o ajuste del sistema";
+"底部四点约对应 25%、50%、75%、100% 音量，有重要提醒时改为显示提醒；电量数字显示在外环顶部缺口，电量过低时菜单栏显示红色提醒。" = "Los cuatro puntos inferiores representan aprox. un 25 %, 50 %, 75 % y 100 % del volumen y ceden paso a alertas importantes. El porcentaje de batería aparece en la muesca superior del anillo exterior; con batería baja se muestra una alerta roja en la barra de menús.";
+"网络密码" = "Contraseña";
+
+"使用指南" = "Guía";

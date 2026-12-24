@@ -83,34 +83,59 @@ final class FileShortcuts: ObservableObject {
 struct FileShortcutsView: View {
     @StateObject private var shortcuts = FileShortcuts()
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(L("文件与文件夹")).font(.headline)
-                Spacer()
+                Spacer(minLength: 0)
                 Button(L("添加…")) { shortcuts.add() }
+                    .buttonStyle(.bordered).controlSize(.small)
             }
-            Text(L("选择 Downloads、工作文件夹或常用文件，保存在本机。"))
-                .font(.caption).foregroundStyle(.secondary)
-            ScrollView {
-                VStack(spacing: 10) {
-                    if shortcuts.items.isEmpty {
-                        Text(L("还没有快捷入口，点击“添加”选择项目。"))
-                            .font(.caption).foregroundStyle(.secondary).padding(.vertical)
-                    }
-                    ForEach(shortcuts.items) { item in
-                        HStack {
-                            Button { shortcuts.open(item) } label: {
-                                Label(item.name, systemImage: "doc.on.doc").lineLimit(2).frame(maxWidth: .infinity, alignment: .leading)
-                            }.buttonStyle(.plain)
-                            Button { shortcuts.remove(item) } label: { Image(systemName: "minus.circle") }
-                                .buttonStyle(.borderless).accessibilityLabel(L("移除快捷入口 %@", item.name))
-                        }.padding(.vertical, 6)
-                    }
+            if shortcuts.items.isEmpty {
+                VStack(spacing: 8) {
+                    Image(systemName: "folder").font(.system(size: 22)).foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                    Text(L("还没有快捷入口，点击“添加”选择项目。"))
+                        .font(.system(size: 12, weight: .medium)).foregroundStyle(.primary)
+                        .multilineTextAlignment(.center)
+                    Text(L("选择 Downloads、工作文件夹或常用文件，保存在本机。"))
+                        .font(.caption).foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
                 }
-            }.frame(height: 280)
-            if let error = shortcuts.error { Text(error).font(.caption).foregroundStyle(.red) }
+                .padding(.horizontal, 16).padding(.vertical, 14)
+                .frame(maxWidth: .infinity, minHeight: 112)
+                .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 8))
+            } else {
+                Text(L("选择 Downloads、工作文件夹或常用文件，保存在本机。"))
+                    .font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                ScrollView {
+                    VStack(spacing: 2) {
+                        ForEach(shortcuts.items) { item in
+                            HStack(spacing: 4) {
+                                Button { shortcuts.open(item) } label: {
+                                    Label(item.name, systemImage: "doc.on.doc")
+                                        .font(.system(size: 13))
+                                        .lineLimit(2).truncationMode(.tail)
+                                        .padding(.horizontal, 6).padding(.vertical, 5)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .contentShape(Rectangle())
+                                }.buttonStyle(MenuButtonStyle())
+                                Button { shortcuts.remove(item) } label: {
+                                    Image(systemName: "minus.circle").font(.system(size: 13))
+                                        .frame(width: 28, height: 28)
+                                }.buttonStyle(MenuButtonStyle())
+                                    .accessibilityLabel(L("移除快捷入口 %@", item.name))
+                            }
+                        }
+                    }
+                }.frame(height: min(CGFloat(shortcuts.items.count) * 40, 280))
+            }
+            if let error = shortcuts.error {
+                Text(error).font(.caption).foregroundStyle(.red)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             Text(L("移除快捷入口不会删除文件。文件内容不会上传。"))
-                .font(.caption2).foregroundStyle(.secondary)
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }.padding(18)
     }
 }

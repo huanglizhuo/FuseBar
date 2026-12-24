@@ -187,41 +187,48 @@ struct KeepAwakePanel: View {
     private func row(_ preset: AwakePreset?, now: Date) -> some View {
         let status = awake.status
         let current = (status == nil ? nil : awake.preset) == preset
-        // The Until row shows its end time in the field, so only the remaining time goes under it.
         let detail = current ? status.flatMap { $0.endsAt == nil ? nil : $0.remaining(now: now) + (preset == .until ? "" : " · " + $0.until) } : nil
         return MenuListRow(action: { if let preset { awake.start(preset) } else { awake.stop() } }, selected: current,
+                           verticalPadding: 7,
                            leading: { EmptyView() },
                            title: {
-                               VStack(alignment: .leading, spacing: 1) {
+                               VStack(alignment: .leading, spacing: 2) {
                                    Text(preset?.title ?? L("关闭")).font(.system(size: 13))
-                                   if let detail { Text(detail).font(.caption2).foregroundStyle(.secondary) }
+                                   if let detail { Text(detail).font(.caption).foregroundStyle(.secondary) }
                                }
                            },
-                           trailing: { if current { Image(systemName: "checkmark").font(.system(size: 12, weight: .semibold)) } })
+                           trailing: {
+                               if current {
+                                   Image(systemName: "checkmark").font(.system(size: 12, weight: .semibold))
+                                       .foregroundStyle(Color.accentColor).accessibilityHidden(true)
+                               }
+                           })
     }
 
     var body: some View {
         VStack(spacing: 0) {
-            SystemMenuHeader(title: L("保持唤醒"), closesSubmenu: isSubmenu) { EmptyView() }
-            // Same display-sleep assertion as `caffeinate -d`; the command is not translated.
-            Text(verbatim: "caffeinate -d").font(.system(size: 11, design: .monospaced)).foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 16).padding(.top, -8).padding(.bottom, 4)
-            if awake.status == nil, let notice = awake.lastEnd?.notice { MenuNotice(text: notice, error: true) }
+            SystemMenuHeader(title: L("保持唤醒"), closesSubmenu: isSubmenu) {
+                Text(awake.status == nil ? L("已关闭") : L("已开启"))
+                    .font(.system(size: 11)).foregroundStyle(.secondary)
+            }
+            if awake.status == nil, let notice = awake.lastEnd?.notice { MenuNotice(text: notice, error: true).padding(.top, 4) }
             TimelineView(.periodic(from: .now, by: 30)) { context in
                 VStack(spacing: 2) {
                     row(nil, now: context.date)
                     ForEach(AwakePreset.allCases, id: \.self) { preset in
-                        HStack(spacing: 0) {
-                            row(preset, now: context.date)
-                            if preset == .until, awake.status != nil, awake.preset == .until {
+                        row(preset, now: context.date)
+                        if preset == .until, awake.status != nil, awake.preset == .until {
+                            HStack {
+                                Text(L("直到")).font(.system(size: 12)).foregroundStyle(.secondary)
+                                Spacer(minLength: 8)
                                 DatePicker("", selection: $awake.untilTime, displayedComponents: .hourAndMinute)
-                                    .labelsHidden().datePickerStyle(.field).focusEffectDisabled().layoutPriority(1).padding(.trailing, 8)
+                                    .labelsHidden().datePickerStyle(.field)
                                     .accessibilityLabel(L("直到"))
-                            }
+                            }.padding(.horizontal, 8).padding(.vertical, 6)
                         }
                     }
                 }.padding(8)
             }
-        }.padding(.bottom, 8)
+        }.padding(.bottom, 4)
     }
 }

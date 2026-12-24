@@ -673,3 +673,20 @@ Added Applications launcher and Mission Control buttons to the status panel. Ver
 
 - 用户反馈「需要显示剩余电量数字+感叹号，不是电池框的 icon」。`LowBatteryMenuIcon` 改为单个 `Text("\(level)%!")`（12.5pt bold、monospacedDigit、红色、38×22 pt 固定宽度），不再绘制电池框；触发条件、默认开启与持久化键 `lowBatteryIcon` 不变。5 种语言设置文案同步改为「红色电量数字/百分比和感叹号」。首次预览发现 34pt 宽截断为 `1…`，改为单 Text + 38pt 宽后离屏预览确认 `19%!`、`10%!`、`9%!`、`3%!` 在浅/深背景下完整无截断（`/tmp/lowbattery-num-preview.png`，模拟渲染非真机菜单栏截图）。
 - `zsh Scripts/test.sh` 通过（108 项 XCTest + 29 项 Swift Testing，零失败，日志 `/tmp/fusebar-lowbattery-num-tests.log`）；Release 通用架构 Developer ID 归档导出通过，严格签名与 designated requirement 校验通过。替换 `/Applications/FuseBar.app` 并重启后进程从该路径运行（PID 81365），二进制 SHA-256 与导出包一致，旧包备份至 `/tmp/FuseBar-before-lowbattery-num.uoEq6q/FuseBar.app`。
+
+
+## 2026-12-25 — UI/UX 全面 review 与截图刷新验收
+
+- 依据 `ui-ux-pro-max` skill 的优先级（可访问性 → 交互 → 布局 → 风格一致 → 字体色彩 → 表单反馈）审查。skill 数据库对 `macOS menu bar control center compact utility --stack swiftui` 首次返回 0 条匹配，按规则改用更宽的 `button controls --stack swiftui`（命中 3 条 SwiftUI 可访问性/语义控件/Form 指南），并查询 ux 域的 focus、label、contrast、compact label overflow、form input label 结果；菜单栏特有的视觉判断以 macOS 原生 HIG 惯例和真实视图渲染回退（非 skill 数据库专有匹配）。另加载阅读了 `references/pro-rules.md` 与 `references/quick-reference.md` §1–§3。
+- P0 修复：`StatusIcon` 的 `size` 对 SF Symbol 真正生效；首页声音改标准状态行 + 独立滑杆/百分比，去掉 `MacBo...speakers` 式中间截断；声音子菜单已选蓝牙输出优先显示勾选（不再显示“连接”），子菜单重复错误提示去重；搜索结果分类单行不折行、标题尾截断、VoiceOver label 带动作分类、空结果不再显示误导性键盘提示并补建议文案；设置去默认 TabView 改顶部 segmented + grouped Form/switch 并改可缩放窗口，项目编辑补可见 label、选中态、不预禁用保存 + 内联校验错误 + 已保存反馈；修复商店截图脚本引用已删除页面的 C13 编译错误并新增 `.sh` 包装，替换 1.0 遗留 `docs/store-screenshots` 和错误的“Current interface: 简体中文”文案。
+- P1 修复：统一六个子菜单 `SystemMenuHeader`/`Footer`，设备图标去实心大蓝圆改浅底语义色，蓝牙动作改整行按钮内的动作胶囊，`StatusIcon` 统一尺寸字重，chevron 改 `chevron.right`，选中态与自绘键盘焦点环区分（保留根 `.focusEffectDisabled()` 消除已验证的 AppKit 横带伪影），搜索框加放大镜/清除键与焦点描边，引导与文件页改单一返回导航条并压缩引导高度与分节卡片，编码页状态按钮等宽与项目按钮等宽，文件页空态不再固定 280pt 大框，保持唤醒 `直到…` 时间输入移入独立标注行并去掉负 padding 孤儿标签。新增 8 个本地化键并补齐五语（LocalizationTests parity 通过）。
+- 已观察验证（macOS 本机）：
+  - `zsh Scripts/test.sh` 通过：110 项 XCTest + 29 项 Swift Testing，共 139 项零失败；含新增 `testStatusIconHonorsExplicitSize` 与 `testSettingsWindowIsResizableWithReadableDefaults`，以及既有首次引导 Return 聚焦搜索、Wi-Fi 电源确认/Escape、搜索 IME 路由测试。日志 `/tmp/fusebar-ui-test-final.log`。
+  - `zsh Scripts/build.sh` 通过，日志 `/tmp/fusebar-ui-build-final.log`。
+  - `render-store-screenshots.swift` 与 `render-readme-previews.swift` 独立 `xcrun swiftc -swift-version 5 -typecheck`（审计 C13 同口径 sources 数组）均退出码 0，日志 `/tmp/fusebar-c13-final.log`。两个 `.sh` 通过 `zsh -n`。
+  - `zsh Scripts/render-store-screenshots.sh docs/store-screenshots` 生成 `01-status.png`、`02-search.png`、`03-preferences.png`（均 2880×1800，逐张确认非空白真实像素）；旧 `02-preferences.png` / `03-guide.png` 移除。`zsh Scripts/render-readme-previews.sh docs/previews` 五语 exit 0，新增电池五语与深色、保持唤醒五语与深色、编码深色、设置/项目深色、侧边蓝牙与保持唤醒组合等预览。
+  - 人工逐张查看英文与中文最终成品（首页浅/深、搜索/空搜索、编码布局、引导、电池/Wi-Fi/声音/蓝牙/输入源/保持唤醒子菜单、设置通用/项目浅/深、三张商店营销图）；早前批次另抽查了法/日等长文案的溢出情况，后续按维护者要求只复核中英文。确认原生 switch 轨道、滑杆进度、分段选中态、主按钮均为激活 accent 蓝，无随机鼠标 hover 灰底、无光标乱入、设置底部无半截文字。
+- 截图与实机边界：
+  - 所有截图为生产 SwiftUI/AppKit 视图 + 示例数据（固定示例应用列表、合成 bookmark 字节仅用于显示按钮可用态）的合成渲染；侧边组合为两个面板并排的离屏构图。它们不是真实菜单栏弹出位置、屏幕录制或硬件实测证据，也未提交 App Store（商店渠道仍暂停）。
+  - 预览脚本经 LaunchServices 启动临时 `.accessory` app 并在屏幕内侧短暂展示预览窗口（禁用鼠标事件）以捕获激活态原生控件，退出后焦点交还；隔离 `UserDefaults` 与进程级 `-AppleLanguages` 不修改系统设置。预览 Info.plist 不写 `LSUIElement`（实测写入会让 AppKit 按预标记 UIElement 进程画灰色非激活控件）。输出目录在 shell 侧规范化为绝对路径，避免子进程工作目录差异。
+  - 未在本批重新做真机菜单栏点击位置、实时 VoiceOver 走查、Tab 全链路手工遍历或真实 Wi-Fi/蓝牙/音频硬件写入验证；相关行为以既有 XCTest 和模拟状态覆盖，安装/发布未执行。

@@ -12,6 +12,8 @@ cp -R Sources/FuseBar/Resources/*.lproj "$preview_app/Contents/Resources/"
 xcrun actool Sources/FuseBar/Assets.xcassets --compile "$preview_app/Contents/Resources" --platform macosx \
   --minimum-deployment-target 14.0 --output-partial-info-plist "$preview_root/assets.plist" > /dev/null
 version=$(sed -nE "s/^ *MARKETING_VERSION: '(.*)'/\\1/p" project.yml)
+# Do not add LSUIElement to Info.plist: pre-marked UIElement launches render AppKit controls gray.
+# The preview app sets .accessory in code after NSApplication starts instead.
 cat > "$preview_app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -26,6 +28,13 @@ sources=(Sources/FuseBar/*.swift)
 sources=(${sources:#Sources/FuseBar/FuseBarApp.swift})
 xcrun swiftc -module-cache-path "$preview_root/modules" -o "$preview_app/Contents/MacOS/FuseBarPreview" "${sources[@]}" Scripts/render-readme-previews.swift
 output="${1:-$PWD/docs/previews}"
+mkdir -p "$output"
+output=$(cd "$output" && pwd -P)
 for language in en zh-Hans ja fr es; do
-  "$preview_app/Contents/MacOS/FuseBarPreview" "$output" -AppleLanguages "($language)"
+  if ! open -n -W --stdout "$preview_root/run-$language.log" --stderr "$preview_root/run-$language.err" \
+    "$preview_app" --args "$output" -AppleLanguages "($language)"; then
+    cat "$preview_root/run-$language.err" >&2
+    exit 1
+  fi
+  cat "$preview_root/run-$language.log"
 done

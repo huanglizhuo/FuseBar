@@ -282,3 +282,11 @@ CoreAudio 监听注册、移除和设备属性读取统一放入独立后台串�
 ### 2026-11-01 — 1.5.0 (11) 已在 GitHub 发布
 
 发布提交 `cbdbd29bce607bbb5d3064a7e0b5504addeb4d86` 对应 tag `v1.5.0`。既有脚本完成测试、通用架构归档、Developer ID 签名及公证；GitHub 独立校验通过后公开发布 [1.5.0](https://github.com/huanglizhuo/FuseBar/releases/tag/v1.5.0)。未安装本机或提交 App Store；真实硬件与显示/交互覆盖仍以 VALIDATION 的明确限制为准。
+
+
+### 2026-12-25 — 原生菜单视觉与设置表单收敛
+
+- 主面板保持 320 pt、独立侧边子菜单保持 300 pt。首页状态行统一 14–15 pt medium 图标、`chevron.right`、尾截断与 `MenuButtonStyle` 自绘高对比焦点环（保留根 `.focusEffectDisabled()` 消除 AppKit 横向焦点光晕带）。首页声音改为标准状态行 + 下方静音/滑杆/百分比控制行；权限 CTA 左对齐并采用小型原生按钮。`StatusIcon` 的 `size` 对 SF Symbols 与自定义蓝牙符号一致生效。
+- 六个子菜单统一 `SystemMenuHeader`（底部细分割线）与 `SystemMenuFooter`；设备图标改为浅底语义色，不再叠实心蓝圆；选中项为浅 accent 底 + 细描边。蓝牙“连接/断开”采用整行 Button 内的动作胶囊；声音已选蓝牙输出优先显示勾选，子菜单错误提示不再重复渲染；保持唤醒“直到…”的时间输入放到独立标注行。
+- 设置独立窗口默认 540×700、可缩放（最小内容 500×560），顶部使用内嵌 segmented `Picker` 取代默认 TabView（避免页签进标题栏导致重叠与离屏丢失）；General 使用 `Form.formStyle(.grouped)` + switch Toggle 分组收纳全部原设置，项目编辑器补可见标签、独立选中态、保存主按钮与内联校验/已保存反馈。引导与文件页改为单一返回导航条，首次引导仍保留 Return 进入首页并聚焦搜索。
+- 修复 `Scripts/render-store-screenshots.swift` 引用已删除页面的 C13 编译故障，新增 `Scripts/render-store-screenshots.sh` 编译 asset catalog；`docs/store-screenshots` 更新为当前真实视图 + 确定性示例数据的英文营销预览，替换 1.0 遗留图。README 预览改用确定性示例应用列表、透明圆角卡片底，补齐电池、保持唤醒、深色设置/项目等截图；均为离屏示例渲染，不冒充真机菜单栏实测。

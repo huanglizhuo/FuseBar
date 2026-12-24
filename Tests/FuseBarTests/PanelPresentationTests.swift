@@ -135,6 +135,20 @@ final class PanelPresentationTests: XCTestCase {
         XCTAssertFalse(window.isVisible)
     }
 
+    @MainActor func testStatusIconHonorsExplicitSize() {
+        let small = NSHostingView(rootView: StatusIcon(name: "wifi", size: 12, weight: .medium)).fittingSize.width
+        let large = NSHostingView(rootView: StatusIcon(name: "wifi", size: 24, weight: .medium)).fittingSize.width
+        XCTAssertGreaterThan(small, 0)
+        XCTAssertGreaterThan(large, small * 1.5)
+    }
+
+    @MainActor func testSettingsWindowIsResizableWithReadableDefaults() {
+        let window = SettingsWindow()
+        XCTAssertTrue(window.styleMask.contains(.resizable))
+        XCTAssertGreaterThanOrEqual(window.contentMinSize.width, 500)
+        XCTAssertGreaterThanOrEqual(window.contentRect(forFrameRect: window.frame).width, 540)
+    }
+
     @MainActor func testPermissionAlertPredicateMatchesFrontmostBundleAndWindowOwners() {
         XCTAssertTrue(AppDelegate.permissionAlertShowing(
             frontmostBundleID: AppDelegate.permissionAlertBundleID, onScreenOwnerNames: []))

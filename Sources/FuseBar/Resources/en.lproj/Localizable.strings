@@ -322,3 +322,13 @@
 "已到设定时间，保持唤醒已停止。" = "Time is up. Keep Awake has stopped.";
 "Mac 温度过高，保持唤醒已停止。" = "Your Mac is too hot. Keep Awake has stopped.";
 "已通过链接远程停止，保持唤醒已关闭。" = "Keep Awake was stopped remotely by a link.";
+
+"圆环与菜单栏" = "Orb & Menu Bar";
+"快捷操作与工作台" = "Shortcuts & Workspace";
+"通用与隐私" = "General & Privacy";
+"已保存" = "Saved";
+"试试应用名、设备名或系统设置关键词" = "Try an app, device, or system setting keyword";
+"底部四点约对应 25%、50%、75%、100% 音量，有重要提醒时改为显示提醒；电量数字显示在外环顶部缺口，电量过低时菜单栏显示红色提醒。" = "Bottom dots roughly represent 25%, 50%, 75%, and 100% volume, giving way to important alerts. Battery percentage sits in the top gap of the outer ring; low battery shows a red alert in the menu bar.";
+"网络密码" = "Password";
+
+"使用指南" = "Guide";

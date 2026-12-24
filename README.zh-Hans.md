@@ -32,22 +32,23 @@ FuseBar 把系统状态、运行中的应用、输入源和项目入口收进菜
 
 ## 截图
 
-<img src="docs/previews/status-zh-Hans.png" alt="FuseBar 主面板：运行中的应用、搜索框和状态行" width="352">
-<img src="docs/previews/wifi-zh-Hans.png" alt="Wi-Fi 侧边菜单：当前网络与其他网络" width="332">
+<img src="docs/previews/status-zh-Hans.png" alt="FuseBar 主面板：运行中的应用、搜索框、状态行和音量控制" width="336">
+<img src="docs/previews/wifi-zh-Hans.png" alt="Wi-Fi 侧边菜单：当前网络与其他网络" width="316">
 
-<img src="docs/previews/coding-zh-Hans.png" alt="编码布局：运行中的应用、紧凑的状态图标和项目入口" width="352">
-<img src="docs/previews/bluetooth-zh-Hans.png" alt="蓝牙侧边菜单：已配对设备及连接、断开按钮" width="332">
+<img src="docs/previews/coding-zh-Hans.png" alt="编码布局：运行中的应用、紧凑的状态图标和项目入口" width="336">
+<img src="docs/previews/bluetooth-zh-Hans.png" alt="蓝牙侧边菜单：已配对设备及连接、断开按钮" width="316">
 
 <details>
-<summary>更多：输入源、声音、首次使用引导和设置窗口</summary>
+<summary>更多：输入源、声音、保持唤醒、首次使用引导和设置窗口</summary>
 
-<img src="docs/previews/input-sources-zh-Hans.png" alt="输入源选择，带系统原生图标并标出当前输入源" width="332">
-<img src="docs/previews/sound-zh-Hans.png" alt="声音侧边菜单：输出设备与音量" width="332">
+<img src="docs/previews/input-sources-zh-Hans.png" alt="输入源选择，带系统原生图标并标出当前输入源" width="316">
+<img src="docs/previews/sound-zh-Hans.png" alt="声音侧边菜单：输出设备与音量" width="316">
+<img src="docs/previews/keep-awake-zh-Hans.png" alt="保持唤醒侧边菜单：时长预设与当前选中项" width="316">
 
-<img src="docs/previews/guide-zh-Hans.png" alt="首次使用引导：录制快速打开快捷键和搜索提示" width="352">
+<img src="docs/previews/guide-zh-Hans.png" alt="首次使用引导：录制快速打开快捷键和搜索提示" width="336">
 
-<img src="docs/previews/settings-zh-Hans.png" alt="设置窗口“通用”标签页：编码布局、快速打开快捷键和圆环选项" width="460">
-<img src="docs/previews/projects-zh-Hans.png" alt="设置窗口“项目工作台”标签页：项目目录、打开方式、预览和仓库" width="460">
+<img src="docs/previews/settings-zh-Hans.png" alt="设置窗口“通用”标签页：中心图标、圆环指标和底部显示选项" width="556">
+<img src="docs/previews/projects-zh-Hans.png" alt="设置窗口“项目工作台”标签页：项目目录、打开方式、预览和仓库" width="556">
 
 </details>
 

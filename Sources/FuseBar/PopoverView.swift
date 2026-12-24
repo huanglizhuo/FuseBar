@@ -78,82 +78,115 @@ struct PopoverView: View {
 
     private var submenuContent: some View {
         VStack(spacing: 0) {
-            if ![.wifi, .sound, .bluetooth, .keepAwake].contains(page) {
-                HStack {
-                    Text(page == .battery ? L("电池") : page == .inputSources ? L("输入源") : "FuseBar").font(.headline)
-                    Spacer()
-                    Button { SideSubmenu.shared.close(restoreParent: true) } label: {
-                        Image(systemName: "xmark").frame(width: 20, height: 20)
-                    }.buttonStyle(.plain).help(L("关闭子菜单")).accessibilityLabel(L("关闭子菜单"))
-                }.padding(16)
-                Divider()
+            switch page {
+            case .battery: batterySubmenu
+            case .wifi: WiFiPanel(store: store, preview: preview, isSubmenu: isSubmenu)
+            case .sound: SoundPanel(store: store, preview: preview, isSubmenu: isSubmenu)
+            case .bluetooth: BluetoothPanel(store: store, preview: preview, isSubmenu: isSubmenu)
+            case .keepAwake: KeepAwakePanel(awake: store.keepAwake, isSubmenu: isSubmenu)
+            case .inputSources: inputSourceList
+            default: EmptyView()
             }
-            Group {
-                switch page {
-                case .battery:
-                    VStack(alignment: .leading, spacing: 12) {
-                        Label(store.snapshot.battery.detail, systemImage: StatusSymbols.battery(store.snapshot.battery))
-                            .fixedSize(horizontal: false, vertical: true)
-                        TimelineView(.periodic(from: .now, by: 30)) { _ in
-                            let details = preview ? BatteryDetails(minutesToEmpty: 312) : SystemReader.batteryDetails()
-                            VStack(alignment: .leading, spacing: 4) {
-                                if let estimate = details.estimate(store.snapshot.battery) { Text(estimate) }
-                                Text(details.lowPowerMode ? L("低电量模式已开启") : L("低电量模式未开启"))
-                            }.font(.caption).foregroundStyle(.secondary)
-                        }
-                        Button(L("打开电池系统设置")) { SettingsDestination.battery.open() }
-                    }.frame(maxWidth: .infinity, alignment: .leading).padding(18)
-                case .wifi: WiFiPanel(store: store, preview: preview, isSubmenu: isSubmenu)
-                case .sound: SoundPanel(store: store, preview: preview, isSubmenu: isSubmenu)
-                case .bluetooth: BluetoothPanel(store: store, preview: preview, isSubmenu: isSubmenu)
-                case .keepAwake: KeepAwakePanel(awake: store.keepAwake, isSubmenu: isSubmenu)
-                case .inputSources: inputSourceList
-                default: EmptyView()
-                }
-            }
-            if let error = store.errorMessage {
-                Text(error).font(.caption).foregroundStyle(.red).padding(12)
-            }
-        }.frame(width: 300)
-            .onKeyPress(.leftArrow) {
-                guard page != .wifi && page != .sound && page != .keepAwake else { return .ignored }
-                SideSubmenu.shared.close(restoreParent: true); return .handled
-            }
-            .background(.regularMaterial).environment(\.locale, L10n.locale)
+        }
+        .frame(width: 300)
+        .onKeyPress(.leftArrow) {
+            guard page != .wifi && page != .sound && page != .keepAwake else { return .ignored }
+            SideSubmenu.shared.close(restoreParent: true); return .handled
+        }
+        .background(.regularMaterial).environment(\.locale, L10n.locale)
     }
+
+    private var batterySubmenu: some View {
+        VStack(spacing: 0) {
+            SystemMenuHeader(title: L("电池"), closesSubmenu: isSubmenu) { EmptyView() }
+            HStack(spacing: 12) {
+                StatusIcon(name: StatusSymbols.battery(store.snapshot.battery), size: 22, weight: .medium)
+                    .foregroundStyle(store.snapshot.battery.low ? Color.orange : Color.accentColor)
+                    .frame(width: 44, height: 44)
+                    .background(Color.accentColor.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(store.snapshot.battery.availability == .available ? "\(store.snapshot.battery.level)%" : L("电池状态未知"))
+                        .font(.system(size: 20, weight: .semibold)).monospacedDigit()
+                    Text(batteryPowerSummary).font(.system(size: 12)).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+            }.padding(.horizontal, 16).padding(.vertical, 10)
+            TimelineView(.periodic(from: .now, by: 30)) { _ in
+                let details = preview ? BatteryDetails(minutesToEmpty: 312) : SystemReader.batteryDetails()
+                VStack(spacing: 8) {
+                    if let estimate = details.estimate(store.snapshot.battery) {
+                        batteryInfoRow(icon: "clock", text: estimate)
+                    }
+                    batteryInfoRow(icon: "bolt.circle", text: details.lowPowerMode ? L("低电量模式已开启") : L("低电量模式未开启"))
+                }.padding(.horizontal, 16).padding(.top, 2).padding(.bottom, 12)
+            }
+            if let error = store.errorMessage { MenuNotice(text: error, error: true) }
+            SystemMenuFooter(title: L("打开电池系统设置"), destination: .battery)
+        }
+    }
+
+    private var batteryPowerSummary: String {
+        let battery = store.snapshot.battery
+        let detail = battery.detail
+        let prefix = "\(min(100, max(0, battery.level)))% · "
+        return battery.availability == .available && detail.hasPrefix(prefix) ? String(detail.dropFirst(prefix.count)) : detail
+    }
+
+    private func batteryInfoRow(icon: String, text: String) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: icon).font(.system(size: 12)).foregroundStyle(.secondary)
+                .frame(width: 16).accessibilityHidden(true)
+            Text(text).font(.system(size: 12)).foregroundStyle(.primary)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+    }
+
+    private var showingGuide: Bool { page == .guide || (!preview && onboardingDue) }
+    private var showingFiles: Bool { !showingGuide && page == .files }
+    private var showFooter: Bool { !showingGuide && !showingFiles }
 
     private var mainContent: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if page != .status {
-                HStack {
-                    Button { page = .status } label: {
+            if showingGuide || showingFiles {
+                HStack(spacing: 10) {
+                    Button {
+                        if showingGuide && !preview && onboardingDue { finishGuide() } else { page = .status }
+                    } label: {
                         Label(L("返回"), systemImage: "chevron.left")
+                            .fixedSize().padding(.horizontal, 8).padding(.vertical, 4).contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(MenuButtonStyle())
                     .keyboardShortcut("[", modifiers: .command)
                     .accessibilityLabel(L("返回首页"))
-                    Spacer()
-                }.font(.system(size: 12)).padding(.horizontal, 18).padding(.top, 12)
-            }
-            VStack(alignment: .leading, spacing: 7) {
+                    Text(showingGuide ? L("使用指南") : L("文件与文件夹"))
+                        .font(.headline).lineLimit(1)
+                    Spacer(minLength: 4)
+                }
+                .font(.system(size: 12)).foregroundStyle(.primary)
+                .padding(.horizontal, 16).padding(.vertical, 11)
+                Divider()
+            } else {
                 HStack(spacing: 8) {
                     OrbView(snapshot: store.snapshot, preferences: store.preferences, batteryRingTint: true).frame(width: 20, height: 20)
                         .accessibilityHidden(true)
                     Text("FuseBar").font(.system(size: 14, weight: .semibold))
                     Spacer(minLength: 4)
                     Button { page = .guide } label: {
-                        Image(systemName: "questionmark.circle").frame(width: 24, height: 24)
-                    }.buttonStyle(.borderless).help(L("图标说明与使用引导"))
+                        Image(systemName: "questionmark.circle").font(.system(size: 13, weight: .medium)).frame(width: 24, height: 24)
+                    }.buttonStyle(MenuButtonStyle()).help(L("图标说明与使用引导"))
                         .accessibilityLabel(L("图标说明与使用引导"))
-                }
-            }.padding(.horizontal, 18).padding(.vertical, 10)
-            Divider()
-            if page == .guide || (!preview && onboardingDue) {
+                }.padding(.horizontal, 16).padding(.vertical, 10)
+                Divider()
+            }
+            if showingGuide {
                 guide
                     .onAppear { if !preview && onboardingDue { onboardingComplete = true } }
-            }
-            else if page == .files { FileShortcutsView() }
-            else {
+            } else if showingFiles {
+                FileShortcutsView()
+            } else {
                 VStack(spacing: 0) {
                     runningApplications
                     searchField
@@ -171,20 +204,22 @@ struct PopoverView: View {
                         .buttonStyle(.plain).accessibilityLabel(L("关闭错误提示"))
                 }.padding(.horizontal, 18).padding(.bottom, 12)
             }
-            Divider()
-            ZStack {
-                HStack {
-                    Button { onOpenSettings?(.general) } label: {
-                        Image(systemName: "gearshape").frame(width: 28, height: 28)
-                    }.keyboardShortcut(",", modifiers: .command)
-                        .help(L("设置…")).accessibilityLabel(L("设置…"))
-                    Spacer()
-                    Button { NSApplication.shared.terminate(nil) } label: {
-                        Image(systemName: "power").frame(width: 28, height: 28)
-                    }.keyboardShortcut("q").help(L("退出")).accessibilityLabel(L("退出"))
-                }
-                footerActions
-            }.footerButtonChrome().padding(.horizontal, 18).padding(.vertical, 8)
+            if showFooter {
+                Divider()
+                ZStack {
+                    HStack {
+                        Button { onOpenSettings?(.general) } label: {
+                            Image(systemName: "gearshape").frame(width: 28, height: 28)
+                        }.keyboardShortcut(",", modifiers: .command)
+                            .help(L("设置…")).accessibilityLabel(L("设置…"))
+                        Spacer()
+                        Button { NSApplication.shared.terminate(nil) } label: {
+                            Image(systemName: "power").frame(width: 28, height: 28)
+                        }.keyboardShortcut("q").help(L("退出")).accessibilityLabel(L("退出"))
+                    }
+                    footerActions
+                }.footerButtonChrome().padding(.horizontal, 14).padding(.vertical, 8)
+            }
         }
         .frame(width: 320)
         .background(.regularMaterial)
@@ -230,39 +265,47 @@ struct PopoverView: View {
         HStack(spacing: 6) {
             ForEach(QuickAction.allCases, id: \.self) { action in
                 Button { onQuickAction?(action) } label: {
-                    StatusIcon(name: action.symbol).frame(width: 28, height: 28)
+                    StatusIcon(name: action.symbol, size: 14, weight: .medium).frame(width: 28, height: 28)
                 }.help(action.title).accessibilityLabel(action.title)
                     .disabled(!preview && onQuickAction == nil)
             }
             Button { page = .files } label: {
                 Image(systemName: "folder").frame(width: 28, height: 28)
             }.help(L("文件夹")).accessibilityLabel(L("文件夹"))
-
-        }.footerButtonChrome()
+        }
     }
 
     private var inputSourcePicker: some View {
         let source = inputSources.current
         return submenuRow(.inputSources, title: L("输入源"), detail: source?.name ?? L("输入源未知"),
                           help: source?.name ?? L("切换输入源")) {
-            if let source { InputSourceGlyph(source: source).scaleEffect(0.9) }
-            else { Image(systemName: "keyboard") }
-        }
+            if let source { InputSourceGlyph(source: source) }
+            else { StatusIcon(name: "keyboard", size: 14, weight: .medium).foregroundStyle(.primary) }
+        }.accessibilityLabel(L("输入源") + ": " + (source?.name ?? L("输入源未知")))
     }
 
     private var inputSourceList: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(spacing: 0) {
+            SystemMenuHeader(title: L("输入源"), closesSubmenu: isSubmenu) { EmptyView() }
+            if let error = store.errorMessage { MenuNotice(text: error, error: true) }
             ScrollView {
-                VStack(spacing: 6) {
-                    if inputSources.sources.isEmpty { Text(L("暂无可用输入源")).font(.caption).foregroundStyle(.secondary) }
+                VStack(spacing: 4) {
+                    if inputSources.sources.isEmpty {
+                        Text(L("暂无可用输入源")).font(.caption).foregroundStyle(.secondary)
+                            .frame(height: 32).padding(.leading, 10)
+                    }
                     ForEach(inputSources.sources) { source in
                         Button { onSelectInputSource?(source.id) } label: {
                             HStack(spacing: 10) {
                                 InputSourceGlyph(source: source).frame(width: 20, height: 20)
-                                Text(source.name).lineLimit(2)
-                                Spacer()
-                                if source.id == inputSources.currentID { Image(systemName: "checkmark") }
-                            }.padding(10).frame(maxWidth: .infinity).contentShape(Rectangle())
+                                Text(source.name).font(.system(size: 13)).lineLimit(1).truncationMode(.tail)
+                                Spacer(minLength: 6)
+                                if source.id == inputSources.currentID {
+                                    Image(systemName: "checkmark").font(.system(size: 12, weight: .semibold))
+                                        .foregroundStyle(.primary).accessibilityHidden(true)
+                                }
+                            }.padding(.horizontal, 10).padding(.vertical, 8)
+                                .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
                         }.buttonStyle(MenuButtonStyle(selected: source.id == inputSources.currentID))
                             .focusable().focused($focusedSource, equals: source.id)
                             .onKeyPress(.downArrow) { moveSourceFocus(source.id, offset: 1); return .handled }
@@ -270,9 +313,9 @@ struct PopoverView: View {
                             .onKeyPress(.return) { onSelectInputSource?(source.id); return .handled }
                             .disabled(!preview && onSelectInputSource == nil)
                     }
-                }
-            }.frame(height: menuListHeight(count: inputSources.sources.count, rowHeight: 46, cap: 240))
-        }.padding(18).onAppear {
+                }.padding(.horizontal, 8)
+            }.frame(height: menuListHeight(count: inputSources.sources.count, rowHeight: 40, cap: 240))
+        }.onAppear {
             if !preview {
                 inputSources.refresh()
                 DispatchQueue.main.async { focusedSource = inputSources.currentID ?? inputSources.sources.first?.id }
@@ -304,7 +347,7 @@ struct PopoverView: View {
                             symbol: "keyboard", destination: .inputSource(source.id))
         }
         let devices = bluetooth.devices.map { device in
-            MenuSearchEntry(id: "bluetooth:" + device.id, title: device.name, category: L("蓝牙") + " · " + (device.connected ? L("断开设备") : L("连接设备")),
+            MenuSearchEntry(id: "bluetooth:" + device.id, title: device.name, category: L("蓝牙") + " · " + (device.connected ? L("断开") : L("连接")),
                             symbol: device.symbol, destination: .bluetoothDevice(device.id))
         }
         let projectEntries = projects.items.map {
@@ -336,21 +379,39 @@ struct PopoverView: View {
         MenuSearchModel.results(searchEntries, query: appQuery)
     }
     private var searchField: some View {
-        TextField(L("搜索应用、设备与设置…"), text: $appQuery)
-            .textFieldStyle(.roundedBorder).focused($searchFocused)
-            .accessibilityLabel(L("搜索应用、设备与设置…"))
-            .onChange(of: appQuery) { _, _ in
-                searchIndex = 0
-                if !preview { shelf.discoverApplications() }
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass").font(.system(size: 12, weight: .medium))
+                .foregroundStyle(.secondary).accessibilityHidden(true)
+            TextField(L("搜索应用、设备与设置…"), text: $appQuery)
+                .textFieldStyle(.plain)
+                .font(.system(size: 12.5))
+                .focused($searchFocused)
+                .accessibilityLabel(L("搜索应用、设备与设置…"))
+                .onChange(of: appQuery) { _, _ in
+                    searchIndex = 0
+                    if !preview { shelf.discoverApplications() }
+                }
+                .onSubmit { _ = handleSearchKey(.open) }
+                .onKeyPress(.downArrow) {
+                    if appQuery.isEmpty { searchFocused = false; focusedStatus = .battery }
+                    else { searchIndex = min(searchIndex + 1, max(0, searchMatches.count - 1)) }
+                    return .handled
+                }
+                .onKeyPress(.upArrow) { searchIndex = max(0, searchIndex - 1); return .handled }
+            if !appQuery.isEmpty {
+                Button {
+                    appQuery = ""; searchIndex = 0; searchFocused = true
+                    DispatchQueue.main.async { searchFocused = true }
+                } label: {
+                    Image(systemName: "xmark.circle.fill").font(.system(size: 12))
+                        .foregroundStyle(.secondary).frame(width: 20, height: 20)
+                }.buttonStyle(.plain).help(L("清除")).accessibilityLabel(L("清除"))
             }
-            .onSubmit { _ = handleSearchKey(.open) }
-            .onKeyPress(.downArrow) {
-                if appQuery.isEmpty { searchFocused = false; focusedStatus = .battery }
-                else { searchIndex = min(searchIndex + 1, max(0, searchMatches.count - 1)) }
-                return .handled
-            }
-            .onKeyPress(.upArrow) { searchIndex = max(0, searchIndex - 1); return .handled }
-            .padding(.horizontal, 18).padding(.vertical, 8)
+        }
+        .padding(.horizontal, 10).frame(height: 30)
+        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 8))
+        .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(searchFocused ? Color.accentColor : Color.primary.opacity(0.12), lineWidth: searchFocused ? 1.5 : 1))
+        .padding(.horizontal, 16).padding(.vertical, 8)
     }
 
     /// ↑/↓ move through the results and Return opens the selection, even while an input method is
@@ -418,47 +479,61 @@ struct PopoverView: View {
     private func searchResultButton(_ entry: MenuSearchEntry, index: Int) -> some View {
         let anchor = searchAnchor(entry)
         return Button { performSearchEntry(entry) } label: {
-            HStack(spacing: 10) {
-                if case .application(let url) = entry.destination {
-                    ApplicationIcon(url: url).frame(width: 28, height: 28)
-                } else if case .inputSource(let id) = entry.destination, let source = inputSources.sources.first(where: { $0.id == id }) {
-                    InputSourceGlyph(source: source).frame(width: 28, height: 28)
-                } else {
-                    StatusIcon(name: entry.symbol).frame(width: 28, height: 28)
-                }
-                Text(entry.title).lineLimit(1).truncationMode(.tail)
-                Spacer(minLength: 4)
-                Text(entry.category).font(.caption2).foregroundStyle(.secondary)
-            }.font(.system(size: 12))
+            HStack(spacing: 8) {
+                Group {
+                    if case .application(let url) = entry.destination {
+                        ApplicationIcon(url: url).frame(width: 20, height: 20)
+                    } else if case .inputSource(let id) = entry.destination, let source = inputSources.sources.first(where: { $0.id == id }) {
+                        InputSourceGlyph(source: source).frame(width: 20, height: 20)
+                    } else {
+                        StatusIcon(name: entry.symbol, size: 15, weight: .medium).frame(width: 20, height: 20)
+                    }
+                }.frame(width: 20, height: 20)
+                Text(entry.title).font(.system(size: 12.5)).lineLimit(1).truncationMode(.tail)
+                Spacer(minLength: 8)
+                Text(entry.category).font(.caption).foregroundStyle(.secondary)
+                    .lineLimit(1).fixedSize(horizontal: true, vertical: false)
+            }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 8).padding(.vertical, 4).contentShape(Rectangle())
+                .padding(.horizontal, 8).padding(.vertical, 5).contentShape(Rectangle())
         }.buttonStyle(MenuButtonStyle(selected: index == searchIndex || submenu.selection == anchor))
+            .padding(.horizontal, 8)
             .background(SideSubmenuAnchor(id: anchor))
             .onKeyPress(.rightArrow) { performSearchEntry(entry); return .handled }
-            .help(entry.title).accessibilityLabel(entry.title)
+            .help(entry.title + " · " + entry.category).accessibilityLabel(entry.title + "，" + entry.category)
             .accessibilityValue(index == searchIndex ? L("已选择") : "")
     }
 
     private var searchResults: some View {
         let matches = searchMatches
         return VStack(alignment: .leading, spacing: 6) {
-            ScrollViewReader { reader in
-                ScrollView {
-                    LazyVStack(spacing: 2) {
-                        ForEach(Array(matches.enumerated()), id: \.element.id) { index, entry in
-                            searchResultButton(entry, index: index).id(index)
+            if matches.isEmpty {
+                VStack(spacing: 6) {
+                    Image(systemName: "magnifyingglass").font(.system(size: 18)).foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
+                    Text(L("没有匹配结果")).font(.system(size: 12, weight: .medium)).foregroundStyle(.secondary)
+                    Text(L("试试应用名、设备名或系统设置关键词")).font(.caption).foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity).frame(height: 84)
+            } else {
+                ScrollViewReader { reader in
+                    ScrollView {
+                        LazyVStack(spacing: 2) {
+                            ForEach(Array(matches.enumerated()), id: \.element.id) { index, entry in
+                                searchResultButton(entry, index: index).id(index)
+                            }
                         }
-                        if matches.isEmpty { Text(L("没有匹配结果")).font(.caption).padding(8) }
-                    }
-                }.frame(height: menuListHeight(count: matches.count, rowHeight: 36, cap: 220))
-                .onChange(of: searchIndex) { _, index in reader.scrollTo(index) }
+                    }.frame(height: menuListHeight(count: matches.count, rowHeight: 36, cap: 220))
+                    .onChange(of: searchIndex) { _, index in reader.scrollTo(index) }
+                }
+                Text(L("↑↓ 选择 · Return 打开")).font(.caption).foregroundStyle(.secondary)
+                    .padding(.horizontal, 18)
             }
-            Text(L("↑↓ 选择 · Return 打开")).font(.caption2).foregroundStyle(.secondary)
-        }.padding(.horizontal, 18).padding(.bottom, 10)
+        }.padding(.bottom, 10)
     }
 
     private func codingButton(_ page: Page, help: String, @ViewBuilder label: () -> some View) -> some View {
-        Button { openSubmenu(page) } label: { label() }
+        Button { openSubmenu(page) } label: { label().frame(maxWidth: .infinity, minHeight: 20) }
             .help(help).background(SideSubmenuAnchor(id: page.rawValue))
             .buttonStyle(MenuButtonStyle(selected: submenu.selection == page.rawValue, inset: 6))
             .menuRowFocus(page, focus: $focusedStatus, open: { openSubmenu($0) }, move: moveStatusFocus)
@@ -466,45 +541,62 @@ struct PopoverView: View {
 
     private var codingHome: some View {
         VStack(spacing: 0) {
-            HStack {
+            HStack(spacing: 4) {
                 codingButton(.battery, help: store.snapshot.battery.detail) {
-                    Label(store.snapshot.battery.availability == .available ? "\(store.snapshot.battery.level)%" : "—", systemImage: StatusSymbols.battery(store.snapshot.battery))
-                }
-                codingButton(.wifi, help: store.snapshot.wifi.detail) { Image(systemName: StatusSymbols.wifi(store.snapshot.wifi)) }
-                    .accessibilityLabel("Wi-Fi")
-                codingButton(.sound, help: store.snapshot.sound.detail) { Image(systemName: StatusSymbols.sound(store.snapshot.sound)) }
-                    .accessibilityLabel(L("声音"))
-                codingButton(.bluetooth, help: store.snapshot.bluetooth.detail) { StatusIcon(name: StatusSymbols.bluetooth, size: 15, weight: .medium) }
-                    .accessibilityLabel(L("蓝牙"))
+                    HStack(spacing: 4) {
+                        StatusIcon(name: StatusSymbols.battery(store.snapshot.battery), size: 14, weight: .medium)
+                        Text(store.snapshot.battery.availability == .available ? "\(store.snapshot.battery.level)%" : "—")
+                            .font(.system(size: 11, weight: .medium)).monospacedDigit().lineLimit(1).fixedSize()
+                    }
+                }.accessibilityLabel(L("电池") + ": " + store.snapshot.battery.detail)
+                codingButton(.wifi, help: store.snapshot.wifi.detail) {
+                    StatusIcon(name: StatusSymbols.wifi(store.snapshot.wifi), size: 15, weight: .medium)
+                }.accessibilityLabel("Wi-Fi")
+                codingButton(.sound, help: store.snapshot.sound.detail) {
+                    StatusIcon(name: StatusSymbols.sound(store.snapshot.sound), size: 15, weight: .medium)
+                }.accessibilityLabel(L("声音"))
+                codingButton(.bluetooth, help: store.snapshot.bluetooth.detail) {
+                    StatusIcon(name: StatusSymbols.bluetooth, size: 15, weight: .medium)
+                }.accessibilityLabel(L("蓝牙"))
                 codingButton(.inputSources, help: L("切换输入源")) {
-                    if let current = inputSources.current { InputSourceGlyph(source: current).frame(width: 14, height: 14) }
-                    else { Image(systemName: "keyboard") }
+                    if let current = inputSources.current { InputSourceGlyph(source: current).frame(width: 16, height: 16) }
+                    else { StatusIcon(name: "keyboard", size: 15, weight: .medium) }
                 }.accessibilityLabel(L("输入源"))
-            }.controlSize(.small).foregroundStyle(.primary).padding(.horizontal, 18).padding(.bottom, 10)
+            }.controlSize(.small).foregroundStyle(.primary).padding(.horizontal, 12).padding(.bottom, 10)
             Divider()
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    Text(L("项目工作台")).font(.caption).foregroundStyle(.secondary)
+                    Text(L("项目工作台")).font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
                     Spacer()
-                    Button { onOpenSettings?(.projects) } label: { Image(systemName: "pencil") }.buttonStyle(.plain)
+                    Button { onOpenSettings?(.projects) } label: {
+                        Image(systemName: "pencil").font(.system(size: 12, weight: .medium)).frame(width: 28, height: 28)
+                    }.buttonStyle(MenuButtonStyle()).help(L("项目工作台"))
                         .accessibilityLabel(L("项目工作台"))
                 }
                 if let current = projects.current {
                     Picker(L("当前项目"), selection: $projects.selectedID) {
                         ForEach(projects.items) { project in Text(project.name).tag(Optional(project.id)) }
-                    }.labelsHidden()
-                    HStack {
-                        Button(current.opener.map(CodingProject.openerName) ?? L("目录")) { projects.openFolder(current) }
-                            .disabled(current.folder == nil)
-                        Button(L("预览")) { projects.openWeb(current.preview) }.disabled(current.preview.isEmpty)
-                        Button(L("仓库")) { projects.openWeb(current.repository) }.disabled(current.repository.isEmpty)
+                    }.font(.system(size: 12))
+                    HStack(spacing: 8) {
+                        Button { projects.openFolder(current) } label: {
+                            Text(current.opener.map(CodingProject.openerName) ?? L("目录"))
+                                .font(.system(size: 12)).lineLimit(1).truncationMode(.tail)
+                                .frame(maxWidth: .infinity)
+                        }.disabled(current.folder == nil)
+                        Button { projects.openWeb(current.preview) } label: {
+                            Text(L("预览")).font(.system(size: 12)).lineLimit(1).frame(maxWidth: .infinity)
+                        }.disabled(current.preview.isEmpty)
+                        Button { projects.openWeb(current.repository) } label: {
+                            Text(L("仓库")).font(.system(size: 12)).lineLimit(1).frame(maxWidth: .infinity)
+                        }.disabled(current.repository.isEmpty)
                     }.controlSize(.small)
                 } else {
                     Button(L("添加项目入口")) { onOpenSettings?(.projects) }
                 }
-                if let error = projects.error { Text(error).font(.caption).foregroundStyle(.red) }
-            }.padding(18)
-
+                if let error = projects.error {
+                    Text(error).font(.caption).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true)
+                }
+            }.padding(16)
         }
     }
 
@@ -514,50 +606,49 @@ struct PopoverView: View {
             statusRow("Wi-Fi", detail: store.snapshot.wifi.connection == .connected ? (store.snapshot.wifi.name ?? store.snapshot.wifi.detail) : store.snapshot.wifi.detail, symbol: StatusSymbols.wifi(store.snapshot.wifi), destination: .wifi)
             if store.snapshot.wifi.shouldOfferNameAuthorization(store.networkNameAccess) {
                 VStack(alignment: .leading, spacing: 5) {
-                    Button(store.networkNameAccess == .blocked ? L("检查定位权限…") : L("显示网络名称…")) { store.requestNetworkName() }.font(.caption)
+                    Button(store.networkNameAccess == .blocked ? L("检查定位权限…") : L("显示网络名称…")) { store.requestNetworkName() }
+                        .buttonStyle(.bordered).controlSize(.small).font(.caption)
                     Text(L("需 macOS 定位授权；不会采集位置。"))
-                        .font(.caption2).foregroundStyle(.secondary)
-                }.frame(maxWidth: .infinity, alignment: .leading).padding(.leading, 48).padding(.bottom, 12)
+                        .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }.frame(maxWidth: .infinity, alignment: .leading).padding(.leading, 50).padding(.trailing, 14).padding(.bottom, 8)
             }
-            VStack(alignment: .leading, spacing: 0) {
-                statusRow(L("蓝牙"), detail: store.snapshot.bluetooth.detail,
-                          symbol: store.snapshot.bluetooth.state == .off ? StatusSymbols.bluetoothOff : StatusSymbols.bluetooth,
-                          destination: .bluetooth)
-                if store.snapshot.bluetooth.state == .permissionRequired {
-                    Button(L("允许读取蓝牙状态")) { store.enableBluetooth() }
-                        .font(.caption).padding(.leading, 48).padding(.bottom, 12)
-                } else if store.snapshot.bluetooth.state == .denied {
-                    Button(L("打开蓝牙隐私设置")) { SettingsDestination.privacy.open() }
-                        .font(.caption).padding(.leading, 48).padding(.bottom, 12)
-                }
+            statusRow(L("蓝牙"), detail: store.snapshot.bluetooth.detail,
+                      symbol: store.snapshot.bluetooth.state == .off ? StatusSymbols.bluetoothOff : StatusSymbols.bluetooth,
+                      destination: .bluetooth)
+            if store.snapshot.bluetooth.state == .permissionRequired {
+                Button(L("允许读取蓝牙状态")) { store.enableBluetooth() }
+                    .buttonStyle(.bordered).controlSize(.small).font(.caption)
+                    .padding(.leading, 50).padding(.bottom, 8)
+            } else if store.snapshot.bluetooth.state == .denied {
+                Button(L("打开蓝牙隐私设置")) { SettingsDestination.privacy.open() }
+                    .buttonStyle(.bordered).controlSize(.small).font(.caption)
+                    .padding(.leading, 50).padding(.bottom, 8)
             }
             inputSourcePicker
             statusRow(L("保持唤醒"), detail: store.snapshot.keepAwake?.until ?? L("已关闭"), symbol: StatusSymbols.keepAwake, destination: .keepAwake)
-            HStack(spacing: 12) {
+            statusRow(L("声音"), detail: store.snapshot.sound.available ? store.snapshot.sound.deviceName : store.snapshot.sound.detail, symbol: StatusSymbols.sound(store.snapshot.sound), destination: .sound)
+            HStack(spacing: 10) {
                 MuteButton(sound: store.snapshot.sound, store: store,
-                           iconFont: .system(size: 14, weight: .medium), iconSize: 24)
+                           iconFont: .system(size: 13, weight: .medium), iconSize: 26)
+                    .frame(width: 26, height: 26)
                 Slider(value: volumeEdit.binding(sound: store.snapshot.sound, store: store), in: 0...1,
                        onEditingChanged: { volumeEdit.setEditing($0, sound: store.snapshot.sound, store: store) })
                     .frame(minWidth: 80)
                     .disabled(store.audioBusy || !store.snapshot.sound.canSetVolume)
                     .accessibilityLabel(L("输出音量"))
                     .accessibilityValue("\(volumePercent(volumeEdit.volume))%")
-                Button { openSubmenu(.sound) } label: {
-                    HStack(spacing: 4) {
-                        Text(store.snapshot.sound.available ? store.snapshot.sound.deviceName : store.snapshot.sound.detail)
-                            .font(.system(size: 12)).lineLimit(1).truncationMode(.middle)
-                        Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold)).foregroundStyle(.secondary)
-                    }.contentShape(Rectangle())
-                }.buttonStyle(MenuButtonStyle(selected: submenu.selection == "sound", inset: 4))
-                    .help(fullStatusDetail(.sound))
-                    .accessibilityLabel(L("声音") + ": " + fullStatusDetail(.sound))
-                    .menuRowFocus(.sound, focus: $focusedStatus, open: { openSubmenu($0) }, move: moveStatusFocus)
-            }.padding(.horizontal, 16).padding(.bottom, 12)
-            .background(SideSubmenuAnchor(id: "sound"))
+                Text(volumeReadout).font(.system(size: 12)).monospacedDigit().foregroundStyle(.secondary)
+                    .frame(width: 34, alignment: .trailing)
+            }.padding(.leading, 12).padding(.trailing, 16).padding(.vertical, 4)
             if store.snapshot.sound.muted == true {
-                MutedNotice().padding(.horizontal, 18).padding(.bottom, 10)
+                MutedNotice().padding(.horizontal, 18).padding(.top, 2).padding(.bottom, 8)
             }
         }
+    }
+
+    private var volumeReadout: String {
+        guard store.snapshot.sound.available, let volume = store.snapshot.sound.volume, volume.isFinite else { return "—" }
+        return "\(volumePercent(volumeEdit.volume))%"
     }
 
     private var liveApplications: [ShelfApplication] {
@@ -573,26 +664,27 @@ struct PopoverView: View {
         let apps = displayedApplications
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text(L("运行中的应用")).font(.caption2).foregroundStyle(.secondary)
+                Text(L("运行中的应用")).font(.system(size: 11, weight: .medium)).foregroundStyle(.secondary)
                 Spacer()
-                Text("⌘1–9").font(.caption2).foregroundStyle(.secondary)
+                Text("⌘1–9").font(.system(size: 11)).foregroundStyle(.secondary)
                     .help(L("按 ⌘1–9 切换应用，菜单保持打开，Esc 关闭；搜索时按 ↑↓ 选择，Return 打开"))
             }
             if apps.isEmpty {
                 Text(L("暂无运行中的应用")).font(.caption).foregroundStyle(.secondary)
             } else {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 6), spacing: 5) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 6), spacing: 4) {
                     ForEach(Array(apps.prefix(12).enumerated()), id: \.element.id) { index, app in
                         Button { onSwitchApplication?(app) } label: {
-                            Group {
-                                if let url = app.url {
-                                    ApplicationIcon(url: url).frame(width: 28, height: 28)
-                                } else { Image(systemName: "app.dashed").frame(width: 28, height: 28) }
-                            }.frame(width: 38, height: 34)
-                                .background(shelf.frontmostID == app.id ? Color.accentColor.opacity(0.18) : .clear, in: RoundedRectangle(cornerRadius: 7))
-                                .overlay(alignment: .bottom) {
-                                    if app.running { Circle().fill(.secondary).frame(width: 3, height: 3) }
-                                }.overlay(alignment: .topTrailing) {
+                            VStack(spacing: 3) {
+                                Group {
+                                    if let url = app.url {
+                                        ApplicationIcon(url: url).frame(width: 28, height: 28)
+                                    } else { Image(systemName: "app.dashed").font(.system(size: 22)).frame(width: 28, height: 28) }
+                                }.frame(width: 28, height: 28)
+                                Circle().fill(app.running ? Color.secondary : Color.clear).frame(width: 3.5, height: 3.5)
+                            }.frame(width: 42, height: 38)
+                                .background(shelf.frontmostID == app.id ? Color.accentColor.opacity(0.16) : .clear, in: RoundedRectangle(cornerRadius: 7))
+                                .overlay(alignment: .topTrailing) {
                                     if index < 9, commandHeld {
                                         Text("\(index + 1)").font(.system(size: 10, weight: .bold))
                                             .padding(2).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 3))
@@ -607,7 +699,7 @@ struct PopoverView: View {
                     }
                 }
             }
-        }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 18).padding(.vertical, 8)
+        }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 16).padding(.vertical, 8)
     }
 
     @ViewBuilder private func applicationMenu(_ app: ShelfApplication) -> some View {
@@ -654,16 +746,19 @@ struct PopoverView: View {
     private func submenuRow(_ destination: Page, title: String, detail: String, help: String,
                             @ViewBuilder icon: () -> some View) -> some View {
         Button { openSubmenu(destination) } label: {
-            HStack(spacing: destination == .inputSources ? 10 : 12) {
-                icon().frame(width: 20)
-                Text(title).font(.system(size: 12, weight: .medium))
-                    .fixedSize(horizontal: destination != .inputSources, vertical: destination != .inputSources)
+            HStack(spacing: 10) {
+                icon().frame(width: 20, height: 20)
+                Text(title).font(.system(size: 12.5, weight: .medium))
+                    .lineLimit(1).truncationMode(.tail).fixedSize(horizontal: true, vertical: false)
                 Spacer(minLength: 8)
                 if statusWarning(destination) {
                     Image(systemName: "exclamationmark.circle").font(.system(size: 11)).foregroundStyle(.orange)
+                        .accessibilityHidden(true)
                 }
-                Text(detail).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
-                Image(systemName: "arrowtriangle.right.fill").font(.system(size: 8)).foregroundStyle(.tertiary)
+                Text(detail).font(.system(size: 12)).foregroundStyle(.secondary)
+                    .lineLimit(1).truncationMode(.tail)
+                Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold)).foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
             }.padding(.horizontal, 10).frame(height: 36).contentShape(Rectangle())
         }.buttonStyle(MenuButtonStyle(selected: submenu.selection == destination.rawValue))
             .padding(.horizontal, 8).help(help)
@@ -700,25 +795,38 @@ struct PopoverView: View {
 
     private var guide: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(L("把屏幕留给代码。")).font(.system(size: 21, weight: .semibold))
-            OrbMorphHero(snapshot: .hero, preview: preview)
-                .frame(height: 48)
-                .frame(maxWidth: .infinity).accessibilityHidden(true)
-            Text(L("保留重要状态，收起重复图标。")).font(.headline)
-            Text(L("前往系统设置的“菜单栏”或“控制中心”，手动隐藏 Wi-Fi、蓝牙、声音和电池图标。先试用，再决定隐藏哪些。"))
-                .font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            Button(L("打开菜单栏设置")) { SettingsDestination.menuBar.open() }
-            Divider()
-            // The shortcut is the main way back once the Dock is hidden; offer it on the first run.
-            ShortcutSettingsView()
-            Divider()
-            Text(L("直接输入即可搜索")).font(.headline)
-            Text(L("输入应用名（支持拼音）、设备名（如 AirPods）或系统设置（如“显示器”），按回车执行。⌘1–⌘9 打开前 9 个应用。"))
-                .font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            Button(L("开始使用")) { finishGuide() }
-                .keyboardShortcut(.defaultAction)
-                .buttonStyle(.bordered).controlSize(.large).frame(maxWidth: .infinity, alignment: .trailing)
-        }.padding(18)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(L("把屏幕留给代码。")).font(.system(size: 19, weight: .semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+                OrbMorphHero(snapshot: .hero, preview: preview)
+                    .frame(height: 40)
+                    .frame(maxWidth: .infinity).accessibilityHidden(true)
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                Text(L("保留重要状态，收起重复图标。")).font(.system(size: 13, weight: .semibold))
+                Text(L("前往系统设置的“菜单栏”或“控制中心”，手动隐藏 Wi-Fi、蓝牙、声音和电池图标。先试用，再决定隐藏哪些。"))
+                    .font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                Button(L("打开菜单栏设置")) { SettingsDestination.menuBar.open() }
+                    .buttonStyle(.bordered).controlSize(.small)
+            }.padding(.horizontal, 10).padding(.vertical, 8).frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.primary.opacity(0.035), in: RoundedRectangle(cornerRadius: 8))
+            VStack(alignment: .leading, spacing: 6) {
+                ShortcutSettingsView(showsHeader: true)
+            }.padding(.horizontal, 10).padding(.vertical, 8).frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.primary.opacity(0.035), in: RoundedRectangle(cornerRadius: 8))
+            VStack(alignment: .leading, spacing: 6) {
+                Text(L("直接输入即可搜索")).font(.system(size: 13, weight: .semibold))
+                Text(L("输入应用名（支持拼音）、设备名（如 AirPods）或系统设置（如“显示器”），按回车执行。⌘1–⌘9 打开前 9 个应用。"))
+                    .font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }.padding(.horizontal, 10).padding(.vertical, 8).frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.primary.opacity(0.035), in: RoundedRectangle(cornerRadius: 8))
+            HStack {
+                Spacer()
+                Button(L("开始使用")) { finishGuide() }
+                    .keyboardShortcut(.defaultAction)
+                    .buttonStyle(.borderedProminent)
+            }.padding(.top, 2)
+        }.padding(.horizontal, 16).padding(.vertical, 10)
     }
 
     /// The first-run guide is drawn over `.status`, so assigning the page alone would not leave it.
@@ -752,7 +860,7 @@ struct PopoverView: View {
 private extension View {
     /// Shared chrome for the bar of footer icon buttons.
     func footerButtonChrome() -> some View {
-        buttonStyle(MenuButtonStyle()).font(.system(size: 15, weight: .medium)).foregroundStyle(.primary)
+        buttonStyle(MenuButtonStyle()).font(.system(size: 14, weight: .medium)).foregroundStyle(.primary)
     }
 
     /// Standard keyboard navigation for status rows: → and Return open the row's

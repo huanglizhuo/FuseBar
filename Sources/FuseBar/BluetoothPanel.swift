@@ -126,41 +126,59 @@ struct BluetoothPanel: View {
         VStack(spacing: 0) {
             SystemMenuHeader(title: L("蓝牙"), closesSubmenu: isSubmenu) {
                 Text(state == .on ? L("已开启") : state == .off ? L("已关闭") : L("状态未知"))
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.system(size: 11)).foregroundStyle(.secondary)
             }
             if state == .permissionRequired || state == .denied {
                 MenuNotice(text: store.snapshot.bluetooth.detail)
-                Button(state == .denied ? L("打开蓝牙隐私设置") : L("允许读取蓝牙状态")) {
-                    if state == .denied { SettingsDestination.privacy.open() }
-                    else { store.enableBluetooth() }
-                }.padding(.bottom, 12)
-            } else if state == .on {
                 HStack {
+                    Button(state == .denied ? L("打开蓝牙隐私设置") : L("允许读取蓝牙状态")) {
+                        if state == .denied { SettingsDestination.privacy.open() }
+                        else { store.enableBluetooth() }
+                    }.buttonStyle(.borderedProminent)
+                    Spacer(minLength: 0)
+                }.padding(.horizontal, 16).padding(.bottom, 12)
+            } else if state == .on {
+                HStack(spacing: 8) {
                     Text(L("我的设备")).font(.system(size: 11, weight: .semibold)).foregroundStyle(.secondary)
-                    Spacer()
+                    Spacer(minLength: 8)
                     if controller.busy { ProgressView().controlSize(.small) }
                     MenuRefreshButton(title: L("刷新"), disabled: controller.busy) { controller.refresh(state: state) }
-                }.padding(.horizontal, 16)
+                }.padding(.horizontal, 16).padding(.top, 6).padding(.bottom, 4)
                 if !controller.devices.isEmpty {
-                    DeviceMenuList(items: controller.devices, rowHeight: 50, cap: 250) { device in
+                    DeviceMenuList(items: controller.devices, rowHeight: 54, cap: 250) { device in
                         MenuListRow(action: { controller.setConnected(device, connected: !device.connected, state: state) { store.refresh(); store.refreshAudioOutputs() } },
                             disabled: controller.busy,
+                            verticalPadding: 8,
                             leading: { DeviceMenuIcon(symbol: device.symbol, selected: device.connected) },
                             title: {
-                                VStack(alignment: .leading, spacing: 3) {
-                                    Text(device.name).font(.system(size: 13)).lineLimit(1).truncationMode(.middle)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(device.name).font(.system(size: 13, weight: .medium)).lineLimit(1).truncationMode(.tail)
                                     Text(controller.pendingDeviceID == device.id ? (controller.pendingConnection ? L("正在连接…") : L("正在断开…")) : (device.connected ? L("已连接") : L("未连接")))
                                         .font(.caption).foregroundStyle(.secondary)
                                 }
                             },
                             trailing: {
-                                if controller.pendingDeviceID == device.id { ProgressView().controlSize(.small) }
-                                else { Text(device.connected ? L("断开") : L("连接")).font(.caption).foregroundStyle(.secondary) }
+                                Group {
+                                    if controller.pendingDeviceID == device.id {
+                                        ProgressView().controlSize(.small)
+                                    } else {
+                                        Text(device.connected ? L("断开") : L("连接"))
+                                            .font(.system(size: 11, weight: .medium))
+                                            .foregroundStyle(device.connected ? Color.primary : Color.accentColor)
+                                            .lineLimit(1).fixedSize(horizontal: true, vertical: false)
+                                            .padding(.horizontal, 8).padding(.vertical, 4)
+                                            .background(device.connected ? Color.primary.opacity(0.07) : Color.accentColor.opacity(0.12),
+                                                        in: RoundedRectangle(cornerRadius: 6))
+                                            .accessibilityHidden(true)
+                                    }
+                                }.frame(minWidth: 80, minHeight: 28, alignment: .trailing)
                             })
                             .help(device.name + " · " + (device.connected ? L("断开") : L("连接")))
                             .accessibilityValue(device.connected ? L("已连接") : L("未连接"))
                             .accessibilityHint(device.connected ? L("断开") : L("连接"))
                     }
+                } else if controller.message.isEmpty {
+                    MenuNotice(text: controller.busy ? L("正在读取设备…") : L("没有可读取的已配对设备。"))
                 }
                 if !controller.message.isEmpty { MenuNotice(text: controller.message, error: controller.failed) }
             } else {

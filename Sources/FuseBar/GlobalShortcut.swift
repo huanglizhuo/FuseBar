@@ -201,16 +201,24 @@ private struct ShortcutRecorder: NSViewRepresentable {
 
 struct ShortcutSettingsView: View {
     @ObservedObject var shortcut = GlobalShortcut.shared
+    var showsHeader: Bool = true
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(L("快速打开快捷键")).font(.headline)
-            HStack {
-                ShortcutRecorder(shortcut: shortcut).frame(height: 26)
-                Button(L("清除")) { shortcut.clear() }.disabled(shortcut.combination == nil)
+        VStack(alignment: .leading, spacing: 6) {
+            if showsHeader {
+                Text(L("快速打开快捷键")).font(.system(size: 13, weight: .semibold))
+            }
+            HStack(spacing: 8) {
+                ShortcutRecorder(shortcut: shortcut).frame(minWidth: 160, maxWidth: 220).frame(height: 28)
+                Button(L("清除")) { shortcut.clear() }
+                    .controlSize(.small)
+                    .disabled(shortcut.combination == nil)
+                Spacer(minLength: 0)
             }
             Text(L("在任何应用中打开或关闭 FuseBar。至少两个修饰键，包含 ⌘ 或 ⌃。"))
-                .font(.caption).foregroundStyle(.secondary)
-            if let error = shortcut.error { Text(error).font(.caption).foregroundStyle(.red) }
+                .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            if let error = shortcut.error {
+                Text(error).font(.system(size: 11)).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 }
