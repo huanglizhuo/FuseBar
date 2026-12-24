@@ -690,3 +690,11 @@ Added Applications launcher and Mission Control buttons to the status panel. Ver
   - 所有截图为生产 SwiftUI/AppKit 视图 + 示例数据（固定示例应用列表、合成 bookmark 字节仅用于显示按钮可用态）的合成渲染；侧边组合为两个面板并排的离屏构图。它们不是真实菜单栏弹出位置、屏幕录制或硬件实测证据，也未提交 App Store（商店渠道仍暂停）。
   - 预览脚本经 LaunchServices 启动临时 `.accessory` app 并在屏幕内侧短暂展示预览窗口（禁用鼠标事件）以捕获激活态原生控件，退出后焦点交还；隔离 `UserDefaults` 与进程级 `-AppleLanguages` 不修改系统设置。预览 Info.plist 不写 `LSUIElement`（实测写入会让 AppKit 按预标记 UIElement 进程画灰色非激活控件）。输出目录在 shell 侧规范化为绝对路径，避免子进程工作目录差异。
   - 未在本批重新做真机菜单栏点击位置、实时 VoiceOver 走查、Tab 全链路手工遍历或真实 Wi-Fi/蓝牙/音频硬件写入验证；相关行为以既有 XCTest 和模拟状态覆盖，安装/发布未执行。
+
+### 2026-12-25 提交推送与本机最新版安装
+
+- 提交 `00db126c64e48c03bff5ce8ed92908ae3fc0361f`（`Polish native menu UI and refresh current interface previews`）已推送到 `origin/main`（`70a2eba..00db126`）。推送前工作区已确认只含本次 UI/本地化/截图/脚本/文档改动。
+- 安装前再次运行 `zsh Scripts/test.sh`：110 项 XCTest + 29 项 Swift Testing（139 项）零失败；Release 通用架构 `archive` 成功；经 `Distribution/Notarize.plist` 上传公证并轮询导出 stapled 应用（第 2 次轮询完成）。未创建 tag、未创建或发布 GitHub Release、未触碰 App Store。
+- 导出包验证：`codesign --verify --deep --strict`、stapler validate、`spctl --assess --type execute`（`source=Notarized Developer ID`）、`lipo`（`x86_64 arm64`）、Team `N9Q47Y2LQ4`、版本 `1.6.1 (14)` 均通过；designated requirement 字符串与原 `/Applications/FuseBar.app` 完全一致（保护既有定位/蓝牙等 TCC 授权与沙盒书签）。
+- 安装过程：新包先 `ditto` 暂存到 `/Applications/FuseBar.installing.app` 并复核签名；确认旧进程 `82902` 路径为 `/Applications/FuseBar.app/Contents/MacOS/FuseBar` 后 SIGTERM 退出并确认无残留；旧包原子移入废纸篓备份 `~/.Trash/FuseBar-backup-before-ui-20261225-045415/FuseBar.app`；新包改名就位。
+- 安装后复核：staged/正式包签名、stapler、spctl 和 DR 再验通过；安装后二进制 SHA-256 与公证导出包一致（`92ec16be676a2ec79176300d46773be7926377b0f8443e0bf70f81b34e3ae061`）；安装包 `en.lproj` 已含新键 `使用指南 = Guide`。`open` 启动后新进程 PID `48764` 从 `/Applications/FuseBar.app/Contents/MacOS/FuseBar` 运行并持续存活超过 15 秒。尚未在本轮安装后做手工点击弹窗或硬件开关实测。
