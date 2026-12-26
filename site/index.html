@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FuseBar — More room for code on macOS</title>
+  <meta name="description" content="FuseBar puts system status, app switching, sound, Bluetooth, input sources, and Keep Awake into one compact menu bar ring. Free, native, and notarized for macOS 14+.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" href="assets/img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/landing.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="#top" aria-label="FuseBar">
+        <img src="assets/img/icon.png" alt="" width="24" height="24">
+        <span>FuseBar</span>
+      </a>
+      <nav class="nav__right" data-en-label="Page navigation" data-zh-label="页面导航" aria-label="Page navigation">
+        <a class="nav-link nav__link-hide" href="#tour" data-en="Features" data-zh="功能">Features</a>
+        <a class="nav-link nav__link-hide" href="#details" data-en="Details" data-zh="细节">Details</a>
+        <button class="lang-btn" id="lang-btn" type="button" title="Switch to Chinese" aria-label="Switch to Chinese">
+          <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+            <path d="M3 12h18"></path>
+          </svg>
+          <span id="lang-btn-text">English</span>
+        </button>
+        <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/latest" data-en="Download" data-zh="下载">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero__grid">
+        <div>
+          <h1 class="hero__title" id="hero-title" data-en="More room for code." data-zh="少一排图标，多一块屏幕。">More room for code.</h1>
+          <p class="hero__lede" data-en="System status, app switching, sound, Bluetooth, input sources, and Keep Awake live in one menu bar ring — so you can hide the Dock and duplicate system icons." data-zh="状态、应用切换、声音、蓝牙、输入源和保持唤醒，都收进菜单栏的一颗圆环。收起 Dock 和重复的系统图标，常用的事一键完成。">System status, app switching, sound, Bluetooth, input sources, and Keep Awake live in one menu bar ring — so you can hide the Dock and duplicate system icons.</p>
+          <div class="hero__actions">
+            <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/latest" data-en="Download for macOS" data-zh="下载 macOS 版">Download for macOS</a>
+            <a class="link-inline" href="https://github.com/huanglizhuo/FuseBar" data-en="Source on GitHub ↗" data-zh="在 GitHub 查看源码 ↗">Source on GitHub ↗</a>
+          </div>
+          <p class="hero__meta" data-en="Free · macOS 14 or later · Apple silicon &amp; Intel · Notarized by Apple" data-zh="免费 · 需要 macOS 14 或更高版本 · 支持 Apple 芯片与 Intel · 已通过 Apple 公证">Free · macOS 14 or later · Apple silicon &amp; Intel · Notarized by Apple</p>
+        </div>
+        <figure class="hero__figure">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/img/home-panel-dark.png">
+            <img src="assets/img/home-panel.png" alt="FuseBar home panel with running apps, search, status rows, and volume control (sample data)" width="632" height="956" fetchpriority="high" data-en-alt="FuseBar home panel with running apps, search, status rows, and volume control (sample data)" data-zh-alt="FuseBar 首页面板：运行中的应用、搜索、状态行和音量控制（示例数据）">
+          </picture>
+          <figcaption data-en="The home panel, rendered by the app with sample data." data-zh="首页面板，由应用真实视图渲染示例数据。">The home panel, rendered by the app with sample data.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="tour container" id="tour" aria-label="Product tour" data-en-label="Product tour" data-zh-label="产品一览">
+      <article class="tour-item">
+        <div class="tour-copy">
+          <h2 data-en="Side menus that do the switching." data-zh="二级菜单，直接完成切换。">Side menus that do the switching.</h2>
+          <p data-en="Sound, Wi-Fi, Bluetooth, Battery, Input Source, and Keep Awake open beside the panel. Sound outputs order by recent use — including disconnected Bluetooth headphones — and hold their positions while the menu is open." data-zh="声音、Wi-Fi、蓝牙、电池、输入源和保持唤醒都在面板旁展开。声音输出按最近使用排序（包括未连接的蓝牙耳机），菜单开着时行位置保持稳定。">Sound, Wi-Fi, Bluetooth, Battery, Input Source, and Keep Awake open beside the panel. Sound outputs order by recent use — including disconnected Bluetooth headphones — and hold their positions while the menu is open.</p>
+          <ul class="key-list">
+            <li><span class="key-label" data-en="Output" data-zh="声音">Output</span><span data-en="Connect a paired Bluetooth headset and switch output in one step." data-zh="连接配对的蓝牙耳机并切换输出，一步完成。">Connect a paired Bluetooth headset and switch output in one step.</span></li>
+            <li><span class="key-label">Wi-Fi</span><span data-en="Join personal networks; network-name permission is optional." data-zh="加入个人网络；网络名称权限可选开启。">Join personal networks; network-name permission is optional.</span></li>
+            <li><span class="key-label" data-en="Keep Awake" data-zh="保持唤醒">Keep Awake</span><span data-en="Works like caffeinate; closing the lid still sleeps the Mac." data-zh="行为类似 caffeinate；合上屏幕仍会正常睡眠。">Works like caffeinate; closing the lid still sleeps the Mac.</span></li>
+          </ul>
+        </div>
+        <figure class="tour-figure tour-figure--wide">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/img/side-wifi-dark.png">
+            <img src="assets/img/side-wifi.png" alt="FuseBar main panel beside the Wi-Fi side menu (sample data)" loading="lazy" width="1276" height="988" data-en-alt="FuseBar main panel beside the Wi-Fi side menu (sample data)" data-zh-alt="FuseBar 主面板与 Wi-Fi 侧边子菜单（示例数据）">
+          </picture>
+          <figcaption data-en="A side menu opens beside its parent row, flipping to the other side near a screen edge." data-zh="侧边子菜单贴在父行旁边展开，靠近屏幕边缘时由系统自动翻到另一侧。">A side menu opens beside its parent row, flipping to the other side near a screen edge.</figcaption>
+        </figure>
+      </article>
+
+      <article class="tour-item tour-item--reverse" id="tour-end">
+        <div class="tour-copy">
+          <h2 data-en="Type a name. Press Return." data-zh="输入名字，按回车。">Type a name. Press Return.</h2>
+          <p data-en="One search box opens installed apps by name, initials, or pinyin — and switches sound outputs, connects Bluetooth devices, changes input sources, and opens System Settings panes." data-zh="一个搜索框按名称、首字母或拼音打开应用，也能切换声音输出、连接蓝牙设备、切换输入源和打开系统设置面板。">One search box opens installed apps by name, initials, or pinyin — and switches sound outputs, connects Bluetooth devices, changes input sources, and opens System Settings panes.</p>
+          <ul class="key-list">
+            <li><span class="key-label"><kbd class="kbd">↵</kbd></span><span data-en="Runs the result; its category and action sit beside its name." data-zh="执行选中的结果，名称右侧写明分类与动作。">Runs the result; its category and action sit beside its name.</span></li>
+            <li><span class="key-label"><kbd class="kbd">→</kbd> <kbd class="kbd">←</kbd></span><span data-en="Open a status side menu, or step back out of it." data-zh="打开状态侧边菜单，或退回面板。">Open a status side menu, or step back out of it.</span></li>
+            <li><span class="key-label"><kbd class="kbd">⌘1–9</kbd></span><span data-en="Switch the first nine running apps while the menu stays open." data-zh="菜单保持打开时，直接切换前九个运行中的应用。">Switch the first nine running apps while the menu stays open.</span></li>
+          </ul>
+        </div>
+        <figure class="tour-figure tour-figure--panel">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/img/search-dark.png">
+            <img src="assets/img/search.png" alt="Searching in FuseBar lists sound outputs and a Bluetooth device, each labelled with its action (sample data)" loading="lazy" width="632" height="730" data-en-alt="Searching in FuseBar lists sound outputs and a Bluetooth device, each labelled with its action (sample data)" data-zh-alt="在 FuseBar 中搜索时列出声音输出与蓝牙设备，并标明各自动作（示例数据）">
+          </picture>
+          <figcaption data-en="Sound and Bluetooth results state what Return will do before you press it." data-zh="声音与蓝牙结果会在你按回车前写明将要执行的动作。">Sound and Bluetooth results state what Return will do before you press it.</figcaption>
+        </figure>
+      </article>
+
+      <article class="tour-item">
+        <div class="tour-copy">
+          <h2 data-en="The Dock can stay hidden." data-zh="Dock 可以一直藏起来。">The Dock can stay hidden.</h2>
+          <p data-en="Coding layout trades status rows for compact icons and your current project's shortcuts: open its folder, preview URL, or repository in the apps you already use." data-zh="编码布局用紧凑图标代替状态行，并给出当前项目的文件夹、预览地址和仓库链接，用你已经在用的工具打开。">Coding layout trades status rows for compact icons and your current project's shortcuts: open its folder, preview URL, or repository in the apps you already use.</p>
+          <ul class="key-list">
+            <li><span class="key-label" data-en="Apps" data-zh="应用">Apps</span><span data-en="Up to twelve running apps, most recent first; right-click to quit." data-zh="最多 12 个运行中的应用，最近使用优先；右键可退出。">Up to twelve running apps, most recent first; right-click to quit.</span></li>
+            <li><span class="key-label" data-en="Projects" data-zh="项目">Projects</span><span data-en="Open in Finder, VS Code, Cursor, Zed, Xcode, or Terminal." data-zh="在 Finder、VS Code、Cursor、Zed、Xcode 或终端中打开。">Open in Finder, VS Code, Cursor, Zed, Xcode, or Terminal.</span></li>
+            <li><span class="key-label" data-en="Low battery" data-zh="低电提醒">Low battery</span><span data-en="Below 20% on battery, the icon becomes red percentage digits with an exclamation mark; switchable in Settings." data-zh="未接电源低于 20% 时，图标默认显示红色百分比和感叹号，可在设置中恢复圆环。">Below 20% on battery, the icon becomes red percentage digits with an exclamation mark; switchable in Settings.</span></li>
+          </ul>
+        </div>
+        <figure class="tour-figure tour-figure--panel">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/img/coding-dark.png">
+            <img src="assets/img/coding.png" alt="FuseBar coding layout with running apps, compact status icons, and project shortcuts (sample data)" loading="lazy" width="632" height="792" data-en-alt="FuseBar coding layout with running apps, compact status icons, and project shortcuts (sample data)" data-zh-alt="FuseBar 编码布局：运行应用、紧凑状态图标和项目入口（示例数据）">
+          </picture>
+          <figcaption data-en="Coding layout keeps status to one row and puts the current project next to it." data-zh="编码布局把状态收进一行，把当前项目放在手边。">Coding layout keeps status to one row and puts the current project next to it.</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section class="details container" id="details" aria-labelledby="details-title">
+      <div class="section-head">
+        <h2 id="details-title" data-en="What it does. What it leaves alone." data-zh="做什么，以及不碰什么。">What it does. What it leaves alone.</h2>
+        <p data-en="Plain boundaries, taken from how the app behaves today." data-zh="按当前真实行为写清楚边界。">Plain boundaries, taken from how the app behaves today.</p>
+      </div>
+      <dl class="spec-list">
+        <div class="spec-row">
+          <dt data-en="Free and native" data-zh="免费、原生">Free and native</dt>
+          <dd data-en="Built with Swift and AppKit. Universal binary, signed with Developer ID, and notarized by Apple." data-zh="用 Swift 和 AppKit 编写，通用架构，Developer ID 签名并经 Apple 公证。">Built with Swift and AppKit. Universal binary, signed with Developer ID, and notarized by Apple.</dd>
+          <dd class="spec-note" data-en="No account, ads, subscription, or analytics. Never checks for updates in the background." data-zh="无账号、无广告、无订阅、无统计埋点，也不在后台检查更新。">No account, ads, subscription, or analytics. Never checks for updates in the background.</dd>
+        </div>
+        <div class="spec-row">
+          <dt data-en="The ring in the menu bar" data-zh="菜单栏圆环">The ring in the menu bar</dt>
+          <dd data-en="Battery arc around it, Wi-Fi or sound in the center, four volume dots and one priority status marker below." data-zh="外环是电量，中心是网络或声音，下方是四个音量点和一个按优先级显示的状态标记。">Battery arc around it, Wi-Fi or sound in the center, four volume dots and one priority status marker below.</dd>
+          <dd class="spec-note" data-en="Readings it cannot get stay blank or show as unknown — never guessed." data-zh="读不到的数值留空或显示未知，不猜测。">Readings it cannot get stay blank or show as unknown — never guessed.</dd>
+        </div>
+        <div class="spec-row">
+          <dt data-en="Input sources" data-zh="输入源">Input sources</dt>
+          <dd data-en="Pick any enabled input source by its native icon. After a switch, the ring can flash it or keep it visible." data-zh="用原生图标选择任一已启用的输入源；切换后圆环可短暂提示，也可常驻显示。">Pick any enabled input source by its native icon. After a switch, the ring can flash it or keep it visible.</dd>
+          <dd class="spec-note" data-en="Mode switches inside a third-party input method may not change the system input source." data-zh="第三方输入法内部的中英切换可能不改变系统输入源。">Mode switches inside a third-party input method may not change the system input source.</dd>
+        </div>
+        <div class="spec-row">
+          <dt data-en="Local data and permissions" data-zh="数据与权限">Local data and permissions</dt>
+          <dd data-en="Preferences and recent-use lists stay in local settings on your Mac. Copied diagnostics withhold device, network, and project names." data-zh="偏好与最近使用列表只保存在本机设置中；复制的诊断摘要会隐去设备、网络和项目名称。">Preferences and recent-use lists stay in local settings on your Mac. Copied diagnostics withhold device, network, and project names.</dd>
+          <dd class="spec-note" data-en="Bluetooth permission is optional. Location is asked for Wi-Fi names only, never coordinates." data-zh="蓝牙权限可选；定位权限仅用于获取 Wi-Fi 名称，从不读取地理坐标。">Bluetooth permission is optional. Location is asked for Wi-Fi names only, never coordinates.</dd>
+        </div>
+        <div class="spec-row">
+          <dt data-en="Menu bar and Dock" data-zh="菜单栏与 Dock">Menu bar and Dock</dt>
+          <dd data-en="You hide duplicate system icons in System Settings and turn on Dock auto-hide yourself, inside the app’s linked settings panes." data-zh="重复的系统图标由你在系统设置中手动隐藏，Dock 自动隐藏也由你自己开启，应用内提供对应设置入口。">You hide duplicate system icons in System Settings and turn on Dock auto-hide yourself, inside the app’s linked settings panes.</dd>
+          <dd class="spec-note" data-en="FuseBar never moves, injects, or hides other menu bar items, and never changes Dock settings." data-zh="FuseBar 不移动、不注入、不隐藏其他菜单栏图标，也不修改 Dock 设置。">FuseBar never moves, injects, or hides other menu bar items, and never changes Dock settings.</dd>
+        </div>
+        <div class="spec-row">
+          <dt data-en="Network and hardware limits" data-zh="网络与硬件边界">Network and hardware limits</dt>
+          <dd data-en="Wi-Fi status reports the connection, not whether the internet is reachable." data-zh="Wi-Fi 状态只代表网络连接状态，不代表互联网一定可达。">Wi-Fi status reports the connection, not whether the internet is reachable.</dd>
+          <dd class="spec-note" data-en="Some Bluetooth LE accessories and devices with hardware-only volume controls have limits." data-zh="部分低功耗蓝牙配件或仅支持硬件调节音量的设备存在限制。">Some Bluetooth LE accessories and devices with hardware-only volume controls have limits.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="dark-band" id="install" aria-labelledby="install-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="install-title" data-en="Download. Move. Open." data-zh="下载，移动，打开。">Download. Move. Open.</h2>
+          <p data-en="Universal build, signed and notarized. Source code and release history are public on GitHub." data-zh="通用架构构建，已签名并经公证。源码和历史版本在 GitHub 公开。">Universal build, signed and notarized. Source code and release history are public on GitHub.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-term" data-en="1. Download" data-zh="1. 下载">1. Download</span>
+            <span class="step-body" data-en="Get the latest ZIP from GitHub Releases, extract it, and move FuseBar to Applications. Quit an older version before replacing it." data-zh="从 GitHub Releases 下载最新 ZIP，解压后把 FuseBar 移到“应用程序”文件夹。覆盖前先退出旧版本。">Get the latest ZIP from GitHub Releases, extract it, and move FuseBar to Applications. Quit an older version before replacing it.</span>
+          </li>
+          <li>
+            <span class="step-term" data-en="2. Click the ring" data-zh="2. 点开圆环">2. Click the ring</span>
+            <span class="step-body" data-en="Open FuseBar and click its ring in the menu bar. It lives without a Dock icon, and the first-run guide shows what each part does." data-zh="打开 FuseBar，点击菜单栏上的圆环。它不占用 Dock 图标，首次使用引导会说明各部分的作用。">Open FuseBar and click its ring in the menu bar. It lives without a Dock icon, and the first-run guide shows what each part does.</span>
+          </li>
+          <li>
+            <span class="step-term" data-en="3. Reclaim the bar" data-zh="3. 收起多余图标">3. Reclaim the bar</span>
+            <span class="step-body" data-en="In System Settings → Menu Bar, hide duplicate system icons yourself, and turn on Dock auto-hide if you want the full height back." data-zh="在“系统设置 → 菜单栏”中手动隐藏重复的系统图标；需要完整屏幕高度时，再开启 Dock 自动隐藏。">In System Settings → Menu Bar, hide duplicate system icons yourself, and turn on Dock auto-hide if you want the full height back.</span>
+          </li>
+        </ol>
+        <div class="hero__actions">
+          <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/latest" data-en="Download latest release" data-zh="下载最新版本">Download latest release</a>
+          <a class="link-inline" href="https://github.com/huanglizhuo/FuseBar/releases" data-en="Release notes &amp; checksums ↗" data-zh="发布说明与校验和 ↗">Release notes &amp; checksums ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <strong>FuseBar</strong>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <span data-en="Free · macOS 14+" data-zh="免费 · macOS 14+">Free · macOS 14+</span>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar/releases/latest" data-en="Download" data-zh="下载">Download</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar" data-en="GitHub" data-zh="GitHub">GitHub</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar/blob/main/docs/PRIVACY.md" data-en="Privacy policy" data-zh="隐私政策">Privacy policy</a>
+    </div>
+  </footer>
+
+  <aside class="sticky-cta" id="sticky-cta" aria-hidden="true" inert>
+    <span class="sticky-cta__note" data-en="Free · Notarized · macOS 14+" data-zh="免费 · 已公证 · macOS 14+">Free · Notarized · macOS 14+</span>
+    <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/latest" data-en="Download" data-zh="下载">Download</a>
+  </aside>
+
+  <script src="assets/landing.js" defer></script>
+</body>
+</html>

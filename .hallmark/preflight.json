@@ -1,0 +1,8 @@
+{
+  "scannedAt": "2026-12-26",
+  "framework": "none (native SwiftUI macOS app; standalone static page at docs/index.html)",
+  "fonts": "none existing for web",
+  "palette": "brand blue #2F63E8 from Design/AppIcon/DESIGN.md",
+  "motion": "motion-cut (vanilla CSS + vanilla JS)",
+  "spacing": "4pt scale in docs/site/tokens.css"
+}
