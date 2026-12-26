@@ -731,3 +731,12 @@ Added Applications launcher and Mission Control buttons to the status panel. Ver
 - 跳转：仅 `/` 在 `zh-CN` 且无已保存选择、或已保存 `zh` 时跳到 `/zh/`（保留 query 与 hash）；已保存 `en`、`en-US` 浏览器、子页面均不跳转；点击语言链接写入新键 `fusebar-lang`。关闭 JavaScript 时两个首页正文与 8 条常见问题完整可见。390 px 下粘性下载条在首屏与安装区隐藏、中段显示；视频元数据加载正常（800×450）。
 - Bartender 信息于当日在 `https://www.macbartender.com/` 及其 `Bartender6/support/` 页面核对；价格未显示，页面未写价格。未测试两者同时运行。
 - 未验证：线上部署、Cloudflare 的 404 行为、搜索引擎与社交平台实际抓取、Safari 与真机移动浏览器。
+
+### 2026-12-27 落地页改造上线验证
+
+- `398c46b` 已推送 `main`，`npx wrangler pages deploy site --project-name fusebar --branch main` 部署到正式域名。部署前将语言链接的 `auxclick` 限定为中键，右键不再记录语言选择。
+- 正式域名实测：8 个页面、`robots.txt`、`sitemap.xml`、视频与抽查的图片、CSS、JS 均返回 200；`/nope`、`/zh/nope/x`、`/llms.txt` 返回 404；`/zh` 与 `/index.html` 以 308 跳到规范地址。两个首页、`robots.txt`、`sitemap.xml`、`landing.css`、`landing.js` 与仓库逐字节一致。以 Googlebot、Bingbot、GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot、Baiduspider 的 UA 请求 `/zh/` 均为 200（仅模拟 UA，不代表真实爬虫已抓取）。
+- 应用内浏览器（`en-US`）实测：首页无横向溢出、控制台无错误、视频元数据加载正常；点击语言链接进入 `/zh/` 并保存 `zh`，之后访问 `/?a=1#faq` 跳到 `/zh/?a=1#faq`。
+- 浏览器 UA 访问正式域名时，Cloudflare 在边缘注入 `static.cloudflareinsights.com` 统计脚本；仓库与 `pages.dev` 地址均无此脚本。未改动 Cloudflare 设置。
+- GitHub 仓库的描述、主页与 12 个 topics 已设置并回读确认。
+- 未验证：Safari、真机移动浏览器、Google 富媒体结果测试、社交平台分享预览、搜索引擎实际收录。
