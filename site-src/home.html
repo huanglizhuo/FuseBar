@@ -1,0 +1,209 @@
+title: [[FuseBar — Free Mac menu bar app for status, sound and Bluetooth||FuseBar — 免费 Mac 菜单栏工具：状态、声音、蓝牙收进一个圆环]]
+description: [[Free, native Mac menu bar app: system status, app switching, sound, Bluetooth, input sources and Keep Awake in one ring. macOS 14+, notarized.||FuseBar 是免费的原生 Mac 菜单栏工具：系统状态、应用切换、声音、蓝牙、输入源和保持唤醒收进一颗圆环。支持 macOS 14+，已通过 Apple 公证。]]
+
+  <main id="top">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero__grid">
+        <div>
+          <p class="hero__kicker">[[Free Mac menu bar app||免费 Mac 菜单栏工具]]</p>
+          <h1 class="hero__title" id="hero-title">[[More room for code.||少一排图标，多一块屏幕。]]</h1>
+          <p class="hero__lede">{{definition}}</p>
+          <p class="hero__more">[[Hide the Dock and duplicate system icons, and reach everything from that ring.||收起 Dock 和重复的系统图标，常用的事都从这颗圆环进入。]]</p>
+          <div class="hero__actions">
+            <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/latest">[[Download for macOS||下载 macOS 版]]</a>
+            <a class="link-inline" href="https://github.com/huanglizhuo/FuseBar">[[Source on GitHub ↗||在 GitHub 查看源码 ↗]]</a>
+          </div>
+          <p class="hero__meta">[[Free · macOS 14 or later · Apple silicon &amp; Intel · Notarized by Apple||免费 · 需要 macOS 14 或更高版本 · 支持 Apple 芯片与 Intel · 已通过 Apple 公证]]</p>
+          <p class="hero__meta hero__meta--version">[[Version||版本]] {{version}} · <time datetime="{{date}}">[[released {{date_en}}||{{date_zh}}发布]]</time> · <a href="{{base}}/changelog/">[[Changelog||更新日志]]</a></p>
+        </div>
+        <figure class="hero__figure">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/home-panel-dark.webp">
+            <img src="/assets/img/home-panel.webp" alt="[[FuseBar home panel with running apps, search, status rows, and volume control (sample data)||FuseBar 首页面板：运行中的应用、搜索、状态行和音量控制（示例数据）]]" width="632" height="956" fetchpriority="high">
+          </picture>
+          <figcaption>[[The home panel, rendered by the app with sample data.||首页面板，由应用真实视图渲染示例数据。]]</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="intro container" aria-labelledby="intro-title">
+      <h2 id="intro-title">[[FuseBar in 20 seconds||20 秒看懂 FuseBar]]</h2>
+      <video class="intro__video" controls muted playsinline preload="none" poster="/assets/img/intro-poster.webp" width="800" height="450" aria-describedby="intro-desc">
+        <source src="/assets/fusebar-intro.mp4" type="video/mp4">
+        <a href="/assets/fusebar-intro.mp4">[[Download the intro video (MP4)||下载介绍动画（MP4）]]</a>
+      </video>
+      <p class="intro__desc" id="intro-desc">[[A silent animation: a packed menu bar and a large Dock, four status icons merging into one ring, the panel opening, typing a device name to connect AirPods, one shortcut opening an app, the Dock hiding to give code more room, and the ring becoming the app icon. It was rendered from an earlier version (1.3.2) with sample data; it is not a recording of a real Mac.||无声动画：拥挤的菜单栏和占地方的 Dock，四个状态图标合成一个圆环，面板打开，输入设备名连接 AirPods，用一个快捷键打开应用，Dock 收起后代码区域变大，最后圆环变成应用图标。动画由较早版本（1.3.2）配合示例数据渲染，不是真机录屏。]]</p>
+    </section>
+
+    <section class="tour container" id="tour" aria-label="[[Product tour||产品一览]]">
+      <article class="tour-item">
+        <div class="tour-copy">
+          <h2>[[Side menus that do the switching.||二级菜单，直接完成切换。]]</h2>
+          <p>[[Sound, Wi-Fi, Bluetooth, Battery, Input Source, and Keep Awake open beside the panel. Sound outputs order by recent use — including disconnected Bluetooth headphones — and hold their positions while the menu is open.||声音、Wi-Fi、蓝牙、电池、输入源和保持唤醒都在面板旁展开。声音输出按最近使用排序（包括未连接的蓝牙耳机），菜单开着时行位置保持稳定。]]</p>
+          <ul class="key-list">
+            <li><span class="key-label">[[Output||声音]]</span><span>[[Connect a paired Bluetooth headset and switch output in one step.||连接配对的蓝牙耳机并切换输出，一步完成。]]</span></li>
+            <li><span class="key-label">Wi-Fi</span><span>[[Join personal networks; network-name permission is optional.||加入个人网络；网络名称权限可选开启。]]</span></li>
+            <li><span class="key-label">[[Keep Awake||保持唤醒]]</span><span>[[Like caffeinate: indefinitely, 1 or 5 hours, or until a set time, and it stops if the Mac runs hot. Closing the lid still sleeps the Mac.||类似 caffeinate：不限时、1 或 5 小时，或直到设定时刻；Mac 过热时自动停止。合上屏幕仍会睡眠。]]</span></li>
+          </ul>
+        </div>
+        <figure class="tour-figure tour-figure--wide">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/side-wifi-dark.webp">
+            <img src="/assets/img/side-wifi.webp" alt="[[FuseBar main panel beside the Wi-Fi side menu (sample data)||FuseBar 主面板与 Wi-Fi 侧边子菜单（示例数据）]]" loading="lazy" width="1276" height="988">
+          </picture>
+          <figcaption>[[A side menu opens beside its parent row, flipping to the other side near a screen edge.||侧边子菜单贴在父行旁边展开，靠近屏幕边缘时由系统自动翻到另一侧。]]</figcaption>
+        </figure>
+      </article>
+
+      <article class="tour-item tour-item--reverse" id="tour-end">
+        <div class="tour-copy">
+          <h2>[[Type a name. Press Return.||输入名字，按回车。]]</h2>
+          <p>[[One search box opens installed apps by name, initials, or pinyin — and switches sound outputs, connects Bluetooth devices, changes input sources, and opens System Settings panes.||一个搜索框按名称、首字母或拼音打开应用，也能切换声音输出、连接蓝牙设备、切换输入源和打开系统设置面板。]]</p>
+          <ul class="key-list">
+            <li><span class="key-label">[[Quick open||快速打开]]</span><span>[[Record a global shortcut that opens FuseBar with the search box focused.||录制一个全局快捷键，按下即打开 FuseBar 并聚焦搜索框。]]</span></li>
+            <li><span class="key-label"><kbd class="kbd">↵</kbd></span><span>[[Runs the result; its category and action sit beside its name.||执行选中的结果，名称右侧写明分类与动作。]]</span></li>
+            <li><span class="key-label"><kbd class="kbd">→</kbd> <kbd class="kbd">←</kbd></span><span>[[Open a status side menu, or step back out of it.||打开状态侧边菜单，或退回面板。]]</span></li>
+            <li><span class="key-label"><kbd class="kbd">⌘1–9</kbd></span><span>[[Switch the first nine running apps while the menu stays open.||菜单保持打开时，直接切换前九个运行中的应用。]]</span></li>
+          </ul>
+        </div>
+        <figure class="tour-figure tour-figure--panel">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/search-dark.webp">
+            <img src="/assets/img/search.webp" alt="[[Searching in FuseBar lists sound outputs and a Bluetooth device, each labelled with its action (sample data)||在 FuseBar 中搜索时列出声音输出与蓝牙设备，并标明各自动作（示例数据）]]" loading="lazy" width="632" height="730">
+          </picture>
+          <figcaption>[[Sound and Bluetooth results state what Return will do before you press it.||声音与蓝牙结果会在你按回车前写明将要执行的动作。]]</figcaption>
+        </figure>
+      </article>
+
+      <article class="tour-item">
+        <div class="tour-copy">
+          <h2>[[The Dock can stay hidden.||Dock 可以一直藏起来。]]</h2>
+          <p>[[Coding layout trades status rows for compact icons and your current project's shortcuts: open its folder, preview URL, or repository in the apps you already use.||编码布局用紧凑图标代替状态行，并给出当前项目的文件夹、预览地址和仓库链接，用你已经在用的工具打开。]]</p>
+          <ul class="key-list">
+            <li><span class="key-label">[[Apps||应用]]</span><span>[[Up to twelve running apps, most recent first; right-click to quit.||最多 12 个运行中的应用，最近使用优先；右键可退出。]]</span></li>
+            <li><span class="key-label">[[Projects||项目]]</span><span>[[Open in Finder, VS Code, Cursor, Zed, Xcode, or Terminal.||在 Finder、VS Code、Cursor、Zed、Xcode 或终端中打开。]]</span></li>
+            <li><span class="key-label">[[Low battery||低电提醒]]</span><span>[[Below 20% on battery, the icon becomes red percentage digits with an exclamation mark; switchable in Settings.||未接电源低于 20% 时，图标默认显示红色百分比和感叹号，可在设置中恢复圆环。]]</span></li>
+          </ul>
+        </div>
+        <figure class="tour-figure tour-figure--panel">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/coding-dark.webp">
+            <img src="/assets/img/coding.webp" alt="[[FuseBar coding layout with running apps, compact status icons, and project shortcuts (sample data)||FuseBar 编码布局：运行应用、紧凑状态图标和项目入口（示例数据）]]" loading="lazy" width="632" height="792">
+          </picture>
+          <figcaption>[[Coding layout keeps status to one row and puts the current project next to it.||编码布局把状态收进一行，把当前项目放在手边。]]</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section class="details container" id="details" aria-labelledby="details-title">
+      <div class="section-head">
+        <h2 id="details-title">[[What it does. What it leaves alone.||做什么，以及不碰什么。]]</h2>
+        <p>[[Plain boundaries, taken from how the app behaves today.||按当前真实行为写清楚边界。]]</p>
+      </div>
+      <dl class="spec-list">
+        <div class="spec-row">
+          <dt>[[Free and native||免费、原生]]</dt>
+          <dd>[[Built with Swift and AppKit. Universal binary, signed with Developer ID, and notarized by Apple.||用 Swift 和 AppKit 编写，通用架构，Developer ID 签名并经 Apple 公证。]]</dd>
+          <dd class="spec-note">[[No account, ads, subscription, or analytics. Never checks for updates in the background.||无账号、无广告、无订阅、无统计埋点，也不在后台检查更新。]]</dd>
+        </div>
+        <div class="spec-row">
+          <dt>[[The ring in the menu bar||菜单栏圆环]]</dt>
+          <dd>[[Battery arc around it, Wi-Fi or sound in the center, four volume dots and one priority status marker below.||外环是电量，中心是网络或声音，下方是四个音量点和一个按优先级显示的状态标记。]]</dd>
+          <dd class="spec-note">[[Readings it cannot get stay blank or show as unknown — never guessed.||读不到的数值留空或显示未知，不猜测。]]</dd>
+        </div>
+        <div class="spec-row">
+          <dt>[[Five languages||五种界面语言]]</dt>
+          <dd>[[The app is available in English, Simplified Chinese, Japanese, French and Spanish.||应用界面支持简体中文、英文、日文、法文和西班牙文。]]</dd>
+          <dd class="spec-note">[[It follows your Mac's preferred languages.||跟随 Mac 的首选语言。]]</dd>
+        </div>
+        <div class="spec-row">
+          <dt>[[Input sources||输入源]]</dt>
+          <dd>[[Pick any enabled input source by its native icon. After a switch, the ring can flash it or keep it visible.||用原生图标选择任一已启用的输入源；切换后圆环可短暂提示，也可常驻显示。]]</dd>
+          <dd class="spec-note">[[Mode switches inside a third-party input method may not change the system input source.||第三方输入法内部的中英切换可能不改变系统输入源。]]</dd>
+        </div>
+        <div class="spec-row">
+          <dt>[[Local data and permissions||数据与权限]]</dt>
+          <dd>[[Preferences and recent-use lists stay in local settings on your Mac. Copied diagnostics withhold device, network, and project names.||偏好与最近使用列表只保存在本机设置中；复制的诊断摘要会隐去设备、网络和项目名称。]]</dd>
+          <dd class="spec-note">[[Bluetooth permission is optional. Location is asked for Wi-Fi names only, never coordinates.||蓝牙权限可选；定位权限仅用于获取 Wi-Fi 名称，从不读取地理坐标。]]</dd>
+        </div>
+        <div class="spec-row">
+          <dt>[[Menu bar and Dock||菜单栏与 Dock]]</dt>
+          <dd>[[You hide duplicate system icons in System Settings and turn on Dock auto-hide yourself, inside the app’s linked settings panes.||重复的系统图标由你在系统设置中手动隐藏，Dock 自动隐藏也由你自己开启，应用内提供对应设置入口。]]</dd>
+          <dd class="spec-note">[[FuseBar never moves, injects, or hides other menu bar items, and never changes Dock settings.||FuseBar 不移动、不注入、不隐藏其他菜单栏图标，也不修改 Dock 设置。]]</dd>
+        </div>
+        <div class="spec-row">
+          <dt>[[Network and hardware limits||网络与硬件边界]]</dt>
+          <dd>[[Wi-Fi status reports the connection, not whether the internet is reachable.||Wi-Fi 状态只代表网络连接状态，不代表互联网一定可达。]]</dd>
+          <dd class="spec-note">[[Some Bluetooth LE accessories and devices with hardware-only volume controls have limits.||部分低功耗蓝牙配件或仅支持硬件调节音量的设备存在限制。]]</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="faq container" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">[[Questions||常见问题]]</h2>
+      </div>
+      <div class="faq__list">
+        <div class="faq__item">
+          <h3>[[Is FuseBar free?||FuseBar 收费吗？]]</h3>
+          <p>[[Yes. It is free, with no account, ads, subscription or in-app purchase. You download it from GitHub Releases.||免费。没有账号、广告、订阅和内购，从 GitHub Releases 下载即可。]]</p>
+        </div>
+        <div class="faq__item">
+          <h3>[[Does FuseBar hide other menu bar icons?||FuseBar 能隐藏其他菜单栏图标吗？]]</h3>
+          <p>[[No. It never hides, moves or changes other apps' icons. You can hide duplicate system icons yourself in System Settings.||不能。它从不隐藏、移动或修改其他应用的图标。重复的系统图标可以在系统设置里手动隐藏。]]</p>
+        </div>
+        <div class="faq__item">
+          <h3>[[How is FuseBar different from Bartender?||FuseBar 和 Bartender 有什么区别？]]</h3>
+          <p>[[Bartender manages the menu bar icons you already have. FuseBar brings system status and everyday controls into its own panel and leaves other icons alone. <a href="{{base}}/fusebar-vs-bartender/">See the comparison</a>.||Bartender 管理你现有的菜单栏图标；FuseBar 把系统状态和常用操作收进自己的面板，不碰别的图标。<a href="{{base}}/fusebar-vs-bartender/">查看对比</a>。]]</p>
+        </div>
+        <div class="faq__item">
+          <h3>[[Can FuseBar replace Caffeine?||FuseBar 可以代替 Caffeine 吗？]]</h3>
+          <p>[[For keeping the screen on and the Mac awake, yes: run Keep Awake indefinitely, for 1 or 5 hours, or until a set time. It stops if the Mac runs hot.||如果只是要屏幕常亮、Mac 不睡眠，可以：保持唤醒支持不限时、1 或 5 小时，或直到设定时刻，Mac 过热时自动停止。]]</p>
+        </div>
+        <div class="faq__item">
+          <h3>[[Why does FuseBar ask for location permission?||为什么 FuseBar 会请求定位权限？]]</h3>
+          <p>[[Only because macOS requires it to show Wi-Fi network names and scan for networks. It is optional, and FuseBar never asks for your coordinates.||只因为 macOS 要求有此权限才能显示 Wi-Fi 网络名称、扫描附近网络。这项权限可选，FuseBar 从不获取地理坐标。]]</p>
+        </div>
+        <div class="faq__item">
+          <h3>[[Does the Mac stay awake with the lid closed?||合上屏幕后 Mac 还能保持唤醒吗？]]</h3>
+          <p>[[No. Closing the lid still sleeps the Mac, even while Keep Awake is running.||不能。即使保持唤醒正在运行，合上屏幕后 Mac 仍会睡眠。]]</p>
+        </div>
+        <div class="faq__item">
+          <h3>[[Which Macs and macOS versions are supported?||支持哪些 Mac 和 macOS 版本？]]</h3>
+          <p>[[macOS 14 or later, on both Apple silicon and Intel Macs.||macOS 14 或更高版本，Apple 芯片和 Intel 机型都支持。]]</p>
+        </div>
+        <div class="faq__item">
+          <h3>[[Does FuseBar collect data?||FuseBar 会收集数据吗？]]</h3>
+          <p>[[No. There are no analytics or developer servers; preferences and recent-use lists stay on your Mac. <a href="{{base}}/privacy/">Read the privacy policy</a>.||不会。没有统计埋点，也没有开发者服务器；偏好和最近使用记录只留在你的 Mac 上。<a href="{{base}}/privacy/">阅读隐私政策</a>。]]</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-band" id="install" aria-labelledby="install-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="install-title">[[Download. Move. Open.||下载，移动，打开。]]</h2>
+          <p>[[Universal build, signed and notarized. Source code and release history are public on GitHub.||通用架构构建，已签名并经公证。源码和历史版本在 GitHub 公开。]]</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-term">[[1. Download||1. 下载]]</span>
+            <span class="step-body">[[Get the latest ZIP from GitHub Releases, extract it, and move FuseBar to Applications. Quit an older version before replacing it.||从 GitHub Releases 下载最新 ZIP，解压后把 FuseBar 移到“应用程序”文件夹。覆盖前先退出旧版本。]]</span>
+          </li>
+          <li>
+            <span class="step-term">[[2. Click the ring||2. 点开圆环]]</span>
+            <span class="step-body">[[Open FuseBar and click its ring in the menu bar. It lives without a Dock icon, and the first-run guide shows what each part does.||打开 FuseBar，点击菜单栏上的圆环。它不占用 Dock 图标，首次使用引导会说明各部分的作用。]]</span>
+          </li>
+          <li>
+            <span class="step-term">[[3. Reclaim the bar||3. 收起多余图标]]</span>
+            <span class="step-body">[[In System Settings → Menu Bar, hide duplicate system icons yourself, and turn on Dock auto-hide if you want the full height back.||在“系统设置 → 菜单栏”中手动隐藏重复的系统图标；需要完整屏幕高度时，再开启 Dock 自动隐藏。]]</span>
+          </li>
+        </ol>
+        <div class="hero__actions">
+          <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/latest">[[Download latest release||下载最新版本]]</a>
+          <a class="link-inline" href="https://github.com/huanglizhuo/FuseBar/releases">[[Release notes &amp; checksums ↗||发布说明与校验和 ↗]]</a>
+        </div>
+      </div>
+    </section>
+  </main>
+

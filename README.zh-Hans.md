@@ -1,6 +1,6 @@
 # FuseBar
 
-[English](README.md) · **简体中文**
+[English](README.md) · **简体中文** · [官网](https://fusebar.clothpath.com/zh/)
 
 <img src="docs/previews/app-icon/default-256.png" alt="FuseBar 应用图标" width="96" height="96">
 

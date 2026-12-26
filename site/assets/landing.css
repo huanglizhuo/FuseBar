@@ -256,6 +256,7 @@ section[id] {
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
+  text-decoration: none;
   transition: border-color var(--dur-micro) var(--ease-out),
               color var(--dur-micro) var(--ease-out),
               transform var(--dur-micro) var(--ease-out);
@@ -308,6 +309,22 @@ html[lang="zh-Hans"] .hero__title {
   letter-spacing: -0.02em;
   text-wrap: wrap;
   word-break: keep-all;
+}
+
+.hero__kicker {
+  margin-bottom: var(--space-sm);
+  color: var(--color-accent-link);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.hero__more {
+  margin-top: var(--space-sm);
+  color: var(--color-muted);
+}
+
+.hero__meta--version {
+  margin-top: var(--space-2xs);
 }
 
 .hero__lede {
@@ -443,6 +460,108 @@ figure figcaption {
   margin-inline: auto;
 }
 
+/* Intro video */
+.intro {
+  padding-bottom: var(--space-3xl);
+  max-width: 56rem;
+}
+
+.intro h2,
+.doc h2,
+.faq h3 {
+  font-size: var(--text-lg);
+}
+
+.intro__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: var(--space-md) var(--space-sm);
+  border: var(--rule-thin);
+  border-radius: var(--radius-panel);
+}
+
+.intro__desc {
+  max-width: none;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+/* FAQ */
+.faq {
+  padding-bottom: var(--space-3xl);
+}
+
+.faq__list {
+  border-top: var(--rule-thin);
+}
+
+.faq__item {
+  padding-block: var(--space-lg);
+  border-bottom: var(--rule-thin);
+}
+
+.faq__item p {
+  margin-top: var(--space-xs);
+}
+
+/* Text pages: privacy, changelog, comparison, 404 */
+.doc {
+  max-width: 52rem;
+  padding-block: var(--space-2xl) var(--space-3xl);
+  overflow-wrap: break-word;
+}
+
+.doc h1 {
+  font-size: var(--text-title);
+  margin-bottom: var(--space-lg);
+  text-wrap: balance;
+}
+
+.doc h2 {
+  margin-top: var(--space-xl);
+}
+
+.doc h2 time {
+  margin-left: var(--space-xs);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+.doc p,
+.doc ul {
+  margin-block: var(--space-sm) 0;
+}
+
+.doc ul {
+  padding-left: var(--space-lg);
+}
+
+.doc__table {
+  margin-top: var(--space-lg);
+  overflow-x: auto;
+}
+
+.doc table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--text-sm);
+}
+
+.doc th,
+.doc td {
+  padding: var(--space-sm) var(--space-xs);
+  border-bottom: var(--rule-thin);
+  text-align: left;
+  vertical-align: top;
+}
+
+.doc th {
+  color: var(--color-ink);
+}
+
 /* Spec sheet — F3 */
 .details {
   padding-block: var(--space-2xl) var(--space-3xl);
@@ -565,6 +684,13 @@ figure figcaption {
 
 .footer__sep {
   color: var(--color-muted);
+}
+
+/* Wrapped lines would otherwise start with a separator. */
+@media (max-width: 40rem) {
+  .footer__sep {
+    display: none;
+  }
 }
 
 .foot-link {
@@ -769,4 +895,8 @@ figure figcaption {
   .lang-btn:active {
     transform: none;
   }
+}
+
+.hero__meta--version :is(a, time) {
+  white-space: nowrap;
 }

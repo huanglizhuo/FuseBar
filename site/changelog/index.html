@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog — FuseBar, free Mac menu bar app</title>
+  <meta name="description" content="What changed in each release of FuseBar, the free Mac menu bar app. Latest: version 1.6.3, released December 26, 2026.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://fusebar.clothpath.com/changelog/">
+  <link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/changelog/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/changelog/">
+  <link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/changelog/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FuseBar">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Changelog — FuseBar, free Mac menu bar app">
+  <meta property="og:description" content="What changed in each release of FuseBar, the free Mac menu bar app. Latest: version 1.6.3, released December 26, 2026.">
+  <meta property="og:url" content="https://fusebar.clothpath.com/changelog/">
+  <meta property="og:image" content="https://fusebar.clothpath.com/assets/img/og-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FuseBar, a free Mac menu bar app, with its panel shown with sample data">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Changelog — FuseBar, free Mac menu bar app">
+  <meta name="twitter:description" content="What changed in each release of FuseBar, the free Mac menu bar app. Latest: version 1.6.3, released December 26, 2026.">
+  <meta name="twitter:image" content="https://fusebar.clothpath.com/assets/img/og-en.png">
+  <link rel="icon" type="image/png" href="/assets/img/icon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/landing.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="/" aria-label="FuseBar">
+        <img src="/assets/img/icon.png" alt="" width="24" height="24">
+        <span>FuseBar</span>
+      </a>
+      <nav class="nav__right" aria-label="Page navigation">
+        <a class="nav-link nav__link-hide" href="/#tour">Features</a>
+        <a class="nav-link nav__link-hide" href="/#details">Details</a>
+        <a class="lang-btn" id="lang-btn" href="/zh/changelog/" hreflang="zh-Hans" data-lang="zh" title="切换到中文" aria-label="English — 切换到中文">
+          <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+            <path d="M3 12h18"></path>
+          </svg>
+          <span>English</span>
+        </a>
+        <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/latest">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="doc container">
+    <h1>Changelog</h1>
+    <p>Condensed from the release notes. Full notes, downloads and checksums are on <a href="https://github.com/huanglizhuo/FuseBar/releases">GitHub Releases</a>.</p>
+    <h2>1.6.3 <time datetime="2026-12-26">2026-12-26</time></h2>
+    <ul>
+      <li>The Sound menu lists recently used outputs first, current output on top; row positions stay fixed while the menu is open.</li>
+      <li>Narrower main panel and side menus.</li>
+    </ul>
+    <h2>1.6.2 <time datetime="2026-12-24">2026-12-24</time></h2>
+    <ul>
+      <li>Below 20% on battery, the menu bar icon shows a red percentage with an exclamation mark; a Settings switch restores the red ring.</li>
+      <li>Clearer status rows, a separate volume row, and a better empty state for search.</li>
+      <li>Consistent side menus, a tidier Settings window and project editor.</li>
+    </ul>
+    <h2>1.6.1 <time datetime="2026-12-20">2026-12-20</time></h2>
+    <ul>
+      <li>Keep Awake now keeps the screen on as well as the Mac awake, like Caffeine. Closing the lid still sleeps the Mac.</li>
+    </ul>
+    <h2>1.6.0 <time datetime="2026-12-20">2026-12-20</time></h2>
+    <ul>
+      <li>New Keep Awake: indefinitely, 1 or 5 hours, or until a set time; stops if the Mac runs hot.</li>
+      <li>Switching apps with ⌘1–⌘9 or a click keeps the menu open.</li>
+      <li>Side menus resize to their content, so long ones are no longer cut off.</li>
+    </ul>
+    <h2>1.5.1 <time datetime="2026-11-08">2026-11-08</time></h2>
+    <ul>
+      <li>The Turn Wi-Fi Off confirmation now appears inside the Wi-Fi menu, so answering it no longer dismisses the menu.</li>
+    </ul>
+    <h2>1.5.0 <time datetime="2026-10-31">2026-10-31</time></h2>
+    <ul>
+      <li>Less background work: the icon is redrawn only when it changes.</li>
+      <li>Running apps offer Quit; Force Quit asks first.</li>
+      <li>Bluetooth audio connections show their progress; copied diagnostics withhold error text.</li>
+    </ul>
+    <h2>1.4.1 <time datetime="2026-10-18">2026-10-18</time></h2>
+    <ul>
+      <li>The permission prompt and Wi-Fi panel now explain why location access is requested.</li>
+    </ul>
+    <h2>1.4.0 <time datetime="2026-10-11">2026-10-11</time></h2>
+    <ul>
+      <li>Battery percentage at the top of the ring.</li>
+      <li>The icon turns red below 20% on battery power.</li>
+    </ul>
+    <h2>1.3.2 <time datetime="2026-10-05">2026-10-05</time></h2>
+    <ul>
+      <li>Clicking a row works on the first try while an input method is composing.</li>
+    </ul>
+    <h2>1.3.1 <time datetime="2026-10-04">2026-10-04</time></h2>
+    <ul>
+      <li>↑, ↓ and Return work in search while an input method is composing.</li>
+    </ul>
+    <h2>1.3.0 <time datetime="2026-10-04">2026-10-04</time></h2>
+    <ul>
+      <li>Ranked search with initials and pinyin; search also switches sound outputs, Bluetooth devices and input sources.</li>
+      <li>Settings moved into its own window; projects open in the editor you choose.</li>
+      <li>New first-run guide.</li>
+    </ul>
+    <h2>1.2.1 <time datetime="2026-09-30">2026-09-30</time></h2>
+    <ul>
+      <li>Bluetooth status now uses a Bluetooth glyph, with the usual slash when Bluetooth is off.</li>
+    </ul>
+    <h2>1.2.0 <time datetime="2026-09-26">2026-09-26</time></h2>
+    <ul>
+      <li>Interface in English, Simplified Chinese, Japanese, French and Spanish.</li>
+      <li>The home screen shows running apps, most recent first.</li>
+      <li>New onboarding guide.</li>
+    </ul>
+    <h2>1.0.1 <time datetime="2026-09-16">2026-09-16</time></h2>
+    <ul>
+      <li>Four dots show the output volume in the menu bar.</li>
+      <li>Fixed false Wi-Fi disconnection warnings.</li>
+    </ul>
+    <h2>1.0 <time datetime="2026-09-15">2026-09-15</time></h2>
+    <ul>
+      <li>First release: battery, Wi-Fi and sound status in one menu bar icon.</li>
+    </ul>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <strong>FuseBar</strong>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <span>Free · macOS 14+</span>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <span>By <a href="https://github.com/huanglizhuo">huanglizhuo</a></span>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar/releases/latest">Download</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar">GitHub</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="/changelog/">Changelog</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="/fusebar-vs-bartender/">FuseBar vs Bartender</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="/privacy/">Privacy policy</a>
+    </div>
+  </footer>
+
+  <script src="/assets/landing.js" defer></script>
+</body>
+</html>

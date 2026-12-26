@@ -48,6 +48,15 @@ Pushing a matching tag any other way also triggers the Action, as long as the dr
 
 The Action waits briefly for the draft to be visible, downloads the signed asset, and verifies the Developer ID Team, bundle ID, version, universal architectures, signature and stapled notarization ticket. Only after all checks pass does it attach SHA256SUMS.txt and publish the release.
 
+After the release is published, update the website: add the new entry at the top of `site-src/releases.json` (version, date, English and Chinese notes), then rebuild, check and deploy. The first entry sets the version and date shown on the site.
+
+```sh
+python3 Scripts/build-site.py && python3 Scripts/build-site.py --check
+npx wrangler pages deploy site --project-name fusebar --branch main
+```
+
+`python3 Scripts/build-site.py --og` also re-renders the share images with local Google Chrome.
+
 The individual notarization and export steps (also used by the script) are:
 
 ```sh

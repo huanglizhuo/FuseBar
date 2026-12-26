@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FuseBar — 免费 Mac 菜单栏工具：状态、声音、蓝牙收进一个圆环</title>
+  <meta name="description" content="FuseBar 是免费的原生 Mac 菜单栏工具：系统状态、应用切换、声音、蓝牙、输入源和保持唤醒收进一颗圆环。支持 macOS 14+，已通过 Apple 公证。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://fusebar.clothpath.com/zh/">
+  <link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FuseBar">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="FuseBar — 免费 Mac 菜单栏工具：状态、声音、蓝牙收进一个圆环">
+  <meta property="og:description" content="FuseBar 是免费的原生 Mac 菜单栏工具：系统状态、应用切换、声音、蓝牙、输入源和保持唤醒收进一颗圆环。支持 macOS 14+，已通过 Apple 公证。">
+  <meta property="og:url" content="https://fusebar.clothpath.com/zh/">
+  <meta property="og:image" content="https://fusebar.clothpath.com/assets/img/og-zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FuseBar，免费 Mac 菜单栏工具，配示例数据的面板图">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FuseBar — 免费 Mac 菜单栏工具：状态、声音、蓝牙收进一个圆环">
+  <meta name="twitter:description" content="FuseBar 是免费的原生 Mac 菜单栏工具：系统状态、应用切换、声音、蓝牙、输入源和保持唤醒收进一颗圆环。支持 macOS 14+，已通过 Apple 公证。">
+  <meta name="twitter:image" content="https://fusebar.clothpath.com/assets/img/og-zh.png">
+  <link rel="icon" type="image/png" href="/assets/img/icon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/landing.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "FuseBar",
+  "description": "FuseBar 是一款免费的原生 macOS 菜单栏应用，把系统状态、应用切换、声音、蓝牙、输入源和保持唤醒收进菜单栏的一颗圆环。",
+  "url": "https://fusebar.clothpath.com/zh/",
+  "image": "https://fusebar.clothpath.com/assets/img/og-zh.png",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 14 or later",
+  "softwareVersion": "1.6.3",
+  "downloadUrl": "https://github.com/huanglizhuo/FuseBar/releases/latest",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": [
+    "en",
+    "zh-Hans",
+    "ja",
+    "fr",
+    "es"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "huanglizhuo",
+    "url": "https://github.com/huanglizhuo"
+  },
+  "sameAs": "https://github.com/huanglizhuo/FuseBar"
+}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="#top" aria-label="FuseBar">
+        <img src="/assets/img/icon.png" alt="" width="24" height="24">
+        <span>FuseBar</span>
+      </a>
+      <nav class="nav__right" aria-label="页面导航">
+        <a class="nav-link nav__link-hide" href="#tour">功能</a>
+        <a class="nav-link nav__link-hide" href="#details">细节</a>
+        <a class="lang-btn" id="lang-btn" href="/" hreflang="en" data-lang="en" title="Switch to English" aria-label="中文 — Switch to English">
+          <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+            <path d="M3 12h18"></path>
+          </svg>
+          <span>中文</span>
+        </a>
+        <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/latest">下载</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero__grid">
+        <div>
+          <p class="hero__kicker">免费 Mac 菜单栏工具</p>
+          <h1 class="hero__title" id="hero-title">少一排图标，多一块屏幕。</h1>
+          <p class="hero__lede">FuseBar 是一款免费的原生 macOS 菜单栏应用，把系统状态、应用切换、声音、蓝牙、输入源和保持唤醒收进菜单栏的一颗圆环。</p>
+          <p class="hero__more">收起 Dock 和重复的系统图标，常用的事都从这颗圆环进入。</p>
+          <div class="hero__actions">
+            <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/latest">下载 macOS 版</a>
+            <a class="link-inline" href="https://github.com/huanglizhuo/FuseBar">在 GitHub 查看源码 ↗</a>
+          </div>
+          <p class="hero__meta">免费 · 需要 macOS 14 或更高版本 · 支持 Apple 芯片与 Intel · 已通过 Apple 公证</p>
+          <p class="hero__meta hero__meta--version">版本 1.6.3 · <time datetime="2026-12-26">2026 年 12 月 26 日发布</time> · <a href="/zh/changelog/">更新日志</a></p>
+        </div>
+        <figure class="hero__figure">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/home-panel-dark.webp">
+            <img src="/assets/img/home-panel.webp" alt="FuseBar 首页面板：运行中的应用、搜索、状态行和音量控制（示例数据）" width="632" height="956" fetchpriority="high">
+          </picture>
+          <figcaption>首页面板，由应用真实视图渲染示例数据。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="intro container" aria-labelledby="intro-title">
+      <h2 id="intro-title">20 秒看懂 FuseBar</h2>
+      <video class="intro__video" controls muted playsinline preload="none" poster="/assets/img/intro-poster.webp" width="800" height="450" aria-describedby="intro-desc">
+        <source src="/assets/fusebar-intro.mp4" type="video/mp4">
+        <a href="/assets/fusebar-intro.mp4">下载介绍动画（MP4）</a>
+      </video>
+      <p class="intro__desc" id="intro-desc">无声动画：拥挤的菜单栏和占地方的 Dock，四个状态图标合成一个圆环，面板打开，输入设备名连接 AirPods，用一个快捷键打开应用，Dock 收起后代码区域变大，最后圆环变成应用图标。动画由较早版本（1.3.2）配合示例数据渲染，不是真机录屏。</p>
+    </section>
+
+    <section class="tour container" id="tour" aria-label="产品一览">
+      <article class="tour-item">
+        <div class="tour-copy">
+          <h2>二级菜单，直接完成切换。</h2>
+          <p>声音、Wi-Fi、蓝牙、电池、输入源和保持唤醒都在面板旁展开。声音输出按最近使用排序（包括未连接的蓝牙耳机），菜单开着时行位置保持稳定。</p>
+          <ul class="key-list">
+            <li><span class="key-label">声音</span><span>连接配对的蓝牙耳机并切换输出，一步完成。</span></li>
+            <li><span class="key-label">Wi-Fi</span><span>加入个人网络；网络名称权限可选开启。</span></li>
+            <li><span class="key-label">保持唤醒</span><span>类似 caffeinate：不限时、1 或 5 小时，或直到设定时刻；Mac 过热时自动停止。合上屏幕仍会睡眠。</span></li>
+          </ul>
+        </div>
+        <figure class="tour-figure tour-figure--wide">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/side-wifi-dark.webp">
+            <img src="/assets/img/side-wifi.webp" alt="FuseBar 主面板与 Wi-Fi 侧边子菜单（示例数据）" loading="lazy" width="1276" height="988">
+          </picture>
+          <figcaption>侧边子菜单贴在父行旁边展开，靠近屏幕边缘时由系统自动翻到另一侧。</figcaption>
+        </figure>
+      </article>
+
+      <article class="tour-item tour-item--reverse" id="tour-end">
+        <div class="tour-copy">
+          <h2>输入名字，按回车。</h2>
+          <p>一个搜索框按名称、首字母或拼音打开应用，也能切换声音输出、连接蓝牙设备、切换输入源和打开系统设置面板。</p>
+          <ul class="key-list">
+            <li><span class="key-label">快速打开</span><span>录制一个全局快捷键，按下即打开 FuseBar 并聚焦搜索框。</span></li>
+            <li><span class="key-label"><kbd class="kbd">↵</kbd></span><span>执行选中的结果，名称右侧写明分类与动作。</span></li>
+            <li><span class="key-label"><kbd class="kbd">→</kbd> <kbd class="kbd">←</kbd></span><span>打开状态侧边菜单，或退回面板。</span></li>
+            <li><span class="key-label"><kbd class="kbd">⌘1–9</kbd></span><span>菜单保持打开时，直接切换前九个运行中的应用。</span></li>
+          </ul>
+        </div>
+        <figure class="tour-figure tour-figure--panel">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/search-dark.webp">
+            <img src="/assets/img/search.webp" alt="在 FuseBar 中搜索时列出声音输出与蓝牙设备，并标明各自动作（示例数据）" loading="lazy" width="632" height="730">
+          </picture>
+          <figcaption>声音与蓝牙结果会在你按回车前写明将要执行的动作。</figcaption>
+        </figure>
+      </article>
+
+      <article class="tour-item">
+        <div class="tour-copy">
+          <h2>Dock 可以一直藏起来。</h2>
+          <p>编码布局用紧凑图标代替状态行，并给出当前项目的文件夹、预览地址和仓库链接，用你已经在用的工具打开。</p>
+          <ul class="key-list">
+            <li><span class="key-label">应用</span><span>最多 12 个运行中的应用，最近使用优先；右键可退出。</span></li>
+            <li><span class="key-label">项目</span><span>在 Finder、VS Code、Cursor、Zed、Xcode 或终端中打开。</span></li>
+            <li><span class="key-label">低电提醒</span><span>未接电源低于 20% 时，图标默认显示红色百分比和感叹号，可在设置中恢复圆环。</span></li>
+          </ul>
+        </div>
+        <figure class="tour-figure tour-figure--panel">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/coding-dark.webp">
+            <img src="/assets/img/coding.webp" alt="FuseBar 编码布局：运行应用、紧凑状态图标和项目入口（示例数据）" loading="lazy" width="632" height="792">
+          </picture>
+          <figcaption>编码布局把状态收进一行，把当前项目放在手边。</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section class="details container" id="details" aria-labelledby="details-title">
+      <div class="section-head">
+        <h2 id="details-title">做什么，以及不碰什么。</h2>
+        <p>按当前真实行为写清楚边界。</p>
+      </div>
+      <dl class="spec-list">
+        <div class="spec-row">
+          <dt>免费、原生</dt>
+          <dd>用 Swift 和 AppKit 编写，通用架构，Developer ID 签名并经 Apple 公证。</dd>
+          <dd class="spec-note">无账号、无广告、无订阅、无统计埋点，也不在后台检查更新。</dd>
+        </div>
+        <div class="spec-row">
+          <dt>菜单栏圆环</dt>
+          <dd>外环是电量，中心是网络或声音，下方是四个音量点和一个按优先级显示的状态标记。</dd>
+          <dd class="spec-note">读不到的数值留空或显示未知，不猜测。</dd>
+        </div>
+        <div class="spec-row">
+          <dt>五种界面语言</dt>
+          <dd>应用界面支持简体中文、英文、日文、法文和西班牙文。</dd>
+          <dd class="spec-note">跟随 Mac 的首选语言。</dd>
+        </div>
+        <div class="spec-row">
+          <dt>输入源</dt>
+          <dd>用原生图标选择任一已启用的输入源；切换后圆环可短暂提示，也可常驻显示。</dd>
+          <dd class="spec-note">第三方输入法内部的中英切换可能不改变系统输入源。</dd>
+        </div>
+        <div class="spec-row">
+          <dt>数据与权限</dt>
+          <dd>偏好与最近使用列表只保存在本机设置中；复制的诊断摘要会隐去设备、网络和项目名称。</dd>
+          <dd class="spec-note">蓝牙权限可选；定位权限仅用于获取 Wi-Fi 名称，从不读取地理坐标。</dd>
+        </div>
+        <div class="spec-row">
+          <dt>菜单栏与 Dock</dt>
+          <dd>重复的系统图标由你在系统设置中手动隐藏，Dock 自动隐藏也由你自己开启，应用内提供对应设置入口。</dd>
+          <dd class="spec-note">FuseBar 不移动、不注入、不隐藏其他菜单栏图标，也不修改 Dock 设置。</dd>
+        </div>
+        <div class="spec-row">
+          <dt>网络与硬件边界</dt>
+          <dd>Wi-Fi 状态只代表网络连接状态，不代表互联网一定可达。</dd>
+          <dd class="spec-note">部分低功耗蓝牙配件或仅支持硬件调节音量的设备存在限制。</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="faq container" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">常见问题</h2>
+      </div>
+      <div class="faq__list">
+        <div class="faq__item">
+          <h3>FuseBar 收费吗？</h3>
+          <p>免费。没有账号、广告、订阅和内购，从 GitHub Releases 下载即可。</p>
+        </div>
+        <div class="faq__item">
+          <h3>FuseBar 能隐藏其他菜单栏图标吗？</h3>
+          <p>不能。它从不隐藏、移动或修改其他应用的图标。重复的系统图标可以在系统设置里手动隐藏。</p>
+        </div>
+        <div class="faq__item">
+          <h3>FuseBar 和 Bartender 有什么区别？</h3>
+          <p>Bartender 管理你现有的菜单栏图标；FuseBar 把系统状态和常用操作收进自己的面板，不碰别的图标。<a href="/zh/fusebar-vs-bartender/">查看对比</a>。</p>
+        </div>
+        <div class="faq__item">
+          <h3>FuseBar 可以代替 Caffeine 吗？</h3>
+          <p>如果只是要屏幕常亮、Mac 不睡眠，可以：保持唤醒支持不限时、1 或 5 小时，或直到设定时刻，Mac 过热时自动停止。</p>
+        </div>
+        <div class="faq__item">
+          <h3>为什么 FuseBar 会请求定位权限？</h3>
+          <p>只因为 macOS 要求有此权限才能显示 Wi-Fi 网络名称、扫描附近网络。这项权限可选，FuseBar 从不获取地理坐标。</p>
+        </div>
+        <div class="faq__item">
+          <h3>合上屏幕后 Mac 还能保持唤醒吗？</h3>
+          <p>不能。即使保持唤醒正在运行，合上屏幕后 Mac 仍会睡眠。</p>
+        </div>
+        <div class="faq__item">
+          <h3>支持哪些 Mac 和 macOS 版本？</h3>
+          <p>macOS 14 或更高版本，Apple 芯片和 Intel 机型都支持。</p>
+        </div>
+        <div class="faq__item">
+          <h3>FuseBar 会收集数据吗？</h3>
+          <p>不会。没有统计埋点，也没有开发者服务器；偏好和最近使用记录只留在你的 Mac 上。<a href="/zh/privacy/">阅读隐私政策</a>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-band" id="install" aria-labelledby="install-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="install-title">下载，移动，打开。</h2>
+          <p>通用架构构建，已签名并经公证。源码和历史版本在 GitHub 公开。</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-term">1. 下载</span>
+            <span class="step-body">从 GitHub Releases 下载最新 ZIP，解压后把 FuseBar 移到“应用程序”文件夹。覆盖前先退出旧版本。</span>
+          </li>
+          <li>
+            <span class="step-term">2. 点开圆环</span>
+            <span class="step-body">打开 FuseBar，点击菜单栏上的圆环。它不占用 Dock 图标，首次使用引导会说明各部分的作用。</span>
+          </li>
+          <li>
+            <span class="step-term">3. 收起多余图标</span>
+            <span class="step-body">在“系统设置 → 菜单栏”中手动隐藏重复的系统图标；需要完整屏幕高度时，再开启 Dock 自动隐藏。</span>
+          </li>
+        </ol>
+        <div class="hero__actions">
+          <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/latest">下载最新版本</a>
+          <a class="link-inline" href="https://github.com/huanglizhuo/FuseBar/releases">发布说明与校验和 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <strong>FuseBar</strong>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <span>免费 · macOS 14+</span>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <span>作者 <a href="https://github.com/huanglizhuo">huanglizhuo</a></span>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar/releases/latest">下载</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar">GitHub</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="/zh/changelog/">更新日志</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="/zh/fusebar-vs-bartender/">对比 Bartender</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="/zh/privacy/">隐私政策</a>
+    </div>
+  </footer>
+
+  <aside class="sticky-cta" id="sticky-cta" aria-hidden="true" inert>
+    <span class="sticky-cta__note">免费 · 已公证 · macOS 14+</span>
+    <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/latest">下载</a>
+  </aside>
+
+  <script src="/assets/landing.js" defer></script>
+</body>
+</html>

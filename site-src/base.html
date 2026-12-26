@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+{{redirect}}  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="{{url}}">
+  <link rel="alternate" hreflang="en" href="{{url_en}}">
+  <link rel="alternate" hreflang="zh-Hans" href="{{url_zh}}">
+  <link rel="alternate" hreflang="x-default" href="{{url_en}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FuseBar">
+  <meta property="og:locale" content="[[en_US||zh_CN]]">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:image" content="{{og_image}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="[[FuseBar, a free Mac menu bar app, with its panel shown with sample data||FuseBar，免费 Mac 菜单栏工具，配示例数据的面板图]]">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{title}}">
+  <meta name="twitter:description" content="{{description}}">
+  <meta name="twitter:image" content="{{og_image}}">
+  <link rel="icon" type="image/png" href="/assets/img/icon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/landing.css">
+{{jsonld}}</head>
+<body>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="{{brand_href}}" aria-label="FuseBar">
+        <img src="/assets/img/icon.png" alt="" width="24" height="24">
+        <span>FuseBar</span>
+      </a>
+      <nav class="nav__right" aria-label="[[Page navigation||页面导航]]">
+        <a class="nav-link nav__link-hide" href="{{section}}#tour">[[Features||功能]]</a>
+        <a class="nav-link nav__link-hide" href="{{section}}#details">[[Details||细节]]</a>
+        <a class="lang-btn" id="lang-btn" href="{{alt_path}}" hreflang="[[zh-Hans||en]]" data-lang="[[zh||en]]" title="[[切换到中文||Switch to English]]" aria-label="[[English — 切换到中文||中文 — Switch to English]]">
+          <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+            <path d="M3 12h18"></path>
+          </svg>
+          <span>[[English||中文]]</span>
+        </a>
+        <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/latest">[[Download||下载]]</a>
+      </nav>
+    </div>
+  </header>
+
+{{main}}
+  <footer class="footer">
+    <div class="container footer__row">
+      <strong>FuseBar</strong>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <span>[[Free · macOS 14+||免费 · macOS 14+]]</span>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <span>[[By||作者]] <a href="https://github.com/huanglizhuo">huanglizhuo</a></span>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar/releases/latest">[[Download||下载]]</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar">GitHub</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="{{base}}/changelog/">[[Changelog||更新日志]]</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="{{base}}/fusebar-vs-bartender/">[[FuseBar vs Bartender||对比 Bartender]]</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="{{base}}/privacy/">[[Privacy policy||隐私政策]]</a>
+    </div>
+  </footer>
+{{sticky}}
+  <script src="/assets/landing.js" defer></script>
+</body>
+</html>

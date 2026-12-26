@@ -722,3 +722,12 @@ Added Applications launcher and Mission Control buttons to the status panel. Ver
 - 本地 Chrome Playwright 验证：320–1920 px 扫宽中英/深浅组合无横向滚动与链接折行；`zh-CN`/`zh-TW` 默认中文，`fr-FR`/`ja-JP`/`de-DE` 回退英文；深/浅 `colorScheme` 与深色配图切换正常。
 - 已提交推送 `main`（`eb4f7b1`、`e11869b`）。使用 `cf pages create` 创建 Pages 项目 `fusebar`（`fusebar.pages.dev`，production branch `main`），`npx wrangler pages deploy site --project-name fusebar --branch main` 直传 13 个静态文件；`cf pages domains create` 绑定 `fusebar.clothpath.com` 并在 zone `clothpath.com` 创建代理 CNAME 指向 `fusebar.pages.dev`。域名 `verification_data`/`validation_data` 均 `active`，证书颁发方 Google。
 - 线上验证：本机系统 DNS（`100.100.100.100`）仍缓存建记录前的 NXDOMAIN（SOA 负缓存最长 1800 s），`1.1.1.1` 与 Cloudflare DoH 均已返回 Cloudflare 边缘 A 记录。通过 `--host-resolver-rules` 将正式域名指向边缘 IP 做端到端 Playwright 实测：HTTP 200、深浅图正常、默认语言与地球切换正常、DOM 无搜索框；证书与 HTTPS 正常。本地缓存过期或刷新 DNS 后即可直接解析。
+
+### 2026-12-27 落地页 SEO / AEO / GEO 改造（本地验证，本条不含部署）
+
+- 页面改为由 `site-src/` 模板与 `Scripts/build-site.py`（仅标准库）生成到 `site/`：英文 `/`、中文 `/zh/`，另有隐私政策、更新日志、与 Bartender 对比页（均中英两版）、双语 `404.html`、`robots.txt`、`sitemap.xml`。版本、日期与更新日志来自 `site-src/releases.json`。移除 Google Fonts，截图转为无损 WebP（逐像素比对与原 PNG 一致），介绍动画转为 723,640 字节、19.87 s 的 H.264 MP4（基于 1.3.2 版本示例数据渲染，非真机录屏）。
+- `python3 Scripts/build-site.py --check` 通过（11 个文件）；缺翻译、生成物过期两种情况分别按预期以非零状态或断言失败。
+- 本地静态服务器 + 无头 Google Chrome（CDP）：首页中英、对比页、更新日志、隐私政策、404 在 320/390/768/1440/1920 px 无横向溢出，控制台与请求无错误（深层未知路径按预期返回 404 页面）；查看了 390 与 1440 px 深浅色截图（中文子页面仅查看 390 浅色）。
+- 跳转：仅 `/` 在 `zh-CN` 且无已保存选择、或已保存 `zh` 时跳到 `/zh/`（保留 query 与 hash）；已保存 `en`、`en-US` 浏览器、子页面均不跳转；点击语言链接写入新键 `fusebar-lang`。关闭 JavaScript 时两个首页正文与 8 条常见问题完整可见。390 px 下粘性下载条在首屏与安装区隐藏、中段显示；视频元数据加载正常（800×450）。
+- Bartender 信息于当日在 `https://www.macbartender.com/` 及其 `Bartender6/support/` 页面核对；价格未显示，页面未写价格。未测试两者同时运行。
+- 未验证：线上部署、Cloudflare 的 404 行为、搜索引擎与社交平台实际抓取、Safari 与真机移动浏览器。
