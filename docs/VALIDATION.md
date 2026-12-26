@@ -715,3 +715,10 @@ Added Applications launcher and Mission Control buttons to the status panel. Ver
 
 - 按维护者要求，`LocalizationTests` 只覆盖 `en` 与 `zh-Hans`（语言解析与优先级、运行时翻译与英语回退、`Localizable`/`InfoPlist` 双语的键集合与非空/占位符 parity），删除日/法/西语的解析与字符串断言，不再遍历 `L10n.supported` 做全语言 parity。App 运行时五语言支持（`L10n.supported`、`ja`/`fr`/`es` 资源文件）未改动；输入法日语键盘字形测试（`InputSourceTests`）保留。`AGENTS.md` 已记录后续只写中英文本地化测试的规则。
 - `zsh Scripts/test.sh` 通过：110 项 XCTest + 34 项 Swift Testing，零失败（日志 `/tmp/fusebar-bilingual-tests.log`）。本次仅测试与文档改动，未重新安装 `/Applications` 应用。
+
+### 2026-12-26 产品落地页与 Cloudflare Pages 部署
+
+- 落地页源码位于 `site/`（`index.html` + `assets/{tokens.css,landing.css,landing.js}` + 深浅色各 4 张原生视图渲染图）。已去掉页面内 ⌘K 搜索入口与弹层代码；深/浅色通过 `prefers-color-scheme` 自动切换并配合 `<picture>` 切换深色界面图；语言默认跟随 `navigator.language`（`zh*` → 中文，其余回退英文），右上角地球图标按钮手动切换并记忆选择。中文 h1/h2 用 `word-break: keep-all` 避免单字孤行。
+- 本地 Chrome Playwright 验证：320–1920 px 扫宽中英/深浅组合无横向滚动与链接折行；`zh-CN`/`zh-TW` 默认中文，`fr-FR`/`ja-JP`/`de-DE` 回退英文；深/浅 `colorScheme` 与深色配图切换正常。
+- 已提交推送 `main`（`eb4f7b1`、`e11869b`）。使用 `cf pages create` 创建 Pages 项目 `fusebar`（`fusebar.pages.dev`，production branch `main`），`npx wrangler pages deploy site --project-name fusebar --branch main` 直传 13 个静态文件；`cf pages domains create` 绑定 `fusebar.clothpath.com` 并在 zone `clothpath.com` 创建代理 CNAME 指向 `fusebar.pages.dev`。域名 `verification_data`/`validation_data` 均 `active`，证书颁发方 Google。
+- 线上验证：本机系统 DNS（`100.100.100.100`）仍缓存建记录前的 NXDOMAIN（SOA 负缓存最长 1800 s），`1.1.1.1` 与 Cloudflare DoH 均已返回 Cloudflare 边缘 A 记录。通过 `--host-resolver-rules` 将正式域名指向边缘 IP 做端到端 Playwright 实测：HTTP 200、深浅图正常、默认语言与地球切换正常、DOM 无搜索框；证书与 HTTPS 正常。本地缓存过期或刷新 DNS 后即可直接解析。
