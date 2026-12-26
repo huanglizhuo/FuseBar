@@ -698,3 +698,20 @@ Added Applications launcher and Mission Control buttons to the status panel. Ver
 - 导出包验证：`codesign --verify --deep --strict`、stapler validate、`spctl --assess --type execute`（`source=Notarized Developer ID`）、`lipo`（`x86_64 arm64`）、Team `N9Q47Y2LQ4`、版本 `1.6.1 (14)` 均通过；designated requirement 字符串与原 `/Applications/FuseBar.app` 完全一致（保护既有定位/蓝牙等 TCC 授权与沙盒书签）。
 - 安装过程：新包先 `ditto` 暂存到 `/Applications/FuseBar.installing.app` 并复核签名；确认旧进程 `82902` 路径为 `/Applications/FuseBar.app/Contents/MacOS/FuseBar` 后 SIGTERM 退出并确认无残留；旧包原子移入废纸篓备份 `~/.Trash/FuseBar-backup-before-ui-20261225-045415/FuseBar.app`；新包改名就位。
 - 安装后复核：staged/正式包签名、stapler、spctl 和 DR 再验通过；安装后二进制 SHA-256 与公证导出包一致（`92ec16be676a2ec79176300d46773be7926377b0f8443e0bf70f81b34e3ae061`）；安装包 `en.lproj` 已含新键 `使用指南 = Guide`。`open` 启动后新进程 PID `48764` 从 `/Applications/FuseBar.app/Contents/MacOS/FuseBar` 运行并持续存活超过 15 秒。尚未在本轮安装后做手工点击弹窗或硬件开关实测。
+
+### 2026-12-26 菜单宽度收紧与音频最近使用排序（含本机安装）
+
+- 改动：
+  - 声音输出设备最近使用排序：`AudioOutputRecency`（`AudioDevice.swift`）按 `recentAudioOutputs`（上限 50 条）持久化键排序，当前输出在快照置顶，其后按最近使用（含未连接的蓝牙配对音频设备），无记录设备回退为在线路由优先再按名称排序。蓝牙在线路由（`<address>:output`）与未连接项（`bluetooth:<address>`）统一映射为 `bt:<规范化地址>` 键，避免连接状态变化后记录失效。`StatusStore` 在应用内 `selectAudioOutput` 成功及 `$snapshot.map(\.sound.deviceUID)` 变化（涵盖控制中心/硬件切换）时记录；`SoundPanel` 在每次打开 `.onAppear` 冻结输出 ID 顺序，打开期间用 `reconciling` 保持既有行位置、新插入设备追加尾部，勾选状态实时更新。
+  - 宽度：主面板 `PopoverView` 320 → 300 pt（6 列运行应用图标格 42 → 38 pt）；侧边子菜单 300 → 276 pt。子菜单方向不改代码，仍为 `preferredEdge: .maxX` + AppKit 屏幕边缘翻转。
+- 验证结果（本机实测命令）：
+  - `zsh Scripts/build.sh` 通过（日志 `/tmp/fusebar-recency-build.log`）。
+  - `zsh Scripts/test.sh` 通过：110 项 XCTest + 34 项 Swift Testing（含新增 `AudioOutputRecencyTests` 5 项：蓝牙键一致、排序回退、冻结调和、去重上限、选择成功/失败持久化），零失败（日志 `/tmp/fusebar-recency-tests.log`）。首轮有 1 项新增测试因断言漏算 `selected` 置顶失败，修正断言后全绿。
+  - `zsh Scripts/render-readme-previews.sh /tmp/fusebar-previews-check` 成功（exit 0），产物尺寸确认 `status-*` 316 pt 宽（300+边距）、`sound-*`/`battery-*` 292 pt 宽（276+边距）；人工查看 `status-en.png`、`side-sound-en.png`、`side-bluetooth-en.png`（模拟示例数据离屏渲染，非真机菜单栏截图）：无图标溢出、声音说明仍两行；276 pt 下蓝牙示例名 `Studio Headphones` 尾截断为 `Studio Headp...`（有悬停 `.help` 完整名）。仓库内已提交截图未在本次刷新。
+  - Release 通用架构 `xcodebuild archive` 与 `Distribution/Notarize.plist` 上传公证成功，`exportNotarizedApp` 第 2 次轮询导出 stapled 包（/tmp 路径下，未生成 release zip、未打 tag、未发布）。`codesign --verify --deep --strict`、`stapler validate`、`spctl --assess --type execute`（`Notarized Developer ID`）、`lipo`（`x86_64 arm64`）、版本 `1.6.2 (15)` 均通过；designated requirement 与原 `/Applications` 安装逐字符一致。
+  - 替换安装：新包先 `ditto` 到 `/Applications/FuseBar.installing.app` 验签后，向旧进程 PID 3596 发 SIGTERM 并确认退出，旧包移入 `~/.Trash/FuseBar-backup-before-recency-20261226-153034/FuseBar.app`，新包就位并再次通过严格验签。`open` 启动后进程 PID 29403 从 `/Applications/FuseBar.app/Contents/MacOS/FuseBar` 持续存活超过 15 秒，二进制 SHA-256 与公证导出包一致（`7d1aeeaf…0700`）。本机菜单栏实际点击展开宽度与蓝牙权限弹窗是否免触发未做手工点击实测（DR 与签名不变，预期原 TCC 授权保留）。
+
+### 2026-12-26 本地化测试收敛为中英文
+
+- 按维护者要求，`LocalizationTests` 只覆盖 `en` 与 `zh-Hans`（语言解析与优先级、运行时翻译与英语回退、`Localizable`/`InfoPlist` 双语的键集合与非空/占位符 parity），删除日/法/西语的解析与字符串断言，不再遍历 `L10n.supported` 做全语言 parity。App 运行时五语言支持（`L10n.supported`、`ja`/`fr`/`es` 资源文件）未改动；输入法日语键盘字形测试（`InputSourceTests`）保留。`AGENTS.md` 已记录后续只写中英文本地化测试的规则。
+- `zsh Scripts/test.sh` 通过：110 项 XCTest + 34 项 Swift Testing，零失败（日志 `/tmp/fusebar-bilingual-tests.log`）。本次仅测试与文档改动，未重新安装 `/Applications` 应用。

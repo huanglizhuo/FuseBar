@@ -32,6 +32,64 @@ extension AudioOutput {
     }
 }
 
+extension AudioOutput {
+    /// Shared by a Bluetooth route and its paired-but-disconnected entry so
+    /// switching states keeps one recency entry.
+    var recencyKey: String {
+        if let address = bluetoothAddress.flatMap(BluetoothDeviceNames.addressKey) { return "bt:" + address }
+        if let address = BluetoothDeviceNames.audioAddress(self) { return "bt:" + address }
+        return "uid:" + id
+    }
+
+    static func recencyKey(deviceUID uid: String) -> String {
+        if uid.lowercased().hasSuffix(":output"),
+           let address = BluetoothDeviceNames.addressKey(String(uid.dropLast(7))) {
+            return "bt:" + address
+        }
+        return "uid:" + uid
+    }
+}
+
+enum AudioOutputRecency {
+    static let defaultsKey = "recentAudioOutputs"
+    static let limit = 50
+
+    static func keys(in defaults: UserDefaults) -> [String] {
+        defaults.stringArray(forKey: defaultsKey) ?? []
+    }
+
+    static func recording(_ key: String, in defaults: UserDefaults) -> [String] {
+        guard !key.isEmpty else { return keys(in: defaults) }
+        let next = Array(([key] + keys(in: defaults).filter { $0 != key }).prefix(limit))
+        if next != keys(in: defaults) { defaults.set(next, forKey: defaultsKey) }
+        return next
+    }
+
+    /// Current output first, then most recently used; unknown devices fall back
+    /// to connected routes before unconnected paired devices, then by name.
+    static func ordered(_ outputs: [AudioOutput], recentKeys: [String]) -> [AudioOutput] {
+        let ranks = Dictionary(recentKeys.enumerated().map { ($0.element, $0.offset) }, uniquingKeysWith: { first, _ in first })
+        return outputs.sorted { lhs, rhs in
+            if lhs.selected != rhs.selected { return lhs.selected }
+            let lr = ranks[lhs.recencyKey] ?? Int.max, rr = ranks[rhs.recencyKey] ?? Int.max
+            if lr != rr { return lr < rr }
+            if lr == Int.max, (lhs.bluetoothAddress == nil) != (rhs.bluetoothAddress == nil) {
+                return lhs.bluetoothAddress == nil
+            }
+            return nameIsBefore(lhs.name, rhs.name)
+        }
+    }
+
+    /// Reconciles a live list with the order frozen when the menu opened: existing
+    /// rows keep their slots and newly attached devices append at the end.
+    static func reconciling(_ outputs: [AudioOutput], frozenIDs: [String]?, recentKeys: [String]) -> [AudioOutput] {
+        guard let frozenIDs else { return ordered(outputs, recentKeys: recentKeys) }
+        var remaining = Dictionary(outputs.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let kept = frozenIDs.compactMap { remaining.removeValue(forKey: $0) }
+        return kept + ordered(Array(remaining.values), recentKeys: recentKeys)
+    }
+}
+
 enum AudioConnectionStage: Equatable, Sendable {
     case connecting, waitingForOutput, switching
 

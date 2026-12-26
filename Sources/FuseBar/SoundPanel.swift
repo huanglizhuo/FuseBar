@@ -60,9 +60,13 @@ struct SoundPanel: View {
     var preview = false
     var isSubmenu = false
     @StateObject private var volumeEdit = VolumeEditModel()
+    @State private var frozenOutputIDs: [String]?
 
     private var sound: SoundStatus { store.snapshot.sound }
-    private var outputs: [AudioOutput] { store.audioOutputs }
+    private var outputs: [AudioOutput] {
+        AudioOutputRecency.reconciling(store.audioOutputs, frozenIDs: frozenOutputIDs,
+                                      recentKeys: store.recentAudioOutputKeys)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -142,7 +146,13 @@ struct SoundPanel: View {
                 .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 10)
             SystemMenuFooter(title: L("打开声音设置…"), destination: .sound)
         }
-        .onAppear { volumeEdit.sync(sound); if !preview { store.refreshAudioOutputs() } }
+        .onAppear {
+            volumeEdit.sync(sound)
+            if frozenOutputIDs == nil {
+                frozenOutputIDs = AudioOutputRecency.ordered(store.audioOutputs, recentKeys: store.recentAudioOutputKeys).map(\.id)
+            }
+            if !preview { store.refreshAudioOutputs() }
+        }
         .onChange(of: store.errorMessage) { _, error in
             if error != nil && !volumeEdit.editing { volumeEdit.sync(sound) }
         }

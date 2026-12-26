@@ -222,3 +222,87 @@ struct BluetoothAudioConnectionTests {
         #expect(client.requestedStates.isEmpty)
     }
 }
+
+
+struct AudioOutputRecencyTests {
+    private let address = "aa-bb-cc-dd-ee-ff"
+
+    @Test func bluetoothKeyIsSharedByLiveRouteAndPairedEntry() {
+        let live = AudioOutput(id: address + ":output", name: "HC4", selected: false, transport: kAudioDeviceTransportTypeBluetooth)
+        let pending = AudioOutput(id: "bluetooth:" + address, name: "HC4", selected: false,
+                                  transport: kAudioDeviceTransportTypeBluetooth, bluetoothAddress: address)
+        #expect(live.recencyKey == "bt:" + address)
+        #expect(pending.recencyKey == live.recencyKey)
+        #expect(AudioOutput.recencyKey(deviceUID: address + ":output") == live.recencyKey)
+        #expect(AudioOutput.recencyKey(deviceUID: "built-in-speaker") == "uid:built-in-speaker")
+    }
+
+    @Test func orderedPutsSelectedThenRecentThenKnownFallbacks() {
+        let speaker = AudioOutput(id: "uid-speaker", name: "A Speaker", selected: false, transport: kAudioDeviceTransportTypeUSB)
+        let builtin = AudioOutput(id: "uid-builtin", name: "B Built-in", selected: true, transport: kAudioDeviceTransportTypeBuiltIn)
+        let recentLive = AudioOutput(id: address + ":output", name: "Z Headset", selected: false, transport: kAudioDeviceTransportTypeBluetooth)
+        let otherAddress = "11-22-33-44-55-66"
+        let recentPending = AudioOutput(id: "bluetooth:" + otherAddress, name: "Y Other", selected: false,
+                                        transport: kAudioDeviceTransportTypeBluetooth, bluetoothAddress: otherAddress)
+        let unknownPending = AudioOutput(id: "bluetooth:bb-bb-cc-dd-ee-ff", name: "C Pending", selected: false,
+                                         transport: kAudioDeviceTransportTypeBluetooth, bluetoothAddress: "bb-bb-cc-dd-ee-ff")
+        let outputs = [speaker, unknownPending, recentPending, builtin, recentLive]
+        let recentKeys = ["bt:" + address, "bt:" + otherAddress]
+        #expect(AudioOutputRecency.ordered(outputs, recentKeys: recentKeys).map(\.name) ==
+                ["B Built-in", "Z Headset", "Y Other", "A Speaker", "C Pending"])
+    }
+
+    @Test func reconcilingKeepsFrozenPositionsWhileSelectionAndDevicesChange() {
+        let first = AudioOutput(id: "first", name: "First", selected: false)
+        let second = AudioOutput(id: "second", name: "Second", selected: true)
+        let third = AudioOutput(id: "third", name: "Third", selected: false)
+        let frozen = [first.id, second.id, third.id]
+        let switched = [
+            AudioOutput(id: "first", name: "First", selected: true),
+            AudioOutput(id: "second", name: "Second", selected: false),
+            AudioOutput(id: "new", name: "Newly attached", selected: false)
+        ]
+        let result = AudioOutputRecency.reconciling(switched, frozenIDs: frozen, recentKeys: ["uid:first"])
+        #expect(result.map(\.id) == ["first", "second", "new"])
+        #expect(result.first?.selected == true)
+        #expect(AudioOutputRecency.reconciling(switched, frozenIDs: nil, recentKeys: ["uid:new"]).map(\.id) == ["first", "new", "second"])
+    }
+
+    @Test func recordingDeduplicatesAndCapsPersistedHistory() throws {
+        let suite = "FuseBarTests.AudioRecency.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        var keys = AudioOutputRecency.recording("a", in: defaults)
+        keys = AudioOutputRecency.recording("b", in: defaults)
+        keys = AudioOutputRecency.recording("a", in: defaults)
+        #expect(keys == ["a", "b"])
+        for index in 0..<(AudioOutputRecency.limit + 10) {
+            keys = AudioOutputRecency.recording("key-\(index)", in: defaults)
+        }
+        #expect(keys.count == AudioOutputRecency.limit)
+        #expect(keys.first == "key-\(AudioOutputRecency.limit + 9)")
+        #expect(AudioOutputRecency.keys(in: defaults) == keys)
+    }
+
+    @MainActor @Test func successfulSelectionRecordsRecencyAndFailureDoesNot() async throws {
+        let suite = "FuseBarTests.AudioRecencyStore.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let good = AudioOutput(id: "good-uid", name: "Good", selected: false)
+        let bad = AudioOutput(id: "bad-uid", name: "Bad", selected: false)
+        let store = StatusStore(defaults: defaults, startMonitoring: false,
+                                readAudioChoices: { [good, bad] },
+                                selectOutput: { $0.id == "good-uid" ? nil : "failed" })
+        defer { store.stop() }
+        store.selectAudioOutput(good)
+        for _ in 0..<400 where !store.audioBusy || !AudioOutputRecency.keys(in: defaults).contains(good.recencyKey) {
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        #expect(AudioOutputRecency.keys(in: defaults).contains(good.recencyKey))
+        store.selectAudioOutput(bad)
+        for _ in 0..<400 where store.audioBusy {
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        #expect(!AudioOutputRecency.keys(in: defaults).contains(bad.recencyKey))
+    }
+}

@@ -88,7 +88,7 @@ struct PopoverView: View {
             default: EmptyView()
             }
         }
-        .frame(width: 300)
+        .frame(width: 276)
         .onKeyPress(.leftArrow) {
             guard page != .wifi && page != .sound && page != .keepAwake else { return .ignored }
             SideSubmenu.shared.close(restoreParent: true); return .handled
@@ -221,7 +221,7 @@ struct PopoverView: View {
                 }.footerButtonChrome().padding(.horizontal, 14).padding(.vertical, 8)
             }
         }
-        .frame(width: 320)
+        .frame(width: 300)
         .background(.regularMaterial)
         .environment(\.locale, L10n.locale)
         .onAppear {
@@ -682,7 +682,7 @@ struct PopoverView: View {
                                     } else { Image(systemName: "app.dashed").font(.system(size: 22)).frame(width: 28, height: 28) }
                                 }.frame(width: 28, height: 28)
                                 Circle().fill(app.running ? Color.secondary : Color.clear).frame(width: 3.5, height: 3.5)
-                            }.frame(width: 42, height: 38)
+                            }.frame(width: 38, height: 38)
                                 .background(shelf.frontmostID == app.id ? Color.accentColor.opacity(0.16) : .clear, in: RoundedRectangle(cornerRadius: 7))
                                 .overlay(alignment: .topTrailing) {
                                     if index < 9, commandHeld {

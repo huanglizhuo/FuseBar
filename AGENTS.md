@@ -4,7 +4,7 @@ Use codebase-memory-mcp for code discovery. If this project has no graph, run in
 
 Read docs/PLAN.md before changing product scope. Keep data local, native system icons under user control, unknown states explicit, and positions in OrbView stable. No new runtime dependency without a concrete reason.
 
-Build: `zsh Scripts/build.sh`. Test: `zsh Scripts/test.sh`. Regenerate FuseBar.xcodeproj with `xcodegen generate` after adding sources or changing project.yml. Update docs/VALIDATION.md with observed results; don't label simulated screenshots as live hardware verification.
+Build: `zsh Scripts/build.sh`. Test: `zsh Scripts/test.sh`. Localization tests cover English and Simplified Chinese (`en` and `zh-Hans`) only; do not add catalog parity or runtime string tests for other bundled languages. Regenerate FuseBar.xcodeproj with `xcodegen generate` after adding sources or changing project.yml. Update docs/VALIDATION.md with observed results; don't label simulated screenshots as live hardware verification.
 
 ## Release flow
 

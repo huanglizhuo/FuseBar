@@ -31,12 +31,14 @@ final class StatusStore: NSObject, ObservableObject, CBCentralManagerDelegate, C
     @Published private(set) var audioSelectionID: String?
     @Published private(set) var audioConnectionStage: AudioConnectionStage?
     @Published private(set) var audioOutputs: [AudioOutput] = []
+    @Published private(set) var recentAudioOutputKeys: [String] = []
     @Published private(set) var audioBusy = false
     @Published private(set) var audioOutputsRefreshing = false
     private var audioOutputsRevision = 0
     let defaults: UserDefaults
     let keepAwake: KeepAwake
     private var awakeSubscription: AnyCancellable?
+    private var soundDeviceSubscription: AnyCancellable?
     private let worker = DispatchQueue(label: "com.fusebar.status", qos: .utility)
     private var audioRefreshPending = false
     private let audioWorker = DispatchQueue(label: "com.fusebar.audio", qos: .userInitiated)
@@ -68,6 +70,7 @@ final class StatusStore: NSObject, ObservableObject, CBCentralManagerDelegate, C
          readAudioChoices: @escaping @Sendable () -> [AudioOutput] = { StatusStore.currentAudioChoices() },
          selectOutput: (@Sendable (AudioOutput) -> String?)? = nil) {
         self.defaults = defaults
+        self.recentAudioOutputKeys = AudioOutputRecency.keys(in: defaults)
         keepAwake = KeepAwake(defaults: defaults)
         self.demo = demo
         self.readAudioChoices = readAudioChoices
@@ -84,6 +87,10 @@ final class StatusStore: NSObject, ObservableObject, CBCentralManagerDelegate, C
                                            lowBatteryIcon: defaults.bool(forKey: "lowBatteryIcon"))
         super.init()
         awakeSubscription = keepAwake.$status.sink { [weak self] in self?.snapshot.keepAwake = $0 }
+        soundDeviceSubscription = $snapshot.map(\.sound.deviceUID).removeDuplicates().sink { [weak self] uid in
+            guard let self, !self.demo, let uid, !uid.isEmpty else { return }
+            self.recordAudioRecency(key: AudioOutput.recencyKey(deviceUID: uid))
+        }
         if demo {
             snapshot = .normal
             audioOutputs = [AudioOutput(id: "built-in", name: snapshot.sound.deviceName, selected: true, transport: kAudioDeviceTransportTypeBuiltIn),
@@ -350,10 +357,16 @@ final class StatusStore: NSObject, ObservableObject, CBCentralManagerDelegate, C
             } else { error = AudioDevice.selectOutput(uid: output.id) }
             let outputs = readChoices()
             Task { @MainActor in
+                if error == nil { self?.recordAudioRecency(key: output.recencyKey) }
                 self?.audioOutputs = outputs
                 self?.finishAudioOperation(error: error)
             }
         }
+    }
+
+    private func recordAudioRecency(key: String) {
+        let next = AudioOutputRecency.recording(key, in: defaults)
+        if next != recentAudioOutputKeys { recentAudioOutputKeys = next }
     }
 
     private func finishAudioOperation(error: String?) {
