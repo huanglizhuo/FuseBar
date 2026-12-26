@@ -740,3 +740,4 @@ Added Applications launcher and Mission Control buttons to the status panel. Ver
 - 浏览器 UA 访问正式域名时，Cloudflare 在边缘注入 `static.cloudflareinsights.com` 统计脚本；仓库与 `pages.dev` 地址均无此脚本。未改动 Cloudflare 设置。
 - GitHub 仓库的描述、主页与 12 个 topics 已设置并回读确认。
 - 未验证：Safari、真机移动浏览器、Google 富媒体结果测试、社交平台分享预览、搜索引擎实际收录。
+- 后续决定：保留 Cloudflare 网站统计。中英文隐私页新增“关于本网站”一节，上报字段依据 Cloudflare Web Analytics 官方文档；首页常见问题写明“无统计埋点”指应用。
