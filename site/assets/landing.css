@@ -90,6 +90,10 @@ picture {
   padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
