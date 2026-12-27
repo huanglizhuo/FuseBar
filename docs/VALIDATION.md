@@ -749,3 +749,12 @@ Added Applications launcher and Mission Control buttons to the status panel. Ver
 - 直链 ZIP 返回 200，大小 3,222,701 字节，与 GitHub 附件一致。Caffeine 与 Bartender 的说法于当日对照官网；Caffeine 官网未标价格，页面据此写明。卸载步骤只对照了代码与本机容器目录，没有实际执行。
 - `_headers` 仅用本地 `wrangler pages dev` 模拟；`--indexnow` 仅在替换网络请求后运行，未向 IndexNow 提交。
 - 未验证：线上响应头与 `pages.dev` 的 noindex、IndexNow 接受密钥、Google 富媒体结果测试、Safari 与真机移动浏览器、搜索引擎与 AI 实际引用。
+
+### 2026-12-27 落地页第二轮上线验证
+
+- `6bcc5b2` 已推送 `main`，并用 `npx wrangler pages deploy site --project-name fusebar --branch main` 部署到正式域名。
+- 逐一请求 37 个文件，均返回 200，其中 35 个与仓库逐字节一致。中英文隐私页的差异来自 Cloudflare 边缘的邮箱保护：邮箱链接被改写并注入解码脚本；`pages.dev` 上的英文隐私页与仓库一致。未改动 Cloudflare 设置。
+- 响应头：`.md` 为 `text/markdown; charset=utf-8` 且带 `noindex`；`fusebar.pages.dev` 与本次部署的预览域名带 `noindex`；正式域名的 HTML 不带。
+- `/nope` 返回 404。已删除的 `/assets/tokens.css` 在 `pages.dev` 返回 404，在正式域名仍由边缘缓存返回 200；页面已不引用它。
+- 应用内浏览器打开正式域名 `/zh/`：无横向溢出、无损坏图片、控制台无错误，JSON-LD 可解析。首页的 ZIP 直链返回 200。
+- 未执行：IndexNow 提交。未验证：Google 富媒体结果测试、Safari 与真机移动浏览器、搜索引擎与 AI 实际引用。
