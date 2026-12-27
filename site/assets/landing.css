@@ -1,5 +1,93 @@
 /* Hallmark · macrostructure: Workbench · genre: modern-minimal · tone: utilitarian · anchor hue: cool cobalt (256) · theme: Cobalt · enrichment: real product captures (no Tier art) · nav: N1b (2-link inline + utility actions, no dropdowns) · footer: Ft2 · knobs: H2 ratio=5/7 right=proof divider=negative-space; F3 columns=3 rule-density=every-row numbers=tabular; C4 reveal=after-fold anchored=viewport-bottom shadow=hairline; Ft2 order=wordmark/links/credit separator=middot density=dense · audience=Mac developers and keyboard users · use=download from GitHub Releases · Hallmark pre-emit critique: P5 H5 E5 S5 R5 V5 · contrast: pass (40–41) · slop: pass (42–45) · honest: pass (46) · chrome: pass (47) · tokens: pass (48) · responsive: pass (49) · icons: pass (30) · mobile: pass (34, 49, 50–57) */
-@import url("tokens.css");
+
+:root {
+  color-scheme: light;
+  --color-paper: oklch(98.5% 0.004 250);
+  --color-paper-2: oklch(96.2% 0.006 252);
+  --color-ink: oklch(23% 0.02 258);
+  --color-body: oklch(31% 0.016 257);
+  --color-muted: oklch(42% 0.013 257);
+  --color-rule: oklch(89% 0.007 252);
+  --color-rule-strong: oklch(60% 0.012 256);
+  --color-accent: oklch(50% 0.19 256);
+  --color-accent-hover: oklch(44% 0.19 256);
+  --color-accent-link: oklch(47% 0.19 256);
+  --color-accent-ink: oklch(98.5% 0.004 250);
+  --color-focus: oklch(47% 0.19 256);
+
+  --color-graphite: oklch(22% 0.016 260);
+  --color-graphite-2: oklch(27% 0.016 260);
+  --color-graphite-rule: oklch(36% 0.015 260);
+  --color-ink-on-dark: oklch(94% 0.006 255);
+  --color-muted-on-dark: oklch(76% 0.012 256);
+  --color-accent-on-dark: oklch(75% 0.14 256);
+  --color-accent-border-dark: oklch(68% 0.15 256);
+
+  --color-shadow-whisper: 0 1px 2px oklch(24% 0.02 258 / 0.06);
+
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-display: clamp(2.25rem, 2.6vw + 1.5rem, 3.5rem);
+  --text-title: clamp(1.625rem, 2.4vw + 0.75rem, 2.25rem);
+  --text-lg: 1.25rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 8rem;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-panel: 14px;
+
+  --rule-thin: 1px solid var(--color-rule);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+
+  --measure: 62ch;
+  --container: 74rem;
+  --hit-min: 44px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-paper: oklch(16.5% 0.01 258);
+    --color-paper-2: oklch(20% 0.012 258);
+    --color-ink: oklch(94% 0.006 255);
+    --color-body: oklch(85% 0.01 256);
+    --color-muted: oklch(73% 0.012 256);
+    --color-rule: oklch(29% 0.012 258);
+    --color-rule-strong: oklch(60% 0.012 256);
+    --color-accent: oklch(50% 0.19 256);
+    --color-accent-hover: oklch(45% 0.19 256);
+    --color-accent-link: oklch(75% 0.13 256);
+    --color-accent-ink: oklch(98.5% 0.004 250);
+    --color-focus: oklch(75% 0.13 256);
+  }
+}
 
 *,
 *::before,
@@ -294,7 +382,7 @@ section[id] {
 .hero__title {
   font-size: var(--text-display);
   letter-spacing: -0.04em;
-  max-width: 12ch;
+  max-width: 14ch;
   text-wrap: balance;
 }
 
@@ -304,17 +392,17 @@ html[lang="zh-Hans"] h2 {
 }
 
 html[lang="zh-Hans"] .hero__title {
-  font-size: clamp(2.125rem, 3.8vw + 1rem, 3.75rem);
+  font-size: clamp(2rem, 2.4vw + 1.5rem, 3.25rem);
   max-width: 10em;
   letter-spacing: -0.02em;
   text-wrap: wrap;
   word-break: keep-all;
 }
 
-.hero__kicker {
-  margin-bottom: var(--space-sm);
+.hero__tagline {
+  margin-top: var(--space-md);
   color: var(--color-accent-link);
-  font-size: var(--text-sm);
+  font-size: var(--text-lg);
   font-weight: 600;
 }
 
@@ -328,7 +416,7 @@ html[lang="zh-Hans"] .hero__title {
 }
 
 .hero__lede {
-  margin-top: var(--space-lg);
+  margin-top: var(--space-sm);
   color: var(--color-body);
   font-size: var(--text-lg);
   line-height: 1.55;
@@ -543,23 +631,46 @@ figure figcaption {
   overflow-x: auto;
 }
 
-.doc table {
+.doc__table table {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
   font-size: var(--text-sm);
 }
 
-.doc th,
-.doc td {
+.doc__table th,
+.doc__table td {
   padding: var(--space-sm) var(--space-xs);
   border-bottom: var(--rule-thin);
   text-align: left;
   vertical-align: top;
 }
 
-.doc th {
+.doc__table th {
   color: var(--color-ink);
+}
+
+/* Home tables: two-column facts, and a comparison that scrolls inside itself on phones */
+.facts th:first-child {
+  width: 34%;
+}
+
+.details .doc__table {
+  margin-top: 0;
+}
+
+.compare table {
+  min-width: 34rem;
+}
+
+.compare th:first-child {
+  width: 6rem;
+}
+
+.table-note {
+  margin-top: var(--space-md);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
 }
 
 /* Spec sheet — F3 */
@@ -855,6 +966,13 @@ figure figcaption {
   .sticky-cta__note {
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+}
+
+/* At 320px the brand and the two nav buttons only fit without the globe. */
+@media (max-width: 22rem) {
+  .globe-icon {
+    display: none;
   }
 }
 

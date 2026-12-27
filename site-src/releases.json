@@ -1,5 +1,5 @@
 [
-  {"version": "1.6.3", "date": "2026-12-26",
+  {"version": "1.6.3", "date": "2026-12-26", "zip_bytes": 3222701,
    "en": ["The Sound menu lists recently used outputs first, current output on top; row positions stay fixed while the menu is open.", "Narrower main panel and side menus."],
    "zh": ["声音菜单按最近使用排列输出设备，当前输出置顶；菜单打开期间行位置不变。", "主面板和侧边菜单收窄。"]},
   {"version": "1.6.2", "date": "2026-12-24",

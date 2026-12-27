@@ -6,10 +6,12 @@
   <title>{{title}}</title>
   <meta name="description" content="{{description}}">
   <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="{{url}}">
   <link rel="alternate" hreflang="en" href="{{url_en}}">
   <link rel="alternate" hreflang="zh-Hans" href="{{url_zh}}">
   <link rel="alternate" hreflang="x-default" href="{{url_en}}">
+  <link rel="alternate" type="text/markdown" href="{{md_path}}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FuseBar">
   <meta property="og:locale" content="[[en_US||zh_CN]]">
@@ -24,7 +26,7 @@
   <meta name="twitter:title" content="{{title}}">
   <meta name="twitter:description" content="{{description}}">
   <meta name="twitter:image" content="{{og_image}}">
-  <link rel="icon" type="image/png" href="/assets/img/icon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/icon-48.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/landing.css">
 {{jsonld}}</head>
@@ -32,7 +34,7 @@
   <header class="nav">
     <div class="container nav__inner">
       <a class="brand" href="{{brand_href}}" aria-label="FuseBar">
-        <img src="/assets/img/icon.png" alt="" width="24" height="24">
+        <img src="/assets/img/icon-48.png" alt="" width="24" height="24">
         <span>FuseBar</span>
       </a>
       <nav class="nav__right" aria-label="[[Page navigation||页面导航]]">
@@ -46,7 +48,7 @@
           </svg>
           <span>[[English||中文]]</span>
         </a>
-        <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/latest">[[Download||下载]]</a>
+        <a class="btn btn-primary" href="{{download_url}}">[[Download||下载]]</a>
       </nav>
     </div>
   </header>
@@ -58,9 +60,9 @@
       <span class="footer__sep" aria-hidden="true">·</span>
       <span>[[Free · macOS 14+||免费 · macOS 14+]]</span>
       <span class="footer__sep" aria-hidden="true">·</span>
-      <span>[[By||作者]] <a href="https://github.com/huanglizhuo">huanglizhuo</a></span>
+      <span>[[By||作者]] <a href="https://github.com/huanglizhuo">Huang Lizhuo</a></span>
       <span class="footer__sep" aria-hidden="true">·</span>
-      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar/releases/latest">[[Download||下载]]</a>
+      <a class="foot-link" href="{{download_url}}">[[Download||下载]]</a>
       <span class="footer__sep" aria-hidden="true">·</span>
       <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar">GitHub</a>
       <span class="footer__sep" aria-hidden="true">·</span>

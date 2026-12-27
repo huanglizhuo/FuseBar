@@ -741,3 +741,11 @@ Added Applications launcher and Mission Control buttons to the status panel. Ver
 - GitHub 仓库的描述、主页与 12 个 topics 已设置并回读确认。
 - 未验证：Safari、真机移动浏览器、Google 富媒体结果测试、社交平台分享预览、搜索引擎实际收录。
 - 后续决定：保留 Cloudflare 网站统计。中英文隐私页新增“关于本网站”一节，上报字段依据 Cloudflare Web Analytics 官方文档；首页常见问题写明“无统计埋点”指应用。
+
+### 2026-12-27 落地页 SEO / AEO / GEO 第二轮（本地验证，未部署）
+
+- 改动：首页新 H1、信息表、三类工具对比表和 13 条带锚点的常见问题；JSON-LD 改为 `@graph`；每页生成 `index.md`；新增 `_headers`、`favicon.ico`、IndexNow 密钥文件和 `--indexnow` 命令；下载按钮直连当前版本 ZIP；`tokens.css` 并入 `landing.css`。`updated:` 表示内容修改日期，`checked:` 表示事实核对日期，两者分开维护。
+- `python3 Scripts/build-site.py --check` 通过（19 个文件）。本地静态服务器 + 应用内浏览器：8 个页面在 1280/768/375/320 px 共 32 种组合无横向溢出，页内锚点有效、无重复 id、JSON-LD 可解析、每页一个 H1；1280 px 下引用的同源资源均返回成功；首页控制台无错误。截图查看了中文首页（浅色及深色 1280）、英文首页（深色 375）和中文对比页（深色 1280）。
+- 直链 ZIP 返回 200，大小 3,222,701 字节，与 GitHub 附件一致。Caffeine 与 Bartender 的说法于当日对照官网；Caffeine 官网未标价格，页面据此写明。卸载步骤只对照了代码与本机容器目录，没有实际执行。
+- `_headers` 仅用本地 `wrangler pages dev` 模拟；`--indexnow` 仅在替换网络请求后运行，未向 IndexNow 提交。
+- 未验证：线上响应头与 `pages.dev` 的 noindex、IndexNow 接受密钥、Google 富媒体结果测试、Safari 与真机移动浏览器、搜索引擎与 AI 实际引用。

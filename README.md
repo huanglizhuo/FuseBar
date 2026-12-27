@@ -8,7 +8,7 @@
 
 **More room for code. Your Mac essentials in one menu bar.**
 
-FuseBar puts system status, running apps, input sources, and project shortcuts into one compact menu bar panel. Hide the Dock to give your editor more room, and use FuseBar to get back to everything else: type to open an app, switch the sound output, connect a Bluetooth device, keep your Mac awake like `caffeinate`, or open a System Settings pane.
+FuseBar is a free, native macOS menu bar app that puts system status, app switching, sound, Bluetooth, input sources and Keep Awake into one menu bar ring. Hide the Dock to give your editor more room, and use FuseBar to get back to everything else: type to open an app, switch the sound output, connect a Bluetooth device, keep your Mac awake like `caffeinate`, or open a System Settings pane.
 
 Free and native for macOS 14 or later. No account, ads, subscription, or analytics.
 
