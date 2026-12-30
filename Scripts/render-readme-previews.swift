@@ -83,6 +83,11 @@ struct ReadmePreviews {
             NSApp.activate(ignoringOtherApps: true)
             window.orderFrontRegardless()
             window.makeKey()
+            // Activation is asynchronous; capturing early paints sliders and switches gray.
+            let activation = Date().addingTimeInterval(3)
+            while !(NSApp.isActive && window.isKeyWindow) && Date() < activation {
+                RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+            }
             window.makeFirstResponder(nil)
             RunLoop.main.run(until: Date().addingTimeInterval(0.25))
             hosting.layoutSubtreeIfNeeded()
@@ -110,12 +115,11 @@ struct ReadmePreviews {
             ("status", .status, false), ("guide", .guide, false),
             ("battery", .battery, true), ("wifi", .wifi, true), ("bluetooth", .bluetooth, true),
             ("sound", .sound, true), ("input-sources", .inputSources, true), ("keep-awake", .keepAwake, true),
-            ("coding", .status, false)
+            ("coding", .status, false), ("status-dark", .status, false), ("coding-dark", .status, false)
         ]
         if L10n.language == "en" {
-            pages += [("status-dark", .status, false), ("battery-dark", .battery, true), ("wifi-dark", .wifi, true),
-                      ("sound-dark", .sound, true), ("bluetooth-dark", .bluetooth, true),
-                      ("keep-awake-dark", .keepAwake, true), ("coding-dark", .status, false)]
+            pages += [("battery-dark", .battery, true), ("wifi-dark", .wifi, true), ("sound-dark", .sound, true),
+                      ("bluetooth-dark", .bluetooth, true), ("keep-awake-dark", .keepAwake, true)]
         }
         for (name, page, sub) in pages {
             let dark = name.hasSuffix("-dark")
@@ -127,12 +131,13 @@ struct ReadmePreviews {
         }
         defaults.set(false, forKey: "codingLayout")
 
-        if L10n.language == "en" {
-            for (name, query) in [("search", "studio"), ("search-empty", "zz-no-match")] {
-                let content = card(PopoverView(store: store, preview: true, initialQuery: query,
-                                               onQuickAction: { _ in }, onOpenApplication: { _ in }, shelf: shelf))
-                try render(content, to: "\(name)-en.png")
-            }
+        // "studio" matches the sample device names, which are the same in every language.
+        var searches = [("search", "studio", false), ("search-dark", "studio", true)]
+        if L10n.language == "en" { searches.append(("search-empty", "zz-no-match", false)) }
+        for (name, query, dark) in searches {
+            let content = card(PopoverView(store: store, preview: true, initialQuery: query,
+                                           onQuickAction: { _ in }, onOpenApplication: { _ in }, shelf: shelf))
+            try render(content, dark: dark, to: "\(name)-\(L10n.language).png")
         }
 
         var settingsShots: [(String, SettingsTab, Bool)] = [("settings", .general, false), ("projects", .projects, false)]
@@ -145,28 +150,32 @@ struct ReadmePreviews {
                        fixedSize: NSSize(width: 556, height: 726), dark: dark, to: "\(name)-\(L10n.language).png")
         }
 
-        if L10n.language == "en" {
-            let sideWindow = PreviewWindow(contentRect: NSRect(x: 100, y: 120, width: 600, height: 480), styleMask: .borderless, backing: .buffered, defer: false)
-            sideWindow.ignoresMouseEvents = true
-            let sidePages: [(String, PopoverView.Page)] = [
-                ("battery", .battery), ("wifi", .wifi), ("sound", .sound),
-                ("bluetooth", .bluetooth), ("input-sources", .inputSources), ("keep-awake", .keepAwake)
-            ]
-            for (name, page) in sidePages {
-                // Composed offscreen layout preview, not evidence of live popover placement.
-                let composition = HStack(alignment: .top, spacing: 14) {
-                    card(PopoverView(store: store, preview: true, onQuickAction: { _ in }, onOpenApplication: { _ in }, shelf: shelf))
-                    card(PopoverView(store: store, initialPage: page, preview: true, isSubmenu: true, shelf: shelf))
-                }.padding(8).background(Color.clear)
-                let size = NSHostingView(rootView: composition.environment(\.colorScheme, .light)).fittingSize
-                guard let data = capture(in: sideWindow, composition, size: size, dark: false) else {
-                    throw NSError(domain: "FuseBarPreview", code: 3)
-                }
-                try data.write(to: output.appendingPathComponent("side-\(name)-en.png"))
-                print("side-\(name)-en.png: \(Int(size.width))x\(Int(size.height))")
-            }
-            sideWindow.orderOut(nil)
+        let sideWindow = PreviewWindow(contentRect: NSRect(x: 100, y: 120, width: 600, height: 480), styleMask: .borderless, backing: .buffered, defer: false)
+        sideWindow.ignoresMouseEvents = true
+        // The website uses Wi-Fi in every language, and Sound and Keep Awake in English and Chinese.
+        var sidePages: [(String, PopoverView.Page, Bool)] = [("wifi", .wifi, false), ("wifi", .wifi, true)]
+        if L10n.language == "en" || L10n.language == "zh-Hans" {
+            sidePages += [("sound", .sound, false), ("sound", .sound, true),
+                          ("keep-awake", .keepAwake, false), ("keep-awake", .keepAwake, true)]
         }
+        if L10n.language == "en" {
+            sidePages += [("battery", .battery, false), ("bluetooth", .bluetooth, false), ("input-sources", .inputSources, false)]
+        }
+        for (name, page, dark) in sidePages {
+            // Composed offscreen layout preview, not evidence of live popover placement.
+            let composition = HStack(alignment: .top, spacing: 14) {
+                card(PopoverView(store: store, preview: true, onQuickAction: { _ in }, onOpenApplication: { _ in }, shelf: shelf))
+                card(PopoverView(store: store, initialPage: page, preview: true, isSubmenu: true, shelf: shelf))
+            }.padding(8).background(Color.clear)
+            let size = NSHostingView(rootView: composition.environment(\.colorScheme, dark ? .dark : .light)).fittingSize
+            let file = "side-\(name)\(dark ? "-dark" : "")-\(L10n.language).png"
+            guard let data = capture(in: sideWindow, composition, size: size, dark: dark) else {
+                throw NSError(domain: "FuseBarPreview", code: 3)
+            }
+            try data.write(to: output.appendingPathComponent(file))
+            print("\(file): \(Int(size.width))x\(Int(size.height))")
+        }
+        sideWindow.orderOut(nil)
         store.stop()
     }
 }

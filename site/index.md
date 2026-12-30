@@ -1,6 +1,6 @@
 Canonical: https://fusebar.clothpath.com/
 
-Updated: 2026-12-27
+Updated: 2026-12-30
 
 # FuseBar, a free Mac menu bar app
 
@@ -34,6 +34,8 @@ Sound, Wi-Fi, Bluetooth, Battery, Input Source, and Keep Awake open beside the p
 - Wi-Fi — Join personal networks; network-name permission is optional.
 - Keep Awake — Like caffeinate: indefinitely, 1 or 5 hours, or until a set time, and it stops if the Mac runs hot. Closing the lid still sleeps the Mac.
 
+[How to switch audio output on a Mac](https://fusebar.clothpath.com/switch-audio-output-mac/) [How to keep a Mac awake](https://fusebar.clothpath.com/keep-mac-awake/)
+
 ![FuseBar main panel beside the Wi-Fi side menu (sample data)](https://fusebar.clothpath.com/assets/img/side-wifi.webp)
 
 A side menu opens beside its parent row, flipping to the other side near a screen edge.
@@ -47,6 +49,8 @@ Type a name and press Return. One search box opens installed apps by name, initi
 - → ← — Open a status side menu, or step back out of it.
 - ⌘1–9 — Switch the first nine running apps while the menu stays open.
 
+[How to open Mac apps by typing](https://fusebar.clothpath.com/open-mac-apps-by-typing/)
+
 ![Searching in FuseBar lists sound outputs and a Bluetooth device, each labelled with its action (sample data)](https://fusebar.clothpath.com/assets/img/search.webp)
 
 Sound and Bluetooth results state what Return will do before you press it.
@@ -58,6 +62,8 @@ Coding layout trades status rows for compact icons and your current project's sh
 - Apps — Up to twelve running apps, most recent first; right-click to quit.
 - Projects — Open in Finder, VS Code, Cursor, Zed, Xcode, or Terminal.
 - Low battery — Below 20% on battery, the icon becomes red percentage digits with an exclamation mark; switchable in Settings.
+
+[How to switch apps without the Dock](https://fusebar.clothpath.com/switch-apps-without-dock/)
 
 ![FuseBar coding layout with running apps, compact status icons, and project shortcuts (sample data)](https://fusebar.clothpath.com/assets/img/coding.webp)
 
@@ -139,6 +145,22 @@ They are different kinds of tool. FuseBar does not replace a menu bar manager.
 Sources: Bartender details are from our [FuseBar vs Bartender comparison](https://fusebar.clothpath.com/fusebar-vs-bartender/), which links its official site; Caffeine details are from [caffeine-app.net](https://www.caffeine-app.net/). Checked 2026-12-27
 
 ## Questions about FuseBar
+
+### How do I stop my Mac from going to sleep?
+
+Run a keep-awake session, which holds the screen on and the Mac awake until you stop it or the time runs out. In FuseBar, open Keep Awake and choose indefinitely, 1 or 5 hours, or a set time; closing the lid still sleeps the Mac. [Ways to keep a Mac awake](https://fusebar.clothpath.com/keep-mac-awake/)
+
+### How can I switch the sound output on a Mac quickly?
+
+Pick the output from a menu bar control, or type its name into a search box. FuseBar lists recently used outputs first, including disconnected Bluetooth headphones, and connects and switches in one step. [How to switch audio output on a Mac](https://fusebar.clothpath.com/switch-audio-output-mac/)
+
+### How do I open apps on a Mac without the Dock?
+
+Turn on Dock auto-hide and open apps by typing their names. FuseBar's search box finds installed apps by name, initials or pinyin, and its panel lists up to 12 running apps. [How to switch apps without the Dock](https://fusebar.clothpath.com/switch-apps-without-dock/)
+
+### How do I hide duplicate system icons in the Mac menu bar?
+
+Turn them off yourself in System Settings → Menu Bar, or Control Center on older macOS. FuseBar shows that status in its ring and panel but never changes the setting for you. [If you want to manage other apps' icons](https://fusebar.clothpath.com/fusebar-vs-bartender/)
 
 ### Is FuseBar free?
 

@@ -1,67 +1,211 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://fusebar.clothpath.com/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fusebar.clothpath.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fusebar.clothpath.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://fusebar.clothpath.com/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/"/>
     <image:image><image:loc>https://fusebar.clothpath.com/assets/img/home-panel.webp</image:loc></image:image>
     <image:image><image:loc>https://fusebar.clothpath.com/assets/img/side-wifi.webp</image:loc></image:image>
     <image:image><image:loc>https://fusebar.clothpath.com/assets/img/search.webp</image:loc></image:image>
     <image:image><image:loc>https://fusebar.clothpath.com/assets/img/coding.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://fusebar.clothpath.com/assets/img/intro-poster.webp</video:thumbnail_loc>
+      <video:title>FuseBar in 20 seconds</video:title>
+      <video:description>A silent animation: a packed menu bar and a large Dock, four status icons merging into one ring, the panel opening, typing a device name to connect AirPods, one shortcut opening an app, the Dock hiding to give code more room, and the ring becoming the app icon. It was rendered from an earlier version (1.3.2) with sample data; it is not a recording of a real Mac.</video:description>
+      <video:content_loc>https://fusebar.clothpath.com/assets/fusebar-intro.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-12-27T01:43:59+08:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://fusebar.clothpath.com/zh/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fusebar.clothpath.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fusebar.clothpath.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://fusebar.clothpath.com/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/"/>
-    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/home-panel.webp</image:loc></image:image>
-    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/side-wifi.webp</image:loc></image:image>
-    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/search.webp</image:loc></image:image>
-    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/coding.webp</image:loc></image:image>
+    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/home-panel-zh.webp</image:loc></image:image>
+    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/side-wifi-zh.webp</image:loc></image:image>
+    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/search-zh.webp</image:loc></image:image>
+    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/coding-zh.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://fusebar.clothpath.com/assets/img/intro-poster.webp</video:thumbnail_loc>
+      <video:title>20 秒看懂 FuseBar</video:title>
+      <video:description>无声动画：拥挤的菜单栏和占地方的 Dock，四个状态图标合成一个圆环，面板打开，输入设备名连接 AirPods，用一个快捷键打开应用，Dock 收起后代码区域变大，最后圆环变成应用图标。动画由较早版本（1.3.2）配合示例数据渲染，不是真机录屏。</video:description>
+      <video:content_loc>https://fusebar.clothpath.com/assets/fusebar-intro.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-12-27T01:43:59+08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://fusebar.clothpath.com/ja/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fusebar.clothpath.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fusebar.clothpath.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://fusebar.clothpath.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/"/>
+    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/home-panel-ja.webp</image:loc></image:image>
+    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/side-wifi-ja.webp</image:loc></image:image>
+    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/search-ja.webp</image:loc></image:image>
+    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/coding-ja.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://fusebar.clothpath.com/assets/img/intro-poster.webp</video:thumbnail_loc>
+      <video:title>20 秒でわかる FuseBar</video:title>
+      <video:description>音声のないアニメーションです。混み合ったメニューバーと大きな Dock、4つの状態アイコンがひとつのリングにまとまる様子、パネルが開き、デバイス名を入力して AirPods を接続し、ショートカットひとつでアプリを開き、Dock が隠れてコードの領域が広がり、最後にリングがアプリアイコンになります。以前のバージョン（1.3.2）からサンプルデータを使ってレンダリングしたもので、実際の Mac を録画したものではありません。</video:description>
+      <video:content_loc>https://fusebar.clothpath.com/assets/fusebar-intro.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-12-27T01:43:59+08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://fusebar.clothpath.com/fr/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fusebar.clothpath.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fusebar.clothpath.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://fusebar.clothpath.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/"/>
+    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/home-panel-fr.webp</image:loc></image:image>
+    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/side-wifi-fr.webp</image:loc></image:image>
+    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/search-fr.webp</image:loc></image:image>
+    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/coding-fr.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://fusebar.clothpath.com/assets/img/intro-poster.webp</video:thumbnail_loc>
+      <video:title>FuseBar en 20 secondes</video:title>
+      <video:description>Une animation sans son : une barre des menus encombrée et un grand Dock, quatre icônes d’état qui fusionnent en un anneau, le panneau qui s’ouvre, le nom d’un appareil saisi pour connecter des AirPods, un raccourci qui ouvre une app, le Dock qui se masque pour laisser plus de place au code, puis l’anneau qui devient l’icône de l’app. Elle a été générée à partir d’une version antérieure (1.3.2) avec des données d’exemple ; ce n’est pas l’enregistrement d’un vrai Mac.</video:description>
+      <video:content_loc>https://fusebar.clothpath.com/assets/fusebar-intro.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-12-27T01:43:59+08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://fusebar.clothpath.com/es/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fusebar.clothpath.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fusebar.clothpath.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://fusebar.clothpath.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/"/>
+    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/home-panel-es.webp</image:loc></image:image>
+    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/side-wifi-es.webp</image:loc></image:image>
+    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/search-es.webp</image:loc></image:image>
+    <image:image><image:loc>https://fusebar.clothpath.com/assets/img/coding-es.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://fusebar.clothpath.com/assets/img/intro-poster.webp</video:thumbnail_loc>
+      <video:title>FuseBar en 20 segundos</video:title>
+      <video:description>Una animación sin sonido: una barra de menús repleta y un Dock grande, cuatro iconos de estado que se funden en un anillo, el panel que se abre, el nombre de un dispositivo escrito para conectar unos AirPods, un atajo que abre una app, el Dock que se oculta para dejar más espacio al código y el anillo que se convierte en el icono de la app. Se generó a partir de una versión anterior (1.3.2) con datos de ejemplo; no es la grabación de un Mac real.</video:description>
+      <video:content_loc>https://fusebar.clothpath.com/assets/fusebar-intro.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-12-27T01:43:59+08:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://fusebar.clothpath.com/privacy/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/privacy/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/privacy/"/>
   </url>
   <url>
     <loc>https://fusebar.clothpath.com/zh/privacy/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/privacy/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/privacy/"/>
   </url>
   <url>
     <loc>https://fusebar.clothpath.com/changelog/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/changelog/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/changelog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/changelog/"/>
   </url>
   <url>
     <loc>https://fusebar.clothpath.com/zh/changelog/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/changelog/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/changelog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/changelog/"/>
   </url>
   <url>
     <loc>https://fusebar.clothpath.com/fusebar-vs-bartender/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/fusebar-vs-bartender/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/fusebar-vs-bartender/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/fusebar-vs-bartender/"/>
   </url>
   <url>
     <loc>https://fusebar.clothpath.com/zh/fusebar-vs-bartender/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/fusebar-vs-bartender/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/fusebar-vs-bartender/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/fusebar-vs-bartender/"/>
+  </url>
+  <url>
+    <loc>https://fusebar.clothpath.com/keep-mac-awake/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/keep-mac-awake/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/keep-mac-awake/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/keep-mac-awake/"/>
+  </url>
+  <url>
+    <loc>https://fusebar.clothpath.com/zh/keep-mac-awake/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/keep-mac-awake/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/keep-mac-awake/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/keep-mac-awake/"/>
+  </url>
+  <url>
+    <loc>https://fusebar.clothpath.com/switch-audio-output-mac/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/switch-audio-output-mac/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/switch-audio-output-mac/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/switch-audio-output-mac/"/>
+  </url>
+  <url>
+    <loc>https://fusebar.clothpath.com/zh/switch-audio-output-mac/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/switch-audio-output-mac/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/switch-audio-output-mac/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/switch-audio-output-mac/"/>
+  </url>
+  <url>
+    <loc>https://fusebar.clothpath.com/switch-apps-without-dock/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/switch-apps-without-dock/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/switch-apps-without-dock/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/switch-apps-without-dock/"/>
+  </url>
+  <url>
+    <loc>https://fusebar.clothpath.com/zh/switch-apps-without-dock/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/switch-apps-without-dock/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/switch-apps-without-dock/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/switch-apps-without-dock/"/>
+  </url>
+  <url>
+    <loc>https://fusebar.clothpath.com/open-mac-apps-by-typing/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/open-mac-apps-by-typing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/open-mac-apps-by-typing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/open-mac-apps-by-typing/"/>
+  </url>
+  <url>
+    <loc>https://fusebar.clothpath.com/zh/open-mac-apps-by-typing/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/open-mac-apps-by-typing/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/open-mac-apps-by-typing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/open-mac-apps-by-typing/"/>
   </url>
 </urlset>

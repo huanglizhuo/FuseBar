@@ -6,29 +6,26 @@
   <title>{{title}}</title>
   <meta name="description" content="{{description}}">
   <meta name="color-scheme" content="light dark">
-  <meta name="robots" content="max-image-preview:large">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="{{url}}">
-  <link rel="alternate" hreflang="en" href="{{url_en}}">
-  <link rel="alternate" hreflang="zh-Hans" href="{{url_zh}}">
-  <link rel="alternate" hreflang="x-default" href="{{url_en}}">
-  <link rel="alternate" type="text/markdown" href="{{md_path}}">
-  <meta property="og:type" content="website">
+{{alternates}}  <link rel="alternate" type="text/markdown" href="{{md_path}}">
   <meta property="og:site_name" content="FuseBar">
-  <meta property="og:locale" content="[[en_US||zh_CN]]">
-  <meta property="og:title" content="{{title}}">
+{{og_meta}}  <meta property="og:title" content="{{title}}">
   <meta property="og:description" content="{{description}}">
   <meta property="og:url" content="{{url}}">
   <meta property="og:image" content="{{og_image}}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="[[FuseBar, a free Mac menu bar app, with its panel shown with sample data||FuseBar，免费 Mac 菜单栏工具，配示例数据的面板图]]">
+  <meta property="og:image:alt" content="{{og_alt}}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{title}}">
   <meta name="twitter:description" content="{{description}}">
   <meta name="twitter:image" content="{{og_image}}">
+  <meta name="twitter:image:alt" content="{{og_alt}}">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/icon-48.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/landing.css">
+  <link rel="alternate" type="application/atom+xml" title="[[FuseBar releases||FuseBar 版本更新]]" href="{{feed}}">
+  <!-- css -->
 {{jsonld}}</head>
 <body>
   <header class="nav">
@@ -37,19 +34,15 @@
         <img src="/assets/img/icon-48.png" alt="" width="24" height="24">
         <span>FuseBar</span>
       </a>
-      <nav class="nav__right" aria-label="[[Page navigation||页面导航]]">
-        <a class="nav-link nav__link-hide" href="{{section}}#tour">[[Features||功能]]</a>
-        <a class="nav-link nav__link-hide" href="{{section}}#details">[[Details||细节]]</a>
-        <a class="lang-btn" id="lang-btn" href="{{alt_path}}" hreflang="[[zh-Hans||en]]" data-lang="[[zh||en]]" title="[[切换到中文||Switch to English]]" aria-label="[[English — 切换到中文||中文 — Switch to English]]">
-          <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"></circle>
-            <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
-            <path d="M3 12h18"></path>
-          </svg>
-          <span>[[English||中文]]</span>
-        </a>
-        <a class="btn btn-primary" href="{{download_url}}">[[Download||下载]]</a>
+      <nav class="nav__links" aria-label="[[Page navigation||页面导航]]">
+        <a class="nav-link" href="{{section}}#tour">[[Features||功能]]</a>
+        <a class="nav-link" href="{{section}}#details">[[Details||细节]]</a>
+        <a class="nav-link" href="{{section}}#faq">[[FAQ||常见问题]]</a>
       </nav>
+      <div class="nav__right">
+        {{lang_switch}}
+        <a class="btn btn-primary" href="{{download_url}}">[[Download||下载]]</a>
+      </div>
     </div>
   </header>
 
@@ -68,12 +61,20 @@
       <span class="footer__sep" aria-hidden="true">·</span>
       <a class="foot-link" href="{{base}}/changelog/">[[Changelog||更新日志]]</a>
       <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="{{base}}/keep-mac-awake/">[[Keep a Mac awake||让 Mac 保持唤醒]]</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="{{base}}/switch-audio-output-mac/">[[Switch audio output||切换声音输出]]</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="{{base}}/switch-apps-without-dock/">[[Apps without the Dock||不用 Dock 切换应用]]</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="{{base}}/open-mac-apps-by-typing/">[[Open apps by typing||打字打开应用]]</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
       <a class="foot-link" href="{{base}}/fusebar-vs-bartender/">[[FuseBar vs Bartender||对比 Bartender]]</a>
       <span class="footer__sep" aria-hidden="true">·</span>
       <a class="foot-link" href="{{base}}/privacy/">[[Privacy policy||隐私政策]]</a>
     </div>
   </footer>
 {{sticky}}
-  <script src="/assets/landing.js" defer></script>
+  <script src="{{script}}" defer></script>
 </body>
 </html>

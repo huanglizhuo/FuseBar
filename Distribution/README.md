@@ -48,20 +48,31 @@ Pushing a matching tag any other way also triggers the Action, as long as the dr
 
 The Action waits briefly for the draft to be visible, downloads the signed asset, and verifies the Developer ID Team, bundle ID, version, universal architectures, signature and stapled notarization ticket. Only after all checks pass does it attach SHA256SUMS.txt and publish the release.
 
-After the release is published, update the website: add the new entry at the top of `site-src/releases.json` (version, date, English and Chinese notes), then rebuild, check and deploy. The first entry sets the version, date and download link shown on the site. It also needs `zip_bytes`, the byte size of the released ZIP:
+After the release is published, update the website: add the new entry at the top of `site-src/releases.json` (version, date, English and Chinese notes), then rebuild and deploy. The first entry sets the version, date and download link shown on the site. It also needs `zip_bytes`, the byte size of the released ZIP:
 
 ```sh
 gh release view vX.Y.Z --json assets --jq '.assets[] | select(.name | endswith(".zip")) | .size'
 ```
 
-In `site-src/*.html`, bump a page's `updated:` line only when its content really changed; it becomes the sitemap `lastmod`. Change `checked:` only after re-checking the facts and the linked official sites. After deploying, run `python3 Scripts/build-site.py --indexnow` once to submit the sitemap URLs to IndexNow (the key is the 32-hex `.txt` file in `site/`).
+In `site-src/*.html`, bump a page's `updated:` line only when its content really changed; it becomes the sitemap `lastmod`. Change `checked:` only after re-checking the facts and the linked official sites.
+
+The Japanese, French and Spanish home page strings live in `site-src/i18n/<lang>.json`. `python3 Scripts/build-site.py --strings` lists the English strings; after changing text in `home.html`, update those files too.
+
+Edit, then build:
 
 ```sh
-python3 Scripts/build-site.py && python3 Scripts/build-site.py --check
-npx wrangler pages deploy site --project-name fusebar --branch main
+python3 Scripts/build-site.py
 ```
 
-`python3 Scripts/build-site.py --og` also re-renders the share images with local Google Chrome.
+If share images are affected, run `python3 Scripts/build-site.py --og` to re-render them with local Google Chrome. Commit and push, then deploy:
+
+```sh
+python3 Scripts/build-site.py --deploy
+```
+
+`--deploy` runs the check, deploys with wrangler, waits for the live site and submits the sitemap URLs to IndexNow (the key is the 32-hex `.txt` file in `site/`). Pushes and pull requests that touch the site also run `--check` in GitHub Actions, which never deploys.
+
+Finally, update the Homebrew cask: set `version` and `sha256` in `Casks/fusebar.rb` to the published release (its `SHA256SUMS.txt`), then commit and push.
 
 The individual notarization and export steps (also used by the script) are:
 

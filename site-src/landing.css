@@ -178,7 +178,7 @@ picture {
   padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
-section[id] {
+[id] {
   scroll-margin-top: 4.5rem;
 }
 
@@ -300,10 +300,57 @@ section[id] {
   height: 1.5rem;
 }
 
+.nav__links {
+  display: flex;
+  gap: var(--space-sm);
+  margin-left: auto;
+}
+
 .nav__right {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
+}
+
+.lang-menu {
+  position: relative;
+}
+
+.lang-menu summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.lang-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang-menu ul {
+  position: absolute;
+  top: calc(100% + var(--space-2xs));
+  right: 0;
+  min-width: 9rem;
+  margin: 0;
+  padding: var(--space-2xs);
+  list-style: none;
+  border: var(--rule-thin);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+  box-shadow: var(--color-shadow-whisper);
+}
+
+.lang-menu li a {
+  display: flex;
+  align-items: center;
+  min-height: var(--hit-min);
+  padding-inline: var(--space-sm);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.lang-menu [aria-current] {
+  font-weight: 600;
 }
 
 .nav-link {
@@ -334,7 +381,7 @@ section[id] {
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
-  min-height: 2.5rem;
+  min-height: var(--hit-min);
   padding-inline: var(--space-sm);
   border: 1px solid var(--color-rule-strong);
   border-radius: var(--radius-sm);
@@ -397,6 +444,17 @@ html[lang="zh-Hans"] .hero__title {
   letter-spacing: -0.02em;
   text-wrap: wrap;
   word-break: keep-all;
+}
+
+:is(h1, h2, h3):lang(ja) {
+  line-break: strict;
+  word-break: auto-phrase;
+}
+
+html[lang="ja"] .hero__title {
+  font-size: min(7.6vw, 2.375rem);
+  max-width: none;
+  letter-spacing: -0.02em;
 }
 
 .hero__tagline {
@@ -648,6 +706,59 @@ figure figcaption {
 
 .doc__table th {
   color: var(--color-ink);
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 var(--space-md);
+  padding: 0;
+  list-style: none;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-inline: var(--space-xs);
+}
+
+.byline {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.doc__faq h3 {
+  font-size: var(--text-body);
+}
+
+.doc__faq .faq__item {
+  border-bottom: var(--rule-thin);
+}
+
+.doc__faq h2 {
+  margin-bottom: var(--space-2xs);
+}
+
+.doc__figure {
+  margin: var(--space-lg) 0 0;
+}
+
+.doc__figure img {
+  margin-inline: auto;
+  border-radius: var(--radius-panel);
+}
+
+.doc__figure figcaption {
+  margin-top: var(--space-sm);
+  text-align: center;
+}
+
+.tour-more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
 }
 
 /* Home tables: two-column facts, and a comparison that scrolls inside itself on phones */
@@ -927,7 +1038,30 @@ figure figcaption {
   }
 
   .nav__inner {
-    gap: var(--space-xs);
+    flex-wrap: wrap;
+    column-gap: var(--space-xs);
+    row-gap: 0;
+  }
+
+  /* Section links wrap to their own row under the brand and buttons. */
+  .nav__links {
+    flex-wrap: wrap;
+    order: 1;
+    flex-basis: 100%;
+    margin-left: 0;
+    border-top: var(--rule-thin);
+  }
+
+  .nav__links .nav-link {
+    min-width: var(--hit-min);
+  }
+
+  .lang-menu summary span {
+    display: none;
+  }
+
+  [id] {
+    scroll-margin-top: 7.5rem;
   }
 
   .nav__right {
@@ -936,10 +1070,6 @@ figure figcaption {
 
   .nav__right .btn {
     padding-inline: var(--space-sm);
-  }
-
-  .nav__link-hide {
-    display: none;
   }
 
   .hero {
@@ -971,7 +1101,7 @@ figure figcaption {
 
 /* At 320px the brand and the two nav buttons only fit without the globe. */
 @media (max-width: 22rem) {
-  .globe-icon {
+  a.lang-btn .globe-icon {
     display: none;
   }
 }

@@ -18,17 +18,24 @@ Free and native for macOS 14 or later. No account, ads, subscription, or analyti
 
 Get the latest version from [GitHub Releases](https://github.com/huanglizhuo/FuseBar/releases/latest). The app is universal (Apple silicon and Intel), signed with Developer ID, and notarized by Apple.
 
+Or install it with Homebrew:
+
+```sh
+brew tap huanglizhuo/fusebar https://github.com/huanglizhuo/FuseBar
+brew install --cask huanglizhuo/fusebar/fusebar
+```
+
 Move FuseBar to Applications and open it. It lives in the menu bar and has no Dock icon: click its ring to open the panel and the first-run guide. FuseBar is available in English, Simplified Chinese, Japanese, French, and Spanish, and follows your Mac's preferred languages.
 
 ## Features
 
 - **Status ring.** Battery around the ring with its percentage in an opening at the top, network or sound output in the center, and volume as four dots. Below 20% on battery power, the menu bar icon defaults to a red percentage with an exclamation mark (such as `15%!`); a Settings switch restores the red ring. A marker at the bottom flags critical battery, lost or unusable Wi-Fi, low battery, charging, or mute; Settings can show the volume percentage there instead. Values FuseBar can't read stay blank or show as unknown.
-- **Side menus.** Battery shows time remaining and Low Power Mode. Wi-Fi scans and joins personal networks. Bluetooth connects and disconnects paired devices. Sound switches the output and sets the volume, with connection progress for Bluetooth audio.
-- **Search.** Type to open any installed app by name, initials ("vsc"), or pinyin ("wx" for 微信). The same box switches sound outputs, connects Bluetooth devices, changes input sources, and opens projects, saved files, and System Settings panes. Sound and Bluetooth results show their category and what Return will do. The installed-app catalog refreshes on demand.
-- **Running apps.** Up to 12 above search, most recent first. ⌘1–⌘9 open the first nine; hold Command to see their numbers. Right-click to hide, reveal in Finder, quit normally, or confirm a force quit.
+- **Side menus.** Battery shows time remaining and Low Power Mode. Wi-Fi scans and joins personal networks. Bluetooth connects and disconnects paired devices. Sound switches the output and sets the volume, with connection progress for Bluetooth audio. Guide: [switch sound output](https://fusebar.clothpath.com/switch-audio-output-mac/).
+- **Search.** Type to open any installed app by name, initials ("vsc"), or pinyin ("wx" for 微信). The same box switches sound outputs, connects Bluetooth devices, changes input sources, and opens projects, saved files, and System Settings panes. Sound and Bluetooth results show their category and what Return will do. The installed-app catalog refreshes on demand. Guide: [open apps by typing](https://fusebar.clothpath.com/open-mac-apps-by-typing/).
+- **Running apps.** Up to 12 above search, most recent first. ⌘1–⌘9 open the first nine; hold Command to see their numbers. Right-click to hide, reveal in Finder, quit normally, or confirm a force quit. Guide: [switch apps without the Dock](https://fusebar.clothpath.com/switch-apps-without-dock/).
 - **Input sources.** Pick any enabled input source by its native icon. After a switch, the ring shows the new source for two seconds, or always if you prefer.
 - **Coding layout.** Compact status icons plus each project's folder, preview, and repository links. Open the folder in the app you choose, such as Finder, Visual Studio Code, Cursor, Zed, Xcode, or Terminal.
-- **Keep Awake** (`caffeinate`). Keep the screen on and the Mac awake, like Caffeine, indefinitely, for 1 or 5 hours, or until a set time; it stops if the Mac runs hot. Closing the lid still sleeps the Mac.
+- **Keep Awake** (`caffeinate`). Keep the screen on and the Mac awake, like Caffeine, indefinitely, for 1 or 5 hours, or until a set time; it stops if the Mac runs hot. Closing the lid still sleeps the Mac. Guide: [keep a Mac awake](https://fusebar.clothpath.com/keep-mac-awake/).
 - **Keyboard.** Record a quick-open shortcut to open FuseBar with search focused. ↑/↓ and Return pick a result, even while pinyin is composing; → opens a status's side menu and ← closes it; Escape closes the side menu, then the panel.
 - **Diagnostics.** Settings can copy a summary without Wi-Fi, device, file, or project names for a bug report. Error text is withheld from the copy and stays visible inside the app. FuseBar never checks for updates in the background.
 
@@ -85,6 +92,7 @@ With the configured development team, run `zsh Scripts/build.sh` and `zsh Script
 
 ## More
 
+- Website: [FuseBar vs Bartender](https://fusebar.clothpath.com/fusebar-vs-bartender/) · [Changelog](https://fusebar.clothpath.com/changelog/) · [Privacy](https://fusebar.clothpath.com/privacy/)
 - [Release workflow](Distribution/README.md) · [Product plan](docs/PLAN.md) (Chinese) · [App icon design](Design/AppIcon/DESIGN.md) (Chinese)
 - Report bugs and ideas in [GitHub Issues](https://github.com/huanglizhuo/FuseBar/issues).
 - The visual layout was inspired by [CircleStatusBar](https://github.com/artemnovichkov/CircleStatusBar). FuseBar's drawing and system integration are implemented independently.

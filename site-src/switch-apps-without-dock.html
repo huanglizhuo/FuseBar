@@ -1,0 +1,85 @@
+title: [[How to switch apps on a Mac without the Dock||隐藏程序坞后，Mac 怎么切换应用]]
+description: [[Hide the Mac Dock and still switch apps: Command-Tab, Spotlight, or FuseBar's running-app row with Command 1–9 and a quick-open shortcut.||隐藏 Mac 程序坞后照样切换应用：Command-Tab、聚焦搜索，以及 FuseBar 的运行中应用栏、⌘1–9 和快速打开快捷键，附设置步骤。]]
+crumb: [[Apps without the Dock||不用程序坞切换应用]]
+published: 2026-12-30
+updated: 2026-12-30
+checked: 2026-12-30
+
+  <main id="top" class="doc container">
+    {{breadcrumb}}
+    <h1>[[How to switch apps on a Mac without the Dock||隐藏程序坞后怎么切换应用]]</h1>
+    {{byline}}
+    <p>[[<strong>Short answer:</strong> Turn on “Automatically hide and show the Dock” in System Settings &gt; Desktop &amp; Dock. Then press Command-Tab to switch between open apps, and Command-Space to open any app with Spotlight. FuseBar adds a clickable, numbered row of running apps in the menu bar panel.||<strong>简短回答：</strong>在“系统设置 &gt; 桌面与程序坞”中开启“自动显示和隐藏程序坞”，然后用 Command-Tab 在已打开的应用间切换，用 Command-空格键打开“聚焦”启动任意应用。FuseBar 还能在菜单栏面板里提供一排可点击、带编号的运行中应用。]]</p>
+
+    <h2 id="hide-dock">[[Hide the Dock||先把程序坞藏起来]]</h2>
+    <ol>
+      <li>[[Open the Apple menu &gt; System Settings &gt; Desktop &amp; Dock.||打开苹果菜单 &gt;“系统设置”&gt;“桌面与程序坞”。]]</li>
+      <li>[[Turn on “Automatically hide and show the Dock”.||开启“自动显示和隐藏程序坞”。]]</li>
+    </ol>
+    <p>[[The Dock returns when you move the pointer to its edge of the screen, and you can turn the option off at any time. FuseBar never changes Dock settings; its “Dock auto-hide settings” link only opens this pane.||把指针移到程序坞所在的屏幕边缘，它会重新出现；这个选项随时可以关掉。FuseBar 从不修改程序坞设置，应用里的“Dock 自动隐藏设置”链接只是帮你打开这个页面。]]</p>
+
+    <h2 id="built-in">[[Use what macOS already has||用 macOS 自带的方式]]</h2>
+    <ul>
+      <li>[[<strong>Command-Tab</strong> switches to the next most recently used of your open apps.||<strong>Command-Tab</strong>：在打开的应用之间切换到下一个最近使用的应用。]]</li>
+      <li>[[<strong>Command-`</strong> (the key above Tab on many keyboards) switches between windows of the current app.||<strong>Command-`</strong>（多数键盘上位于 Tab 上方）：在当前应用的多个窗口间切换。]]</li>
+      <li>[[<strong>Command-Space</strong> opens Spotlight; type an app's name and press Return.||<strong>Command-空格键</strong>：打开“聚焦”，输入应用名称后按回车。]]</li>
+    </ul>
+    <p>[[For many people these are enough, with nothing to install.||对很多人来说这几个快捷键已经够用，不需要装任何东西。]]</p>
+
+    <h2 id="fusebar">[[See running apps in FuseBar||在 FuseBar 里查看运行中的应用]]</h2>
+    <ol>
+      <li>[[Click the FuseBar ring in the menu bar. Up to 12 running apps sit above the search box, most recently used first; the app you came from takes the last visible slot.||点击菜单栏上的 FuseBar 圆环。搜索框上方最多显示 12 个运行中的应用，最近用过的排在前面；打开面板前所在的应用排在最后一格。]]</li>
+      <li>[[Click an icon, or press Command-1 to Command-9. Hold Command to see the numbers. The panel stays open so you can keep switching; Escape closes it.||点击图标，或按 ⌘1–⌘9；按住 Command 可看到编号。面板保持打开，方便连续切换，按 Esc 关闭。]]</li>
+      <li>[[Right-click an icon to hide or show the app, quit it, reveal it in Finder, or force quit after a confirmation.||右键点图标可以隐藏或显示应用、退出、在 Finder 中显示，或在确认后强制退出。]]</li>
+      <li>[[Record a quick-open shortcut under Settings &gt; General to open the panel, with search focused, from any app.||在“设置 &gt; 通用”里录制快速打开快捷键，在任何应用里按下即可打开面板并聚焦搜索框。]]</li>
+    </ol>
+
+    <h2 id="coding-layout">[[Coding layout||编码布局]]</h2>
+    <p>[[If you hide the Dock to give your editor more room, turn on “Coding layout: apps and projects first” in FuseBar's settings. Status shrinks to a row of icons, and a project area below offers buttons for the folder, preview URL and repository of the project you select.||如果藏起程序坞是为了给编辑器腾地方，可以在 FuseBar 设置中开启“编码布局：优先显示应用和项目”。状态缩成一排图标，下方的项目区提供当前项目的目录、预览地址和仓库按钮。]]</p>
+    <figure class="doc__figure"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/img/coding-dark{{shot}}.webp"><img src="/assets/img/coding{{shot}}.webp" alt="[[FuseBar coding layout with running apps, status icons and project shortcuts (sample data)||FuseBar 编码布局：运行中的应用、状态图标和项目入口（示例数据）]]" loading="lazy" width="632" height="792"></picture><figcaption>[[Coding layout, shown with sample data.||编码布局（示例数据）。]]</figcaption></figure>
+
+    <h2 id="limits">[[What FuseBar does not replace||FuseBar 代替不了的部分]]</h2>
+    <p>[[FuseBar switches apps, not individual windows, and does not show Dock badges or pinned Dock folders. ⌘1–⌘9 work while its panel is open. It does not hide other apps' menu bar icons, and it needs macOS 14 or later.||FuseBar 切换的是应用，不是单个窗口，也不显示程序坞上的未读角标和固定的文件夹。⌘1–⌘9 在面板打开时有效。它不会隐藏其他应用的菜单栏图标，需要 macOS 14 或更高版本。]]</p>
+
+    <h2 id="compare">[[Options side by side||几种方式对比]]</h2>
+    <div class="doc__table">
+      <table>
+        <thead><tr><th scope="col">[[Way||方式]]</th><th scope="col">[[Best for||适合]]</th><th scope="col">[[Install||是否安装]]</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Command-Tab</th><td>[[Jumping to an app you used recently||跳回刚用过的应用]]</td><td>[[Built in||系统自带]]</td></tr>
+          <tr><th scope="row">[[Spotlight||聚焦]]</th><td>[[Opening any app by name||按名称打开任意应用]]</td><td>[[Built in||系统自带]]</td></tr>
+          <tr><th scope="row">FuseBar</th><td>[[Seeing running apps and clicking or numbering them||看到运行中的应用，点击或按编号切换]]</td><td>[[Free app||免费应用]]</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="doc__faq" id="faq">
+      <h2>[[Common questions||常见问题]]</h2>
+      <div class="faq__item" id="see-open-apps">
+        <h3>[[How do I see which apps are open with the Dock hidden?||程序坞隐藏后，怎么看打开了哪些应用？]]</h3>
+        <p>[[Hold Command and press Tab to see the app switcher. FuseBar's panel also lists running apps.||按住 Command 再按 Tab，会出现应用切换器。FuseBar 面板里也会列出运行中的应用。]]</p>
+      </div>
+      <div class="faq__item" id="fusebar-hides-dock">
+        <h3>[[Does FuseBar hide the Dock for me?||FuseBar 会帮我隐藏程序坞吗？]]</h3>
+        <p>[[No. You turn on auto-hide in System Settings yourself. FuseBar never changes Dock settings.||不会。自动隐藏需要你自己在“系统设置”里开启，FuseBar 从不修改程序坞设置。]]</p>
+      </div>
+      <div class="faq__item" id="restore-dock">
+        <h3>[[How do I get the Dock back?||怎么让程序坞恢复常驻？]]</h3>
+        <p>[[Turn off “Automatically hide and show the Dock” under System Settings &gt; Desktop &amp; Dock.||在“系统设置 &gt; 桌面与程序坞”中关闭“自动显示和隐藏程序坞”。]]</p>
+      </div>
+      <div class="faq__item" id="default-shortcut">
+        <h3>[[What is FuseBar's shortcut for switching apps?||FuseBar 切换应用的快捷键是什么？]]</h3>
+        <p>[[Command-1 to Command-9 pick from the running-app row while the panel is open. The shortcut that opens the panel has no default; you record your own.||面板打开时，⌘1–⌘9 对应运行中应用栏的前九个。打开面板的快捷键没有默认值，需要自己录制。]]</p>
+      </div>
+    </section>
+
+    <h2 id="sources">[[Sources||资料来源]]</h2>
+    <p>[[macOS steps and shortcuts were checked against Apple's pages on <time datetime="{{checked}}">{{checked}}</time>.||macOS 步骤和快捷键于 <time datetime="{{checked}}">{{checked}}</time> 对照 Apple 官方页面核对。]]</p>
+    <ul>
+      <li><a href="[[https://support.apple.com/guide/mac-help/mchlp1119/mac||https://support.apple.com/zh-cn/guide/mac-help/mchlp1119/mac]]">[[Apple: Change Desktop &amp; Dock settings on Mac||Apple：在 Mac 上更改“桌面与程序坞”设置]]</a></li>
+      <li><a href="[[https://support.apple.com/102650||https://support.apple.com/zh-cn/102650]]">[[Apple: Mac keyboard shortcuts||Apple：Mac 键盘快捷键]]</a></li>
+      <li><a href="[[https://support.apple.com/guide/mac-help/mchlp1014/mac||https://support.apple.com/zh-cn/guide/mac-help/mchlp1014/mac]]">[[Apple: Open apps on Mac||Apple：在 Mac 上打开 App]]</a></li>
+    </ul>
+    <p><a class="btn btn-primary" href="{{download_url}}">[[Download FuseBar for macOS||下载 FuseBar（macOS）]]</a></p>
+    {{related}}
+  </main>

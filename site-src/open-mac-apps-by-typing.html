@@ -1,0 +1,83 @@
+title: [[How to open Mac apps by typing their name||Mac 打字快速打开应用（支持拼音）]]
+description: [[Open Mac apps from the keyboard with Spotlight, or with FuseBar search by name, initials or pinyin. Keys, search scope and limits explained.||在 Mac 上用键盘打开应用：系统自带的聚焦搜索，或在 FuseBar 搜索框里按名称、首字母、拼音查找，说明按键、搜索范围和限制。]]
+crumb: [[Open apps by typing||打字打开应用]]
+published: 2026-12-30
+updated: 2026-12-30
+checked: 2026-12-30
+
+  <main id="top" class="doc container">
+    {{breadcrumb}}
+    <h1>[[How to open Mac apps by typing||Mac 怎么打字打开应用]]</h1>
+    {{byline}}
+    <p>[[<strong>Short answer:</strong> Press Command-Space to open Spotlight, type the app's name and press Return. If you use FuseBar, a free menu bar app, record a quick-open shortcut, then type a name, initials such as “vsc”, or pinyin such as “wx” for 微信, and press Return.||<strong>简短回答：</strong>按 Command-空格键打开“聚焦”，输入应用名称后按回车。如果用免费的菜单栏应用 FuseBar，先录制一个快速打开快捷键，之后输入名称、首字母（如 “vsc”）或拼音（如用 “wx” 找微信），按回车即可。]]</p>
+
+    <h2 id="spotlight">[[Open an app with Spotlight||用系统自带的聚焦]]</h2>
+    <ol>
+      <li>[[Press Command-Space.||按 Command-空格键。]]</li>
+      <li>[[Type the app's name.||输入应用名称。]]</li>
+      <li>[[Press Return to open the result. Use the arrow keys to pick another one.||按回车打开结果，用方向键选择其他项。]]</li>
+    </ol>
+    <p>[[Spotlight is built into macOS and also finds files, emails and messages. If you use several input sources and Command-Space switches them instead, change the conflicting shortcut in System Settings.||“聚焦”是 macOS 自带功能，还能查找文件、邮件和信息。如果你装了多个输入法，按 Command-空格键变成了切换输入源，可以在“系统设置”里修改冲突的快捷键。]]</p>
+
+    <h2 id="fusebar">[[Open an app with FuseBar||用 FuseBar 搜索]]</h2>
+    <ol>
+      <li>[[Record a quick-open shortcut in the first-run guide or under Settings &gt; General.||在首次使用引导或“设置 &gt; 通用”里录制快速打开快捷键。]]</li>
+      <li>[[Press it. The panel opens with the search box focused. Clicking the menu bar ring works too.||按下快捷键，面板打开并聚焦搜索框；点菜单栏圆环打开也可以。]]</li>
+      <li>[[Type, move with ↑ and ↓, and press Return. These keys keep working while a pinyin input method is composing. Escape closes the panel.||输入内容，用 ↑ ↓ 选择，按回车执行。拼音输入法组字过程中这几个键同样有效。Esc 关闭面板。]]</li>
+    </ol>
+    <figure class="doc__figure"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/img/search-dark{{shot}}.webp"><img src="/assets/img/search{{shot}}.webp" alt="[[FuseBar search results listing sound outputs and a Bluetooth device with the action of each (sample data)||FuseBar 搜索结果：声音输出和蓝牙设备，并标明各自动作（示例数据）]]" loading="lazy" width="632" height="730"></picture><figcaption>[[The same box also finds devices; shown with sample data.||同一个搜索框也能找设备（示例数据）。]]</figcaption></figure>
+
+    <p>[[Running apps and installed apps appear in the same result list, so one habit covers both: switching to an app that is already open, and launching one that is not. When two matches rank equally, apps you used recently come first among the running ones. You can also click a result instead of pressing Return, and the other rows in the list, such as devices, say what they will do before you choose them.||运行中和已安装的应用出现在同一个结果列表里，所以同一套操作既能切换到已打开的应用，也能启动还没打开的应用。匹配程度相同时，运行中的应用按最近使用排序。也可以直接点击结果；列表中的设备等其他条目会标明选中后执行什么动作。]]</p>
+
+    <h2 id="matching">[[How names are matched||名称是怎么匹配的]]</h2>
+    <ul>
+      <li>[[Any part of a name. Exact and beginning-of-name matches rank first.||名称中的任意一段都能匹配，完全相同和开头匹配排在前面。]]</li>
+      <li>[[Initials of names with several separate words: “vsc” finds Visual Studio Code.||由多个单词组成的名称可用首字母：“vsc” 找到 Visual Studio Code。]]</li>
+      <li>[[Full pinyin or pinyin initials for Chinese names: “weixin” or “wx” for 微信.||中文名称支持全拼和拼音首字母：“weixin” 或 “wx” 找到微信。]]</li>
+      <li>[[The file name on disk, so a localised app can still be found by its English name, for example Terminal.||也匹配磁盘上的文件名，所以界面是中文时，输入 Terminal 也能找到“终端”。]]</li>
+    </ul>
+
+    <h2 id="scope">[[What the search covers||能搜什么，不能搜什么]]</h2>
+    <div class="doc__table">
+      <table>
+        <thead><tr><th scope="col">[[Searching for||要找的内容]]</th><th scope="col">[[FuseBar search||FuseBar 搜索]]</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">[[Apps||应用]]</th><td>[[Running apps, plus apps in /Applications, /System/Applications, your own Applications folder and their first-level subfolders||运行中的应用，以及 /Applications、/System/Applications、个人“应用程序”文件夹及其下一级子文件夹中的应用]]</td></tr>
+          <tr><th scope="row">[[Devices||设备]]</th><td>[[Sound outputs, paired Bluetooth devices, input sources||声音输出、已配对的蓝牙设备、输入源]]</td></tr>
+          <tr><th scope="row">[[Settings and actions||设置与操作]]</th><td>[[A set of System Settings panes, Keep Awake and FuseBar's own actions||部分系统设置页面、保持唤醒和 FuseBar 自身的操作]]</td></tr>
+          <tr><th scope="row">[[Files and projects||文件和项目]]</th><td>[[Only the files, folders and projects you added to FuseBar||仅限你添加到 FuseBar 的文件、文件夹和项目]]</td></tr>
+          <tr><th scope="row">[[File contents, the web, calculations||文件内容、网页、计算]]</th><td>[[No; use Spotlight for files||不支持；找文件请用“聚焦”]]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>[[There is no typo tolerance or letter-skipping match, and the app list is refreshed only when needed, while you search. FuseBar is free and needs macOS 14 or later.||不支持纠错，也不支持跳字母的模糊匹配；应用目录只在搜索时按需刷新。FuseBar 免费，需要 macOS 14 或更高版本。]]</p>
+
+    <section class="doc__faq" id="faq">
+      <h2>[[Common questions||常见问题]]</h2>
+      <div class="faq__item" id="keyboard-only">
+        <h3>[[How do I open an app on a Mac using only the keyboard?||Mac 怎么只用键盘打开应用？]]</h3>
+        <p>[[Press Command-Space, type the name and press Return. With FuseBar, use your quick-open shortcut instead of Command-Space.||按 Command-空格键，输入名称后按回车。用 FuseBar 时，改按你录制的快速打开快捷键。]]</p>
+      </div>
+      <div class="faq__item" id="pinyin">
+        <h3>[[Can I find Chinese-named apps by pinyin in FuseBar?||FuseBar 能用拼音首字母找中文应用吗？]]</h3>
+        <p>[[Yes. Both full pinyin and initials work, so <code>weixin</code> or <code>wx</code> finds 微信.||可以，全拼和首字母都行，输入 <code>weixin</code> 或 <code>wx</code> 都能找到微信。]]</p>
+      </div>
+      <div class="faq__item" id="search-files">
+        <h3>[[Does FuseBar search inside files?||FuseBar 能搜索文件内容吗？]]</h3>
+        <p>[[No. It matches the names of files and folders you added to it, not their contents, and does not index your disk. Use Spotlight for that.||不能。它只匹配你添加进去的文件和文件夹名称，不读取内容，也不索引整个磁盘。这类需求请用“聚焦”。]]</p>
+      </div>
+      <div class="faq__item" id="app-missing">
+        <h3>[[Why does an app not show up in FuseBar search?||为什么 FuseBar 搜不到某个应用？]]</h3>
+        <p>[[It is probably not running and installed outside the Applications folders that FuseBar reads, or nested deeper than one subfolder.||多半是它没有在运行，并且装在 FuseBar 读取的“应用程序”文件夹之外，或者放在超过一层的子文件夹里。]]</p>
+      </div>
+    </section>
+
+    <h2 id="sources">[[Sources||资料来源]]</h2>
+    <p>[[Spotlight steps were checked against Apple's pages on <time datetime="{{checked}}">{{checked}}</time>.||“聚焦”相关步骤于 <time datetime="{{checked}}">{{checked}}</time> 对照 Apple 官方页面核对。]]</p>
+    <ul>
+      <li><a href="[[https://support.apple.com/guide/mac-help/mchlp1008/mac||https://support.apple.com/zh-cn/guide/mac-help/mchlp1008/mac]]">[[Apple: Find what you need with Spotlight on Mac||Apple：通过“聚焦”查找所需内容]]</a></li>
+      <li><a href="[[https://support.apple.com/102650||https://support.apple.com/zh-cn/102650]]">[[Apple: Mac keyboard shortcuts||Apple：Mac 键盘快捷键]]</a></li>
+    </ul>
+    <p><a class="btn btn-primary" href="{{download_url}}">[[Download FuseBar for macOS||下载 FuseBar（macOS）]]</a></p>
+    {{related}}
+  </main>

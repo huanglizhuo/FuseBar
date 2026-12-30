@@ -1,6 +1,6 @@
 Canonical: https://fusebar.clothpath.com/privacy/
 
-Updated: 2026-12-27
+Updated: 2026-12-30
 
 # FuseBar Privacy Policy
 
@@ -57,3 +57,16 @@ This section covers the website fusebar.clothpath.com, not the app. The site use
 Contact Huang Lizhuo at [lizhuo.huang@outlook.com](mailto:lizhuo.huang@outlook.com), or use [GitHub Issues](https://github.com/huanglizhuo/FuseBar/issues).
 
 Changes to this policy will be published here with an updated effective date.
+
+## More about FuseBar
+
+[Features, privacy and limits](https://fusebar.clothpath.com/#details) · [Questions about FuseBar](https://fusebar.clothpath.com/#faq)
+
+## Related pages
+
+- [Keep a Mac awake](https://fusebar.clothpath.com/keep-mac-awake/)
+- [Switch audio output](https://fusebar.clothpath.com/switch-audio-output-mac/)
+- [Apps without the Dock](https://fusebar.clothpath.com/switch-apps-without-dock/)
+- [Open apps by typing](https://fusebar.clothpath.com/open-mac-apps-by-typing/)
+- [FuseBar vs Bartender](https://fusebar.clothpath.com/fusebar-vs-bartender/)
+- [FuseBar home page](https://fusebar.clothpath.com/)

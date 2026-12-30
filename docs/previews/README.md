@@ -15,6 +15,8 @@ So that AppKit sliders, switches, and prominent buttons render in their active (
 
 `SettingsView` General is a scrollable grouped form in a 540×700pt content area. Its preview uses a 556×726pt outer card, showing the full “Ring / Orb & Menu Bar” section and the start of the shortcut section; remaining General settings scroll inside the real window. `docs/store-screenshots` contains three current marketing previews (`01-status.png`, `02-search.png`, `03-preferences.png`, 2880×1800) rendered with English UI and sample data. App Store release is paused, so these are repository previews, not a new App Store submission.
 
+The preview script also writes localized search, dark ring/coding and dark or localized side compositions. Those are sources for the website images in `site/assets/img` and are not all committed here.
+
 ## Five-language previews
 
 | Page | English | 简体中文 | 日本語 | Français | Español |

@@ -1,0 +1,87 @@
+title: [[How to switch audio output on a Mac||Mac 怎么切换声音输出设备]]
+description: [[Switch Mac sound between speakers, headphones and AirPods with Control Center or Sound settings, or connect and switch in one step with FuseBar.||在 Mac 上切换扬声器、耳机和 AirPods：用控制中心或声音设置，也可以用 FuseBar 一步完成蓝牙耳机的连接和声音切换，附限制说明。]]
+crumb: [[Switch audio output||切换声音输出]]
+published: 2026-12-30
+updated: 2026-12-30
+checked: 2026-12-30
+
+  <main id="top" class="doc container">
+    {{breadcrumb}}
+    <h1>[[How to switch the sound output on a Mac||Mac 怎么切换声音输出设备]]</h1>
+    {{byline}}
+    <p>[[<strong>Short answer:</strong> Click Control Center in the menu bar, click Sound, and pick a device. You can also choose one in System Settings &gt; Sound &gt; Output. FuseBar, a free menu bar app, additionally lists paired Bluetooth headphones that are not connected yet and connects and switches in one step.||<strong>简短回答：</strong>点菜单栏的“控制中心”，点“声音”，选择设备即可；也可以到“系统设置 &gt; 声音 &gt; 输出”里选。免费的菜单栏应用 FuseBar 还会列出已配对但尚未连接的蓝牙耳机，点一下就完成连接和切换。]]</p>
+
+    <h2 id="control-center">[[Switch from Control Center||在控制中心里切换]]</h2>
+    <ol>
+      <li>[[Click the Control Center icon in the menu bar.||点击菜单栏上的“控制中心”图标。]]</li>
+      <li>[[Click Sound.||点“声音”。]]</li>
+      <li>[[Choose the output, for example your AirPods.||在列表里选择输出设备，例如你的 AirPods。]]</li>
+    </ol>
+    <p>[[To keep a Sound icon in the menu bar, open System Settings &gt; Menu Bar (Control Center on older macOS), and set Sound to show all the time or only when active.||想让声音图标常驻菜单栏，打开“系统设置 &gt; 菜单栏”（较早的 macOS 版本是“控制中心”），将“声音”设为始终显示或仅在使用时显示。]]</p>
+
+    <h2 id="sound-settings">[[Switch in System Settings||在系统设置里切换]]</h2>
+    <p>[[Open the Apple menu &gt; System Settings &gt; Sound, click Output, and select a device. The list includes built-in speakers, devices in the headphone port, USB speakers and AirPlay devices. A Bluetooth headset that does not appear can be connected first under System Settings &gt; Bluetooth.||打开苹果菜单 &gt;“系统设置”&gt;“声音”，点“输出”，选择设备。列表包括内置扬声器、接在耳机孔上的设备、USB 扬声器和隔空播放设备。蓝牙耳机没出现时，可以先到“系统设置 &gt; 蓝牙”里连接。]]</p>
+
+    <h2 id="fusebar">[[Switch with FuseBar||用 FuseBar 切换]]</h2>
+    <ol>
+      <li>[[Click the FuseBar ring, then open the Sound row.||点击 FuseBar 圆环，打开“声音”这一行。]]</li>
+      <li>[[Pick an entry under Output Devices. A paired Bluetooth audio device that is not connected shows a Connect button.||在“输出设备”下选择一项。已配对但未连接的蓝牙音频设备会显示“连接”按钮。]]</li>
+      <li>[[FuseBar connects it, waits for macOS to offer it as an output, then switches, showing each stage.||FuseBar 先连接设备，等 macOS 提供该声音输出，再切换过去，过程中会显示当前进度。]]</li>
+    </ol>
+    <figure class="doc__figure"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/img/side-sound-dark{{shot}}.webp"><img src="/assets/img/side-sound{{shot}}.webp" alt="[[FuseBar panel with the Sound side menu listing output devices (sample data)||FuseBar 面板与列出输出设备的“声音”侧边菜单（示例数据）]]" loading="lazy" width="1276" height="988"></picture><figcaption>[[The Sound side menu, shown with sample data.||“声音”侧边菜单（示例数据）。]]</figcaption></figure>
+    <p>[[Recently used outputs come first, and rows stay put while the menu is open. Bluetooth access is optional in FuseBar, but without it paired devices that are not connected cannot be listed.||最近用过的设备排在前面，菜单打开期间行的位置不变。蓝牙权限在 FuseBar 中是可选的，但不授权就无法列出未连接的已配对设备。]]</p>
+
+    <h2 id="search">[[Switch by typing||打字切换]]</h2>
+    <p>[[Type part of a device name in FuseBar's search box. Each sound result says what Return will do: Switch output, Connect output, or Current output. You can record a quick-open shortcut in FuseBar's settings so the whole switch happens from the keyboard.||在 FuseBar 搜索框里输入设备名的一部分。每条声音结果都写明按回车会做什么：“切换输出”“连接输出”或“当前输出”。在 FuseBar 设置里录制一个快速打开快捷键，整个过程就可以只用键盘完成。]]</p>
+
+    <h2 id="limits">[[Limits||限制]]</h2>
+    <ul>
+      <li>[[FuseBar changes the media output. System alert sounds keep their existing output setting.||FuseBar 切换的是媒体播放输出，系统提示音仍使用原来的设置。]]</li>
+      <li>[[Some external devices have no software volume. The slider is disabled, and you adjust volume on the device itself.||部分外接设备不支持软件调节音量，滑块会不可用，需要在设备上调节。]]</li>
+      <li>[[A headset has to be paired with the Mac already, powered on and nearby.||耳机须事先与 Mac 配对，并且已开机、在附近。]]</li>
+      <li>[[FuseBar needs macOS 14 or later.||FuseBar 需要 macOS 14 或更高版本。]]</li>
+    </ul>
+
+    <h2 id="compare">[[Built-in controls and FuseBar||系统自带方式与 FuseBar]]</h2>
+    <div class="doc__table">
+      <table>
+        <thead><tr><th scope="col">[[Task||要做的事]]</th><th scope="col">macOS</th><th scope="col">FuseBar</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">[[Pick an available output||切换到可用的输出]]</th><td>[[Control Center or Sound settings||控制中心或声音设置]]</td><td>[[Sound menu or search||“声音”菜单或搜索]]</td></tr>
+          <tr><th scope="row">[[Paired headset not yet connected||已配对但未连接的耳机]]</th><td>[[Connect in Bluetooth settings or Control Center, then check the output||先在蓝牙设置或控制中心连接，再确认输出]]</td><td>[[One click or Return||点一下或按一次回车]]</td></tr>
+          <tr><th scope="row">[[Install anything||是否需要安装]]</th><td>[[No||不需要]]</td><td>[[Yes, a free app||需要，免费应用]]</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="doc__faq" id="faq">
+      <h2>[[Common questions||常见问题]]</h2>
+      <div class="faq__item" id="airpods">
+        <h3>[[How do I switch my Mac's sound to AirPods?||怎么把 Mac 的声音切到 AirPods？]]</h3>
+        <p>[[Click Control Center in the menu bar, click Sound, and choose your AirPods. If they are paired but not listed, connect them in System Settings &gt; Bluetooth, or choose them in FuseBar's Sound menu.||点菜单栏的“控制中心”，再点“声音”，选择你的 AirPods。如果已配对但没出现，到“系统设置 &gt; 蓝牙”里连接，或在 FuseBar 的“声音”菜单里直接点它。]]</p>
+      </div>
+      <div class="faq__item" id="keyboard">
+        <h3>[[Can I change the Mac audio output with the keyboard?||能用键盘切换 Mac 的声音输出吗？]]</h3>
+        <p>[[With FuseBar, yes: press your quick-open shortcut, type the device name and press Return. You record the shortcut yourself; none is set by default.||用 FuseBar 可以：按下快速打开快捷键，输入设备名，再按回车。快捷键需要自己录制，默认没有设置。]]</p>
+      </div>
+      <div class="faq__item" id="volume-greyed-out">
+        <h3>[[Why is the volume slider greyed out on my Mac?||为什么 Mac 的音量滑块是灰色的？]]</h3>
+        <p>[[Some output devices do not offer software volume control. Use the volume control on the device. FuseBar says so under its slider.||部分输出设备不支持软件控制音量，请用设备自身的旋钮或按键调节。FuseBar 会在滑块下方给出提示。]]</p>
+      </div>
+      <div class="faq__item" id="alert-sounds">
+        <h3>[[Does switching in FuseBar move system alert sounds too?||在 FuseBar 里切换后，系统提示音也会跟着换吗？]]</h3>
+        <p>[[No. It changes media output only; alerts keep their existing setting.||不会。它只切换媒体播放输出，提示音保持原来的设置。]]</p>
+      </div>
+    </section>
+
+    <h2 id="sources">[[Sources||资料来源]]</h2>
+    <p>[[macOS steps were checked against Apple's pages on <time datetime="{{checked}}">{{checked}}</time>.||macOS 步骤于 <time datetime="{{checked}}">{{checked}}</time> 对照 Apple 官方页面核对。]]</p>
+    <ul>
+      <li><a href="[[https://support.apple.com/108786||https://support.apple.com/zh-cn/108786]]">[[Apple: Set up AirPods with your Mac||Apple：将 AirPods 与 Mac 搭配使用]]</a></li>
+      <li><a href="[[https://support.apple.com/guide/mac-help/mchlp2256/mac||https://support.apple.com/zh-cn/guide/mac-help/mchlp2256/mac]]">[[Apple: Change the sound output settings on Mac||Apple：在 Mac 上更改声音输出设置]]</a></li>
+      <li><a href="https://support.apple.com/guide/mac-help/mchl1f98810b/mac">[[Apple: Turn your Mac volume up or down||Apple：调高或调低 Mac 音量（英文）]]</a></li>
+      <li><a href="https://support.apple.com/guide/mac-help/blth1004/mac">[[Apple: Connect a Bluetooth device with your Mac||Apple：将蓝牙设备与 Mac 连接（英文）]]</a></li>
+    </ul>
+    <p><a class="btn btn-primary" href="{{download_url}}">[[Download FuseBar for macOS||下载 FuseBar（macOS）]]</a></p>
+    {{related}}
+  </main>

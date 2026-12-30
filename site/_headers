@@ -5,6 +5,16 @@ https://:project.pages.dev/*
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
 
+# The pages reference the script as landing.js?v=<content hash>.
+/assets/landing.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+
+/zh/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+
 # Markdown versions duplicate the HTML pages.
 /*.md
   X-Robots-Tag: noindex

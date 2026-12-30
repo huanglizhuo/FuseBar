@@ -1,6 +1,6 @@
 Canonical: https://fusebar.clothpath.com/zh/
 
-更新日期：2026-12-27
+更新日期：2026-12-30
 
 # FuseBar：免费的 Mac 菜单栏工具
 
@@ -16,7 +16,7 @@ FuseBar 是一款免费的原生 macOS 菜单栏应用，把系统状态、应�
 
 版本 1.6.3 · 2026 年 12 月 26 日发布 · [更新日志](https://fusebar.clothpath.com/zh/changelog/)
 
-![FuseBar 首页面板：运行中的应用、搜索、状态行和音量控制（示例数据）](https://fusebar.clothpath.com/assets/img/home-panel.webp)
+![FuseBar 首页面板：运行中的应用、搜索、状态行和音量控制（示例数据）](https://fusebar.clothpath.com/assets/img/home-panel-zh.webp)
 
 首页面板，由应用真实视图渲染示例数据。
 
@@ -34,7 +34,9 @@ FuseBar 是一款免费的原生 macOS 菜单栏应用，把系统状态、应�
 - Wi-Fi — 加入个人网络；网络名称权限可选开启。
 - 保持唤醒 — 类似 caffeinate：不限时、1 或 5 小时，或直到设定时刻；Mac 过热时自动停止。合上屏幕仍会睡眠。
 
-![FuseBar 主面板与 Wi-Fi 侧边子菜单（示例数据）](https://fusebar.clothpath.com/assets/img/side-wifi.webp)
+[Mac 如何切换声音输出](https://fusebar.clothpath.com/zh/switch-audio-output-mac/) [如何让 Mac 保持唤醒](https://fusebar.clothpath.com/zh/keep-mac-awake/)
+
+![FuseBar 主面板与 Wi-Fi 侧边子菜单（示例数据）](https://fusebar.clothpath.com/assets/img/side-wifi-zh.webp)
 
 侧边子菜单贴在父行旁边展开，靠近屏幕边缘时由系统自动翻到另一侧。
 
@@ -47,7 +49,9 @@ FuseBar 是一款免费的原生 macOS 菜单栏应用，把系统状态、应�
 - → ← — 打开状态侧边菜单，或退回面板。
 - ⌘1–9 — 菜单保持打开时，直接切换前九个运行中的应用。
 
-![在 FuseBar 中搜索时列出声音输出与蓝牙设备，并标明各自动作（示例数据）](https://fusebar.clothpath.com/assets/img/search.webp)
+[如何打字打开 Mac 应用](https://fusebar.clothpath.com/zh/open-mac-apps-by-typing/)
+
+![在 FuseBar 中搜索时列出声音输出与蓝牙设备，并标明各自动作（示例数据）](https://fusebar.clothpath.com/assets/img/search-zh.webp)
 
 声音与蓝牙结果会在你按回车前写明将要执行的动作。
 
@@ -59,7 +63,9 @@ FuseBar 是一款免费的原生 macOS 菜单栏应用，把系统状态、应�
 - 项目 — 在 Finder、VS Code、Cursor、Zed、Xcode 或终端中打开。
 - 低电提醒 — 未接电源低于 20% 时，图标默认显示红色百分比和感叹号，可在设置中恢复圆环。
 
-![FuseBar 编码布局：运行应用、紧凑状态图标和项目入口（示例数据）](https://fusebar.clothpath.com/assets/img/coding.webp)
+[不用 Dock 如何切换应用](https://fusebar.clothpath.com/zh/switch-apps-without-dock/)
+
+![FuseBar 编码布局：运行应用、紧凑状态图标和项目入口（示例数据）](https://fusebar.clothpath.com/assets/img/coding-zh.webp)
 
 编码布局把状态收进一行，把当前项目放在手边。
 
@@ -139,6 +145,22 @@ Wi-Fi 状态只代表网络连接状态，不代表互联网一定可达。
 资料来源：Bartender 的信息来自 [FuseBar 与 Bartender 对比](https://fusebar.clothpath.com/zh/fusebar-vs-bartender/)页（附官网链接）；Caffeine 的信息来自 [caffeine-app.net](https://www.caffeine-app.net/)。核对日期：2026-12-27
 
 ## 关于 FuseBar 的常见问题
+
+### 怎样让 Mac 不进入睡眠？
+
+开启一次“保持唤醒”会话，在你停止它或时间到之前，屏幕常亮、Mac 不睡眠。在 FuseBar 中打开“保持唤醒”，选择不限时、1 或 5 小时，或指定时刻；合上屏幕后 Mac 仍会睡眠。[查看让 Mac 保持唤醒的方法](https://fusebar.clothpath.com/zh/keep-mac-awake/)
+
+### 怎样快速切换 Mac 的声音输出？
+
+在菜单栏里点选输出设备，或在搜索框里输入它的名字。FuseBar 把最近使用的输出排在前面（包括未连接的蓝牙耳机），连接和切换一步完成。[查看 Mac 切换声音输出的方法](https://fusebar.clothpath.com/zh/switch-audio-output-mac/)
+
+### 不用 Dock，怎样在 Mac 上打开应用？
+
+开启 Dock 自动隐藏，然后输入名字来打开应用。FuseBar 的搜索框按名称、首字母或拼音查找已安装的应用，面板里列出最多 12 个运行中的应用。[查看不用 Dock 切换应用的方法](https://fusebar.clothpath.com/zh/switch-apps-without-dock/)
+
+### 怎样隐藏 Mac 菜单栏里重复的系统图标？
+
+在“系统设置 → 菜单栏”（较早版本的 macOS 为“控制中心”）里手动关闭。FuseBar 在圆环和面板中显示这些状态，但不会替你修改设置。[如果你想管理其他应用的图标](https://fusebar.clothpath.com/zh/fusebar-vs-bartender/)
 
 ### FuseBar 收费吗？
 

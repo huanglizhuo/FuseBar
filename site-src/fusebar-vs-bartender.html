@@ -1,10 +1,14 @@
 title: [[FuseBar vs Bartender: two different Mac menu bar apps||FuseBar 和 Bartender 对比：两种不同的 Mac 菜单栏工具]]
 description: [[Bartender manages other apps' menu bar icons. FuseBar is a free Mac menu bar app for status and controls that never touches them. Which to pick.||Bartender 管理其他应用的菜单栏图标；FuseBar 是免费的状态与控制工具，从不改动它们。看看该选哪个。]]
-updated: 2026-12-27
+crumb: [[FuseBar vs Bartender||FuseBar 和 Bartender 对比]]
+published: 2026-12-27
+updated: 2026-12-30
 checked: 2026-12-27
 
   <main id="top" class="doc container">
+    {{breadcrumb}}
     <h1>[[FuseBar vs Bartender||FuseBar 和 Bartender 有什么区别]]</h1>
+    {{byline}}
     <p>[[<strong>Short answer:</strong> Bartender is a menu bar manager: it controls which menu bar items appear and when. FuseBar is not one. It is a free app that puts system status and everyday controls in its own panel and never hides, moves or changes other apps' icons.||<strong>简短回答：</strong>Bartender 是菜单栏管理工具，控制哪些菜单栏图标在什么时候出现。FuseBar 不是。它是一款免费应用，把系统状态和常用操作放进自己的面板，从不隐藏、移动或修改其他应用的图标。]]</p>
 
     <div class="doc__table">
@@ -20,29 +24,51 @@ checked: 2026-12-27
       </table>
     </div>
 
-    <h2>[[Pick Bartender if||这些情况选 Bartender]]</h2>
+    <h2 id="pick-bartender">[[Pick Bartender if||这些情况选 Bartender]]</h2>
     <ul>
       <li>[[You want to hide or rearrange icons that belong to other apps.||你想隐藏或重新排列其他应用的图标。]]</li>
       <li>[[The notch cuts off your menu bar items.||刘海挡住了你的菜单栏图标。]]</li>
       <li>[[You want to search menu bar items, use triggers or profiles, or restyle the menu bar.||你需要搜索菜单栏项目、使用触发器或配置方案，或改变菜单栏外观。]]</li>
     </ul>
 
-    <h2>[[Pick FuseBar if||这些情况选 FuseBar]]</h2>
+    <h2 id="pick-fusebar">[[Pick FuseBar if||这些情况选 FuseBar]]</h2>
     <ul>
       <li>[[You mostly want battery, Wi-Fi, sound, Bluetooth and input source in one place, for free.||你主要想把电量、Wi-Fi、声音、蓝牙和输入源放在一处，而且免费。]]</li>
-      <li>[[You want to hide the Dock and open or switch apps from a search box.||你想收起 Dock，用搜索框打开和切换应用。]]</li>
-      <li>[[You want Keep Awake built in.||你希望自带保持唤醒。]]</li>
+      <li>[[You want to hide the Dock and <a href="{{base}}/switch-apps-without-dock/">open or switch apps from a search box</a>.||你想收起 Dock，<a href="{{base}}/switch-apps-without-dock/">用搜索框打开和切换应用</a>。]]</li>
+      <li>[[You want <a href="{{base}}/keep-mac-awake/">Keep Awake</a> built in.||你希望自带<a href="{{base}}/keep-mac-awake/">保持唤醒</a>。]]</li>
       <li>[[You are fine hiding duplicate system icons yourself in System Settings.||你愿意在系统设置里手动隐藏重复的系统图标。]]</li>
     </ul>
 
-    <h2>[[Using both||两个一起用]]</h2>
+    <h2 id="using-both">[[Using both||两个一起用]]</h2>
     <p>[[The two do different jobs, and FuseBar leaves the rest of the menu bar alone. We have not tested running them together, so we make no compatibility claim.||两者做的事不同，FuseBar 也不会动菜单栏的其他部分。我们没有测试过同时运行两者，因此不对兼容性作任何承诺。]]</p>
 
-    <h2>[[Sources||资料来源]]</h2>
+    <section class="doc__faq" id="faq">
+      <h2 id="questions">[[Questions||常见问题]]</h2>
+      <div class="faq__item" id="replace-bartender">
+        <h3>[[Can FuseBar replace Bartender?||FuseBar 可以代替 Bartender 吗？]]</h3>
+        <p>[[Not if you want to hide or rearrange other apps' icons: FuseBar never does that. It can stand in only if what you want is status and everyday controls in one panel.||如果你要隐藏或重新排列其他应用的图标，不能：FuseBar 从不这样做。只有当你想要的是把状态和常用操作放进一个面板时，它才够用。]]</p>
+      </div>
+      <div class="faq__item" id="free-alternative">
+        <h3>[[Is FuseBar a free alternative to Bartender?||FuseBar 是 Bartender 的免费替代品吗？]]</h3>
+        <p>[[FuseBar is free, but it is not a menu bar manager, so it is an alternative only for some jobs. See <a href="{{base}}/#tour">what FuseBar does</a>.||FuseBar 是免费的，但它不是菜单栏管理工具，只能在部分用途上替代。看看 <a href="{{base}}/#tour">FuseBar 能做什么</a>。]]</p>
+      </div>
+      <div class="faq__item" id="run-both">
+        <h3>[[Can I run FuseBar and Bartender together?||FuseBar 和 Bartender 可以同时运行吗？]]</h3>
+        <p>[[We have not tested it, so we make no compatibility claim. The two do different jobs, and FuseBar leaves other menu bar icons alone.||我们没有测试过，因此不对兼容性作任何承诺。两者做的事不同，FuseBar 也不会动其他菜单栏图标。]]</p>
+      </div>
+      <div class="faq__item" id="screen-recording">
+        <h3>[[Does FuseBar need Screen Recording permission?||FuseBar 需要屏幕录制权限吗？]]</h3>
+        <p>[[No. FuseBar asks only for Bluetooth and Location, and both are optional. The <a href="{{base}}/privacy/">privacy policy</a> explains what each is used for.||不需要。FuseBar 只会请求蓝牙和定位权限，两者都可选。<a href="{{base}}/privacy/">隐私政策</a>说明了各自的用途。]]</p>
+      </div>
+    </section>
+
+    <h2 id="sources">[[Sources||资料来源]]</h2>
     <p>[[Bartender details were checked on its official site on <time datetime="{{checked}}">{{checked}}</time>. Prices are left out because the page did not show them when checked. Bartender is made by Applause Group, Inc.; FuseBar is not affiliated with it.||Bartender 的信息于 <time datetime="{{checked}}">{{checked}}</time> 在其官网核对。核对时页面没有显示具体价格，因此这里不列。Bartender 由 Applause Group, Inc. 开发，与 FuseBar 无关联。]]</p>
     <ul>
       <li><a href="https://www.macbartender.com/">macbartender.com</a></li>
       <li><a href="https://www.macbartender.com/Bartender6/support/">[[Bartender support page||Bartender 支持页面]]</a></li>
     </ul>
     <p><a class="btn btn-primary" href="{{download_url}}">[[Download FuseBar for macOS||下载 FuseBar（macOS）]]</a></p>
+
+    {{related}}
   </main>

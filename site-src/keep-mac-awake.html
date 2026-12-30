@@ -1,0 +1,91 @@
+title: [[How to keep a Mac awake: Settings, caffeinate, apps||怎么让 Mac 不睡眠：设置、caffeinate 与工具]]
+description: [[Stop a Mac from sleeping with System Settings, the caffeinate command, Caffeine or FuseBar Keep Awake, and see what each one does when the lid closes.||让 Mac 不自动睡眠的几种办法：系统设置、终端 caffeinate 命令、Caffeine，以及 FuseBar 的“保持唤醒”，附步骤、合盖限制和对比表。]]
+crumb: [[Keep a Mac awake||让 Mac 不睡眠]]
+published: 2026-12-30
+updated: 2026-12-30
+checked: 2026-12-30
+
+  <main id="top" class="doc container">
+    {{breadcrumb}}
+    <h1>[[How to keep your Mac from going to sleep||怎么让 Mac 不自动睡眠]]</h1>
+    {{byline}}
+    <p>[[<strong>Short answer:</strong> For a permanent change, adjust the timers in System Settings. For a single task, run <code>caffeinate</code> in Terminal. For a menu bar switch, use an app such as Caffeine or FuseBar's Keep Awake. With FuseBar, closing the lid still puts the Mac to sleep.||<strong>简短回答：</strong>想长期生效，就改“系统设置”里的时间；只为跑完一个任务，用终端命令 <code>caffeinate</code>；想在菜单栏随手开关，用 Caffeine 或 FuseBar 的“保持唤醒”。注意：用 FuseBar 时，合上屏幕后 Mac 仍会睡眠。]]</p>
+
+    <h2 id="system-settings">[[Change the sleep settings in macOS||在系统设置里修改睡眠选项]]</h2>
+    <p>[[These are the steps in Apple's current guide for System Settings. Labels differ between macOS versions, and some options depend on your Mac.||以下步骤依据 Apple 当前的使用手册。不同 macOS 版本的名称略有差异，部分选项是否出现也取决于机型。]]</p>
+    <ol>
+      <li>[[Open the Apple menu &gt; System Settings &gt; Lock Screen, and choose longer times for turning the display off on battery and on power adapter when inactive.||打开苹果菜单 &gt;“系统设置”&gt;“锁定屏幕”，把使用电池和使用电源适配器时“不活跃时关闭显示器”的时间调长。]]</li>
+      <li>[[On a laptop, open Battery, click Options, and turn on “Prevent automatic sleeping on power adapter when the display is off”.||笔记本：打开“电池”，点按“选项”，开启“使用电源适配器供电且显示器关闭时，防止自动进入睡眠”。]]</li>
+      <li>[[On a desktop Mac, open Energy (called Energy Saver on macOS 14) and turn on “Prevent automatic sleeping when the display is off”.||台式机：打开“能耗”（macOS 14 中叫“节能”），开启“显示器关闭时，防止自动进入睡眠”。]]</li>
+    </ol>
+    <p>[[This stays in effect until you change it back, so it suits a Mac that should always behave this way.||这些设置会一直有效，直到你改回去，适合长期都需要这样用的 Mac。]]</p>
+
+    <h2 id="caffeinate">[[Use caffeinate in Terminal||用终端命令 caffeinate]]</h2>
+    <p>[[<code>caffeinate</code> ships with macOS and needs no installation. It holds off sleep only while it is running; press Control-C to stop it.||<code>caffeinate</code> 是 macOS 自带的命令，不用安装。只有它在运行时才阻止睡眠，按 Control-C 结束。]]</p>
+    <ul>
+      <li>[[<code>caffeinate -d</code> keeps the display from sleeping.||<code>caffeinate -d</code>：阻止显示器睡眠。]]</li>
+      <li>[[<code>caffeinate -d -t 3600</code> does the same for 3600 seconds, one hour.||<code>caffeinate -d -t 3600</code>：同上，持续 3600 秒，即 1 小时。]]</li>
+      <li>[[<code>caffeinate -i make</code> prevents idle sleep until the <code>make</code> command finishes.||<code>caffeinate -i make</code>：在 <code>make</code> 命令结束前阻止系统因闲置而睡眠。]]</li>
+      <li>[[<code>caffeinate -s</code> prevents system sleep, and only works on AC power.||<code>caffeinate -s</code>：阻止系统睡眠，仅在接通电源时有效。]]</li>
+    </ul>
+    <p>[[Run <code>man caffeinate</code> to read the other options.||其他参数可以用 <code>man caffeinate</code> 查看。]]</p>
+
+    <h2 id="caffeine">[[Use Caffeine||用 Caffeine]]</h2>
+    <p>[[Caffeine is a small open-source menu bar app. Click its cup icon to stop the Mac from sleeping, dimming the screen or starting the screen saver; click again to turn it off. Right-click or Command-click for preferences and a timeout. The current version needs macOS 11 or later.||Caffeine 是一个开源的菜单栏小工具。点一下杯子图标，Mac 就不会自动睡眠、调暗屏幕或启动屏幕保护程序，再点一下关闭；右键或按住 Command 点按可打开偏好设置和定时选项。当前版本需要 macOS 11 或更高版本。]]</p>
+
+    <h2 id="fusebar">[[Use Keep Awake in FuseBar||用 FuseBar 的“保持唤醒”]]</h2>
+    <p>[[FuseBar is a free menu bar app for macOS 14 or later. Keep Awake is built into its panel and keeps the screen on, so the Mac stays awake too.||FuseBar 是一款免费的菜单栏应用，支持 macOS 14 及以上版本。面板里自带“保持唤醒”：屏幕保持常亮，Mac 也就不会睡眠。]]</p>
+    <ol>
+      <li>[[Click the FuseBar ring in the menu bar.||点击菜单栏上的 FuseBar 圆环。]]</li>
+      <li>[[Open the Keep Awake row. In Coding layout, which has no such row, type “keep awake” in the search box and pick Keep Awake or Keep Awake for 1 Hour.||打开“保持唤醒”这一行。编码布局没有这一行，在搜索框输入“保持唤醒”，选“保持唤醒”或“保持唤醒 1 小时”即可。]]</li>
+      <li>[[Choose Infinite, 1 hr, 5 hr, or Until… with a time of day. Choose Off to stop.||选择“不限时”、1 小时、5 小时，或“直到…”并设定时刻；选“关闭”停止。]]</li>
+    </ol>
+    <figure class="doc__figure"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/img/side-keep-awake-dark{{shot}}.webp"><img src="/assets/img/side-keep-awake{{shot}}.webp" alt="[[FuseBar panel with the Keep Awake side menu and its duration choices (sample data)||FuseBar 面板与“保持唤醒”侧边菜单中的时长选项（示例数据）]]" loading="lazy" width="1276" height="988"></picture><figcaption>[[The Keep Awake side menu, shown with sample data.||“保持唤醒”侧边菜单（示例数据）。]]</figcaption></figure>
+    <p>[[FuseBar stops the session by itself if the Mac runs hot. A session that was running when you quit FuseBar resumes at the next launch unless its end time has passed. A script can stop the session with <code>open "fusebar://awake/stop"</code>; there is deliberately no link that starts a session.||Mac 过热时，FuseBar 会自动停止保持唤醒。退出 FuseBar 时仍在运行的会话，下次启动会继续，除非设定的结束时间已过。脚本可以用 <code>open "fusebar://awake/stop"</code> 结束会话；出于安全考虑，没有用于开启的链接。]]</p>
+
+    <h2 id="limits">[[What happens when you close the lid||合上屏幕会怎样]]</h2>
+    <p>[[FuseBar's Keep Awake does not cover a closed lid: the Mac goes to sleep, even mid-session. If a download or build has to continue, leave the lid open. FuseBar also does not change the sleep settings in System Settings.||FuseBar 的“保持唤醒”管不了合盖：即使会话正在进行，合上屏幕后 Mac 也会睡眠。下载或编译需要继续时，请不要合盖。FuseBar 也不会修改“系统设置”里的睡眠选项。]]</p>
+
+    <h2 id="compare">[[Which option to use||该用哪一种]]</h2>
+    <div class="doc__table">
+      <table>
+        <thead><tr><th scope="col">[[Option||办法]]</th><th scope="col">[[Good for||适合]]</th><th scope="col">[[How it ends||如何结束]]</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">[[System Settings||系统设置]]</th><td>[[A permanent habit, nothing to install||长期习惯，无需安装]]</td><td>[[You change the setting back||手动改回设置]]</td></tr>
+          <tr><th scope="row"><code>caffeinate</code></th><td>[[Terminal users and scripted tasks||习惯用终端、给脚本任务用]]</td><td>[[Control-C, a timeout, or the command finishing||Control-C、超时，或所跟随的命令结束]]</td></tr>
+          <tr><th scope="row">Caffeine</th><td>[[A single-purpose menu bar switch||只要一个菜单栏开关]]</td><td>[[Click again, or a set duration||再点一下，或到达设定时长]]</td></tr>
+          <tr><th scope="row">FuseBar</th><td>[[Keep-awake next to sound, Bluetooth and app switching||希望和声音、蓝牙、应用切换放在一处]]</td><td>[[Off, a timer, or a hot Mac||手动关闭、到时，或 Mac 过热]]</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="doc__faq" id="faq">
+      <h2>[[Common questions||常见问题]]</h2>
+      <div class="faq__item" id="lid-closed">
+        <h3>[[Can FuseBar keep a MacBook awake with the lid closed?||FuseBar 能让 MacBook 合盖不睡眠吗？]]</h3>
+        <p>[[No. Closing the lid still sleeps the Mac while Keep Awake is running.||不能。即使“保持唤醒”正在运行，合上屏幕后 Mac 仍会睡眠。]]</p>
+      </div>
+      <div class="faq__item" id="screen-off-mac-on">
+        <h3>[[How do I turn the screen off but keep the Mac running?||怎样关闭屏幕但让 Mac 继续运行？]]</h3>
+        <p>[[Let the display turn off, and turn on the “Prevent automatic sleeping” option under Battery &gt; Options or Energy. In Terminal, <code>caffeinate -i</code> prevents idle sleep without keeping the display on.||让显示器照常关闭，同时在“电池 &gt; 选项”或“能耗”里开启“防止自动进入睡眠”。终端里的 <code>caffeinate -i</code> 只阻止闲置睡眠，不强制屏幕常亮。]]</p>
+      </div>
+      <div class="faq__item" id="built-in-command">
+        <h3>[[Is there a built-in Mac command to prevent sleep?||Mac 有没有自带的防睡眠命令？]]</h3>
+        <p>[[Yes, <code>caffeinate</code>. It is part of macOS, and <code>man caffeinate</code> lists its options.||有，就是 <code>caffeinate</code>。它是 macOS 的一部分，用 <code>man caffeinate</code> 可以查看全部参数。]]</p>
+      </div>
+      <div class="faq__item" id="caffeine-alternative">
+        <h3>[[Can FuseBar replace Caffeine?||FuseBar 可以代替 Caffeine 吗？]]</h3>
+        <p>[[For keeping the screen on and the Mac awake, yes, with timed or unlimited sessions. If a sleep switch is all you want, Caffeine is the smaller tool.||如果需求是屏幕常亮、Mac 不睡眠，可以，支持定时和不限时。如果只要一个防睡眠开关，Caffeine 更小巧。]]</p>
+      </div>
+    </section>
+
+    <h2 id="sources">[[Sources||资料来源]]</h2>
+    <p>[[Checked on <time datetime="{{checked}}">{{checked}}</time>. <code>caffeinate</code> options are from its manual page in macOS.||核对日期：<time datetime="{{checked}}">{{checked}}</time>。<code>caffeinate</code> 参数依据 macOS 自带的手册页。]]</p>
+    <ul>
+      <li><a href="[[https://support.apple.com/guide/mac-help/mchle41a6ccd/mac||https://support.apple.com/zh-cn/guide/mac-help/mchle41a6ccd/mac]]">[[Apple: Set sleep and wake settings for your Mac||Apple：设定 Mac 的睡眠和唤醒设置]]</a></li>
+      <li><a href="https://support.apple.com/guide/mac-help/mchle41a6ccd/14.0/mac/14.0">[[Apple: the same guide for macOS 14||Apple：同一页面的 macOS 14 版本（英文）]]</a></li>
+      <li><a href="https://www.caffeine-app.net/">caffeine-app.net</a></li>
+    </ul>
+    <p><a class="btn btn-primary" href="{{download_url}}">[[Download FuseBar for macOS||下载 FuseBar（macOS）]]</a></p>
+    {{related}}
+  </main>

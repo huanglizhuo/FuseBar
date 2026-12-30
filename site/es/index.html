@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FuseBar: barra de menús de Mac gratis, sonido y Bluetooth</title>
+  <meta name="description" content="App gratis para la barra de menús del Mac: estado, apps, sonido, Bluetooth, fuentes de entrada y Mantener activo en un anillo. macOS 14+, notarizada.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://fusebar.clothpath.com/es/">
+  <link rel="alternate" hreflang="en" href="https://fusebar.clothpath.com/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://fusebar.clothpath.com/zh/">
+  <link rel="alternate" hreflang="ja" href="https://fusebar.clothpath.com/ja/">
+  <link rel="alternate" hreflang="fr" href="https://fusebar.clothpath.com/fr/">
+  <link rel="alternate" hreflang="es" href="https://fusebar.clothpath.com/es/">
+  <link rel="alternate" hreflang="x-default" href="https://fusebar.clothpath.com/">
+  <link rel="alternate" type="text/markdown" href="/es/index.md">
+  <meta property="og:site_name" content="FuseBar">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:title" content="FuseBar: barra de menús de Mac gratis, sonido y Bluetooth">
+  <meta property="og:description" content="App gratis para la barra de menús del Mac: estado, apps, sonido, Bluetooth, fuentes de entrada y Mantener activo en un anillo. macOS 14+, notarizada.">
+  <meta property="og:url" content="https://fusebar.clothpath.com/es/">
+  <meta property="og:image" content="https://fusebar.clothpath.com/assets/img/og-es.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FuseBar, una app gratis para la barra de menús del Mac, con su panel con datos de ejemplo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FuseBar: barra de menús de Mac gratis, sonido y Bluetooth">
+  <meta name="twitter:description" content="App gratis para la barra de menús del Mac: estado, apps, sonido, Bluetooth, fuentes de entrada y Mantener activo en un anillo. macOS 14+, notarizada.">
+  <meta name="twitter:image" content="https://fusebar.clothpath.com/assets/img/og-es.png">
+  <meta name="twitter:image:alt" content="FuseBar, una app gratis para la barra de menús del Mac, con su panel con datos de ejemplo">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/icon-48.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="Versiones de FuseBar" href="/feed.xml">
+  <style>
+:root {
+color-scheme: light;
+--color-paper: oklch(98.5% 0.004 250);
+--color-paper-2: oklch(96.2% 0.006 252);
+--color-ink: oklch(23% 0.02 258);
+--color-body: oklch(31% 0.016 257);
+--color-muted: oklch(42% 0.013 257);
+--color-rule: oklch(89% 0.007 252);
+--color-rule-strong: oklch(60% 0.012 256);
+--color-accent: oklch(50% 0.19 256);
+--color-accent-hover: oklch(44% 0.19 256);
+--color-accent-link: oklch(47% 0.19 256);
+--color-accent-ink: oklch(98.5% 0.004 250);
+--color-focus: oklch(47% 0.19 256);
+--color-graphite: oklch(22% 0.016 260);
+--color-graphite-2: oklch(27% 0.016 260);
+--color-graphite-rule: oklch(36% 0.015 260);
+--color-ink-on-dark: oklch(94% 0.006 255);
+--color-muted-on-dark: oklch(76% 0.012 256);
+--color-accent-on-dark: oklch(75% 0.14 256);
+--color-accent-border-dark: oklch(68% 0.15 256);
+--color-shadow-whisper: 0 1px 2px oklch(24% 0.02 258 / 0.06);
+--font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei", sans-serif;
+--font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei", sans-serif;
+--font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+--text-display: clamp(2.25rem, 2.6vw + 1.5rem, 3.5rem);
+--text-title: clamp(1.625rem, 2.4vw + 0.75rem, 2.25rem);
+--text-lg: 1.25rem;
+--text-body: 1rem;
+--text-sm: 0.875rem;
+--text-xs: 0.75rem;
+--space-3xs: 0.125rem;
+--space-2xs: 0.25rem;
+--space-xs: 0.5rem;
+--space-sm: 0.75rem;
+--space-md: 1rem;
+--space-lg: 1.5rem;
+--space-xl: 2.5rem;
+--space-2xl: 4rem;
+--space-3xl: 6rem;
+--space-4xl: 8rem;
+--radius-xs: 4px;
+--radius-sm: 6px;
+--radius-md: 8px;
+--radius-panel: 14px;
+--rule-thin: 1px solid var(--color-rule);
+--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+--ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+--dur-micro: 120ms;
+--dur-short: 220ms;
+--dur-long: 420ms;
+--z-base: 1;
+--z-raised: 10;
+--z-dropdown: 100;
+--z-sticky: 200;
+--measure: 62ch;
+--container: 74rem;
+--hit-min: 44px;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+color-scheme: dark;
+--color-paper: oklch(16.5% 0.01 258);
+--color-paper-2: oklch(20% 0.012 258);
+--color-ink: oklch(94% 0.006 255);
+--color-body: oklch(85% 0.01 256);
+--color-muted: oklch(73% 0.012 256);
+--color-rule: oklch(29% 0.012 258);
+--color-rule-strong: oklch(60% 0.012 256);
+--color-accent: oklch(50% 0.19 256);
+--color-accent-hover: oklch(45% 0.19 256);
+--color-accent-link: oklch(75% 0.13 256);
+--color-accent-ink: oklch(98.5% 0.004 250);
+--color-focus: oklch(75% 0.13 256);
+}
+}
+*,
+*::before,
+*::after {
+box-sizing: border-box;
+}
+html {
+overflow-x: clip;
+scroll-behavior: smooth;
+background: var(--color-paper);
+color: var(--color-body);
+}
+body {
+margin: 0;
+overflow-x: clip;
+background: var(--color-paper);
+color: var(--color-body);
+font-family: var(--font-body);
+font-size: var(--text-body);
+font-weight: 400;
+line-height: 1.6;
+-webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3 {
+margin: 0;
+color: var(--color-ink);
+font-family: var(--font-display);
+font-style: normal;
+font-weight: 600;
+line-height: 1.12;
+letter-spacing: -0.025em;
+overflow-wrap: anywhere;
+min-width: 0;
+}
+p {
+margin: 0;
+max-width: var(--measure);
+}
+a {
+color: var(--color-accent-link);
+text-decoration-thickness: 1px;
+text-underline-offset: 0.2em;
+}
+button {
+font: inherit;
+color: inherit;
+cursor: pointer;
+}
+button:disabled,
+[aria-disabled="true"] {
+opacity: 0.55;
+cursor: not-allowed;
+}
+img {
+display: block;
+max-width: 100%;
+height: auto;
+}
+picture {
+display: block;
+max-width: 100%;
+}
+:focus-visible {
+outline: 2px solid var(--color-focus);
+outline-offset: 3px;
+}
+.dark-band :focus-visible {
+outline-color: var(--color-accent-on-dark);
+}
+.container {
+width: 100%;
+max-width: var(--container);
+margin-inline: auto;
+padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+[id] {
+scroll-margin-top: 4.5rem;
+}
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: var(--space-xs);
+min-height: var(--hit-min);
+padding-inline: var(--space-md);
+border: 1px solid transparent;
+border-radius: var(--radius-sm);
+font-family: var(--font-body);
+font-size: var(--text-sm);
+font-weight: 500;
+line-height: 1.2;
+white-space: nowrap;
+text-decoration: none;
+transition: background-color var(--dur-micro) var(--ease-out),
+border-color var(--dur-micro) var(--ease-out),
+transform var(--dur-micro) var(--ease-out);
+}
+.btn:active {
+transform: translateY(1px);
+}
+.btn[disabled],
+.btn.is-disabled {
+opacity: 0.55;
+pointer-events: none;
+}
+.btn-primary {
+background: var(--color-accent);
+color: var(--color-accent-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+.btn-primary:hover {
+background: var(--color-accent-hover);
+}
+}
+.link-inline {
+display: inline-flex;
+align-items: center;
+min-height: var(--hit-min);
+font-size: var(--text-sm);
+font-weight: 500;
+line-height: 1.2;
+white-space: nowrap;
+text-decoration: underline;
+text-decoration-color: var(--color-rule-strong);
+transition: text-decoration-color var(--dur-micro) var(--ease-out),
+color var(--dur-micro) var(--ease-out);
+}
+.link-inline:active {
+color: var(--color-accent-hover);
+}
+@media (hover: hover) and (pointer: fine) {
+.link-inline:hover {
+color: var(--color-accent-hover);
+text-decoration-color: currentColor;
+}
+}
+.kbd {
+display: inline-flex;
+align-items: center;
+min-height: 1.5rem;
+padding-inline: var(--space-2xs);
+border: var(--rule-thin);
+border-bottom-width: 2px;
+border-radius: var(--radius-xs);
+background: var(--color-paper);
+color: var(--color-ink);
+font-family: var(--font-mono);
+font-size: var(--text-xs);
+line-height: 1.2;
+white-space: nowrap;
+}
+.nav {
+position: sticky;
+top: 0;
+z-index: var(--z-sticky);
+background: var(--color-paper);
+border-bottom: var(--rule-thin);
+}
+.nav__inner {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: var(--space-md);
+min-height: 4rem;
+}
+.brand {
+display: inline-flex;
+align-items: center;
+gap: var(--space-xs);
+color: var(--color-ink);
+font-family: var(--font-display);
+font-size: var(--text-lg);
+font-weight: 600;
+line-height: 1;
+letter-spacing: -0.02em;
+text-decoration: none;
+white-space: nowrap;
+}
+.brand img {
+width: 1.5rem;
+height: 1.5rem;
+}
+.nav__links {
+display: flex;
+gap: var(--space-sm);
+margin-left: auto;
+}
+.nav__right {
+display: flex;
+align-items: center;
+gap: var(--space-sm);
+}
+.lang-menu {
+position: relative;
+}
+.lang-menu summary {
+list-style: none;
+cursor: pointer;
+}
+.lang-menu summary::-webkit-details-marker {
+display: none;
+}
+.lang-menu ul {
+position: absolute;
+top: calc(100% + var(--space-2xs));
+right: 0;
+min-width: 9rem;
+margin: 0;
+padding: var(--space-2xs);
+list-style: none;
+border: var(--rule-thin);
+border-radius: var(--radius-md);
+background: var(--color-paper);
+box-shadow: var(--color-shadow-whisper);
+}
+.lang-menu li a {
+display: flex;
+align-items: center;
+min-height: var(--hit-min);
+padding-inline: var(--space-sm);
+color: var(--color-ink);
+font-size: var(--text-sm);
+text-decoration: none;
+}
+.lang-menu [aria-current] {
+font-weight: 600;
+}
+.nav-link {
+display: inline-flex;
+align-items: center;
+min-height: var(--hit-min);
+padding-inline: var(--space-xs);
+color: var(--color-body);
+font-size: var(--text-sm);
+line-height: 1;
+white-space: nowrap;
+text-decoration: none;
+transition: color var(--dur-micro) var(--ease-out);
+}
+.nav-link:active {
+color: var(--color-accent-hover);
+}
+@media (hover: hover) and (pointer: fine) {
+.nav-link:hover {
+color: var(--color-accent-link);
+}
+}
+.lang-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: var(--space-xs);
+min-height: var(--hit-min);
+padding-inline: var(--space-sm);
+border: 1px solid var(--color-rule-strong);
+border-radius: var(--radius-sm);
+background: transparent;
+color: var(--color-ink);
+font-size: var(--text-sm);
+font-weight: 500;
+line-height: 1;
+white-space: nowrap;
+text-decoration: none;
+transition: border-color var(--dur-micro) var(--ease-out),
+color var(--dur-micro) var(--ease-out),
+transform var(--dur-micro) var(--ease-out);
+}
+.lang-btn:active {
+transform: translateY(1px);
+}
+@media (hover: hover) and (pointer: fine) {
+.lang-btn:hover {
+border-color: var(--color-accent-link);
+color: var(--color-accent-link);
+}
+}
+.globe-icon {
+width: 1.125rem;
+height: 1.125rem;
+flex: none;
+}
+.hero {
+padding-block: var(--space-2xl) var(--space-3xl);
+}
+.hero__grid {
+display: grid;
+grid-template-columns: minmax(0, 1fr);
+gap: var(--space-xl);
+align-items: center;
+}
+.hero__title {
+font-size: var(--text-display);
+letter-spacing: -0.04em;
+max-width: 14ch;
+text-wrap: balance;
+}
+html[lang="zh-Hans"] h2 {
+word-break: keep-all;
+text-wrap: wrap;
+}
+html[lang="zh-Hans"] .hero__title {
+font-size: clamp(2rem, 2.4vw + 1.5rem, 3.25rem);
+max-width: 10em;
+letter-spacing: -0.02em;
+text-wrap: wrap;
+word-break: keep-all;
+}
+:is(h1, h2, h3):lang(ja) {
+line-break: strict;
+word-break: auto-phrase;
+}
+html[lang="ja"] .hero__title {
+font-size: min(7.6vw, 2.375rem);
+max-width: none;
+letter-spacing: -0.02em;
+}
+.hero__tagline {
+margin-top: var(--space-md);
+color: var(--color-accent-link);
+font-size: var(--text-lg);
+font-weight: 600;
+}
+.hero__more {
+margin-top: var(--space-sm);
+color: var(--color-muted);
+}
+.hero__meta--version {
+margin-top: var(--space-2xs);
+}
+.hero__lede {
+margin-top: var(--space-sm);
+color: var(--color-body);
+font-size: var(--text-lg);
+line-height: 1.55;
+}
+.hero__actions {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: var(--space-sm) var(--space-lg);
+margin-top: var(--space-xl);
+}
+.hero__meta {
+margin-top: var(--space-md);
+color: var(--color-muted);
+font-size: var(--text-sm);
+}
+.hero__figure {
+margin: 0;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: var(--space-sm);
+}
+.hero__figure picture {
+display: flex;
+justify-content: center;
+width: 100%;
+}
+.hero__figure img {
+width: min(100%, 26rem);
+border-radius: var(--radius-panel);
+}
+figure figcaption {
+color: var(--color-muted);
+font-size: var(--text-sm);
+}
+.tour {
+padding-block: var(--space-2xl) var(--space-3xl);
+border-top: var(--rule-thin);
+}
+.tour-item {
+display: grid;
+grid-template-columns: minmax(0, 1fr);
+gap: var(--space-xl);
+align-items: center;
+padding-block: var(--space-2xl);
+}
+.tour-item + .tour-item {
+border-top: var(--rule-thin);
+}
+.tour-item:first-of-type {
+padding-top: var(--space-lg);
+}
+.tour-item:last-of-type {
+padding-bottom: 0;
+}
+.tour-copy {
+display: flex;
+flex-direction: column;
+gap: var(--space-md);
+}
+.tour-copy h2 {
+font-size: var(--text-title);
+max-width: 18ch;
+}
+.tour-copy > p {
+color: var(--color-body);
+}
+.key-list {
+list-style: none;
+margin: var(--space-xs) 0 0;
+padding: 0;
+display: flex;
+flex-direction: column;
+}
+.key-list li {
+display: flex;
+align-items: baseline;
+gap: var(--space-sm);
+padding-block: var(--space-xs);
+border-top: var(--rule-thin);
+color: var(--color-muted);
+font-size: var(--text-sm);
+}
+.key-list li:last-child {
+border-bottom: var(--rule-thin);
+}
+.key-list .key-label {
+flex: none;
+min-width: 5.5rem;
+color: var(--color-ink);
+font-weight: 500;
+}
+.tour-figure {
+margin: 0;
+display: flex;
+flex-direction: column;
+gap: var(--space-sm);
+}
+.tour-figure--wide {
+margin-inline: auto;
+width: 100%;
+max-width: 52rem;
+}
+.tour-figure--panel img {
+width: min(100%, 22rem);
+margin-inline: auto;
+}
+.intro {
+padding-bottom: var(--space-3xl);
+max-width: 56rem;
+}
+.intro h2,
+.doc h2,
+.faq h3 {
+font-size: var(--text-lg);
+}
+.intro__video {
+display: block;
+width: 100%;
+height: auto;
+margin-block: var(--space-md) var(--space-sm);
+border: var(--rule-thin);
+border-radius: var(--radius-panel);
+}
+.intro__desc {
+max-width: none;
+color: var(--color-muted);
+font-size: var(--text-sm);
+}
+.faq {
+padding-bottom: var(--space-3xl);
+}
+.faq__list {
+border-top: var(--rule-thin);
+}
+.faq__item {
+padding-block: var(--space-lg);
+border-bottom: var(--rule-thin);
+}
+.faq__item p {
+margin-top: var(--space-xs);
+}
+.doc {
+max-width: 52rem;
+padding-block: var(--space-2xl) var(--space-3xl);
+overflow-wrap: break-word;
+}
+.doc h1 {
+font-size: var(--text-title);
+margin-bottom: var(--space-lg);
+text-wrap: balance;
+}
+.doc h2 {
+margin-top: var(--space-xl);
+}
+.doc h2 time {
+margin-left: var(--space-xs);
+color: var(--color-muted);
+font-size: var(--text-sm);
+font-weight: 400;
+}
+.doc p,
+.doc ul {
+margin-block: var(--space-sm) 0;
+}
+.doc ul {
+padding-left: var(--space-lg);
+}
+.doc__table {
+margin-top: var(--space-lg);
+overflow-x: auto;
+}
+.doc__table table {
+width: 100%;
+border-collapse: collapse;
+table-layout: fixed;
+font-size: var(--text-sm);
+}
+.doc__table th,
+.doc__table td {
+padding: var(--space-sm) var(--space-xs);
+border-bottom: var(--rule-thin);
+text-align: left;
+vertical-align: top;
+}
+.doc__table th {
+color: var(--color-ink);
+}
+.breadcrumb ol {
+display: flex;
+flex-wrap: wrap;
+margin: 0 0 var(--space-md);
+padding: 0;
+list-style: none;
+color: var(--color-muted);
+font-size: var(--text-sm);
+}
+.breadcrumb li + li::before {
+content: "/";
+margin-inline: var(--space-xs);
+}
+.byline {
+color: var(--color-muted);
+font-size: var(--text-sm);
+}
+.doc__faq h3 {
+font-size: var(--text-body);
+}
+.doc__faq .faq__item {
+border-bottom: var(--rule-thin);
+}
+.doc__faq h2 {
+margin-bottom: var(--space-2xs);
+}
+.doc__figure {
+margin: var(--space-lg) 0 0;
+}
+.doc__figure img {
+margin-inline: auto;
+border-radius: var(--radius-panel);
+}
+.doc__figure figcaption {
+margin-top: var(--space-sm);
+text-align: center;
+}
+.tour-more {
+display: flex;
+flex-direction: column;
+gap: var(--space-xs);
+font-size: var(--text-sm);
+}
+.facts th:first-child {
+width: 34%;
+}
+.details .doc__table {
+margin-top: 0;
+}
+.compare table {
+min-width: 34rem;
+}
+.compare th:first-child {
+width: 6rem;
+}
+.table-note {
+margin-top: var(--space-md);
+color: var(--color-muted);
+font-size: var(--text-sm);
+}
+.details {
+padding-block: var(--space-2xl) var(--space-3xl);
+}
+.section-head {
+display: flex;
+flex-direction: column;
+gap: var(--space-sm);
+padding-bottom: var(--space-xl);
+}
+.section-head h2 {
+font-size: var(--text-title);
+}
+.section-head p {
+color: var(--color-muted);
+}
+.spec-list {
+margin: 0;
+border-top: var(--rule-thin);
+}
+.spec-row {
+display: grid;
+grid-template-columns: minmax(0, 1fr);
+gap: var(--space-xs);
+margin: 0;
+padding-block: var(--space-lg);
+border-bottom: var(--rule-thin);
+}
+.spec-row dt {
+color: var(--color-ink);
+font-weight: 500;
+}
+.spec-row dd {
+margin: 0;
+color: var(--color-body);
+}
+.spec-row dd.spec-note {
+color: var(--color-muted);
+font-size: var(--text-sm);
+}
+.dark-band {
+background: var(--color-graphite);
+color: var(--color-ink-on-dark);
+border-top: 1px solid var(--color-graphite-rule);
+border-bottom: 1px solid var(--color-graphite-rule);
+padding-block: var(--space-3xl);
+}
+.dark-band h2 {
+color: var(--color-ink-on-dark);
+font-size: var(--text-title);
+max-width: 20ch;
+}
+.dark-band .section-head p {
+color: var(--color-muted-on-dark);
+}
+.steps {
+list-style: none;
+margin: 0 0 var(--space-xl);
+padding: 0;
+border-top: 1px solid var(--color-graphite-rule);
+}
+.steps li {
+display: grid;
+grid-template-columns: minmax(0, 1fr);
+gap: var(--space-xs);
+padding-block: var(--space-lg);
+border-bottom: 1px solid var(--color-graphite-rule);
+}
+.step-term {
+color: var(--color-ink-on-dark);
+font-family: var(--font-display);
+font-size: var(--text-lg);
+font-weight: 600;
+}
+.step-body {
+color: var(--color-muted-on-dark);
+}
+.dark-band .btn-primary {
+background: var(--color-accent);
+border-color: var(--color-accent-border-dark);
+color: var(--color-accent-ink);
+}
+.dark-band .link-inline {
+color: var(--color-accent-on-dark);
+text-decoration-color: var(--color-graphite-rule);
+}
+.footer {
+border-top: var(--rule-thin);
+padding-block: var(--space-xl);
+}
+.footer__row {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: var(--space-xs) var(--space-sm);
+color: var(--color-muted);
+font-size: var(--text-sm);
+}
+.footer__sep {
+color: var(--color-muted);
+}
+@media (max-width: 40rem) {
+.footer__sep {
+display: none;
+}
+}
+.foot-link {
+display: inline-flex;
+align-items: center;
+min-height: var(--hit-min);
+color: var(--color-body);
+line-height: 1;
+white-space: nowrap;
+text-decoration: none;
+transition: color var(--dur-micro) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+.foot-link:hover {
+color: var(--color-accent-link);
+text-decoration: underline;
+text-underline-offset: 0.2em;
+}
+}
+.sticky-cta {
+position: fixed;
+left: 50%;
+bottom: var(--space-md);
+z-index: var(--z-dropdown);
+transform: translateX(-50%) translateY(150%);
+display: flex;
+align-items: center;
+gap: var(--space-md);
+max-width: calc(100vw - 2rem);
+padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
+border: var(--rule-thin);
+border-radius: var(--radius-md);
+background: var(--color-paper);
+box-shadow: var(--color-shadow-whisper);
+transition: transform var(--dur-short) var(--ease-out);
+}
+.sticky-cta.is-visible {
+transform: translateX(-50%) translateY(0);
+}
+.sticky-cta__note {
+color: var(--color-muted);
+font-size: var(--text-sm);
+white-space: nowrap;
+}
+@keyframes hero-in {
+from {
+opacity: 0;
+transform: translateY(8px);
+}
+to {
+opacity: 1;
+transform: none;
+}
+}
+.hero__grid > * {
+animation: hero-in var(--dur-long) var(--ease-out) backwards;
+}
+.hero__grid > *:nth-child(2) {
+animation-delay: 60ms;
+}
+@media (min-width: 40rem) {
+.spec-row {
+grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+column-gap: var(--space-lg);
+}
+.spec-row dd.spec-note {
+grid-column: 2;
+}
+.steps li {
+grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+column-gap: var(--space-lg);
+}
+}
+@media (min-width: 60rem) {
+.hero__grid {
+grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+gap: var(--space-2xl);
+}
+.tour-item {
+grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+gap: var(--space-2xl);
+}
+.tour-item--reverse {
+grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+.tour-item--reverse .tour-copy {
+order: 2;
+}
+.tour-item--reverse .tour-figure {
+order: 1;
+}
+.spec-row {
+grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) minmax(0, 20rem);
+column-gap: var(--space-xl);
+align-items: baseline;
+}
+.spec-row dd.spec-note {
+grid-column: auto;
+}
+}
+@media (max-width: 40rem) {
+.nav .container {
+padding-inline: var(--space-sm);
+}
+.nav__inner {
+flex-wrap: wrap;
+column-gap: var(--space-xs);
+row-gap: 0;
+}
+.nav__links {
+flex-wrap: wrap;
+order: 1;
+flex-basis: 100%;
+margin-left: 0;
+border-top: var(--rule-thin);
+}
+.nav__links .nav-link {
+min-width: var(--hit-min);
+}
+.lang-menu summary span {
+display: none;
+}
+[id] {
+scroll-margin-top: 7.5rem;
+}
+.nav__right {
+gap: var(--space-xs);
+}
+.nav__right .btn {
+padding-inline: var(--space-sm);
+}
+.hero {
+padding-block: var(--space-xl) var(--space-2xl);
+}
+.tour {
+padding-block: var(--space-lg) var(--space-2xl);
+}
+.tour-item {
+padding-block: var(--space-xl);
+}
+.dark-band {
+padding-block: var(--space-2xl);
+}
+.sticky-cta {
+width: calc(100vw - 2rem);
+justify-content: space-between;
+}
+.sticky-cta__note {
+overflow: hidden;
+text-overflow: ellipsis;
+}
+}
+@media (max-width: 22rem) {
+a.lang-btn .globe-icon {
+display: none;
+}
+}
+@media (pointer: coarse) {
+.btn,
+.lang-btn {
+min-height: var(--hit-min);
+}
+}
+@media (prefers-reduced-motion: reduce) {
+html {
+scroll-behavior: auto;
+}
+*,
+*::before,
+*::after {
+animation-duration: 150ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: 150ms !important;
+}
+.hero__grid > * {
+animation: none;
+}
+.sticky-cta {
+transform: translateX(-50%);
+visibility: hidden;
+}
+.sticky-cta.is-visible {
+visibility: visible;
+}
+.btn:active,
+.lang-btn:active {
+transform: none;
+}
+}
+.hero__meta--version :is(a, time) {
+white-space: nowrap;
+}
+</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://fusebar.clothpath.com/#website",
+      "name": "FuseBar",
+      "url": "https://fusebar.clothpath.com/",
+      "inLanguage": [
+        "en",
+        "zh-Hans",
+        "ja",
+        "fr",
+        "es"
+      ],
+      "publisher": {
+        "@id": "https://fusebar.clothpath.com/#author"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://fusebar.clothpath.com/#author",
+      "name": "Huang Lizhuo",
+      "alternateName": "huanglizhuo",
+      "url": "https://github.com/huanglizhuo"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://fusebar.clothpath.com/#app",
+      "name": "FuseBar",
+      "description": "FuseBar is a free, native macOS menu bar app that puts system status, app switching, sound, Bluetooth, input sources and Keep Awake into one menu bar ring.",
+      "url": "https://fusebar.clothpath.com/",
+      "image": "https://fusebar.clothpath.com/assets/img/og-en.png",
+      "screenshot": [
+        "https://fusebar.clothpath.com/assets/img/home-panel-es.webp",
+        "https://fusebar.clothpath.com/assets/img/side-wifi-es.webp",
+        "https://fusebar.clothpath.com/assets/img/search-es.webp",
+        "https://fusebar.clothpath.com/assets/img/coding-es.webp"
+      ],
+      "featureList": [
+        "Battery, Wi-Fi and sound status in one menu bar ring",
+        "Switch and open apps from one search box, by name, initials or pinyin",
+        "Switch sound outputs and connect paired Bluetooth devices",
+        "Change input sources",
+        "Keep Awake: indefinitely, 1 or 5 hours, or until a set time",
+        "Coding layout with project shortcuts"
+      ],
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 14 or later",
+      "softwareVersion": "1.6.3",
+      "fileSize": "3.2 MB",
+      "datePublished": "2026-09-15",
+      "dateModified": "2026-12-26",
+      "releaseNotes": "https://fusebar.clothpath.com/changelog/",
+      "downloadUrl": "https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "inLanguage": [
+        "en",
+        "zh-Hans",
+        "ja",
+        "fr",
+        "es"
+      ],
+      "author": {
+        "@id": "https://fusebar.clothpath.com/#author"
+      },
+      "sameAs": "https://github.com/huanglizhuo/FuseBar"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://fusebar.clothpath.com/es/#webpage",
+      "url": "https://fusebar.clothpath.com/es/",
+      "name": "FuseBar: barra de menús de Mac gratis, sonido y Bluetooth",
+      "description": "App gratis para la barra de menús del Mac: estado, apps, sonido, Bluetooth, fuentes de entrada y Mantener activo en un anillo. macOS 14+, notarizada.",
+      "inLanguage": "es",
+      "dateModified": "2026-12-30",
+      "isPartOf": {
+        "@id": "https://fusebar.clothpath.com/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://fusebar.clothpath.com/assets/img/og-es.png"
+      },
+      "about": {
+        "@id": "https://fusebar.clothpath.com/#app"
+      },
+      "mainEntity": {
+        "@id": "https://fusebar.clothpath.com/#app"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://fusebar.clothpath.com/es/#video",
+      "name": "FuseBar en 20 segundos",
+      "description": "Una animación sin sonido: una barra de menús repleta y un Dock grande, cuatro iconos de estado que se funden en un anillo, el panel que se abre, el nombre de un dispositivo escrito para conectar unos AirPods, un atajo que abre una app, el Dock que se oculta para dejar más espacio al código y el anillo que se convierte en el icono de la app. Se generó a partir de una versión anterior (1.3.2) con datos de ejemplo; no es la grabación de un Mac real.",
+      "thumbnailUrl": "https://fusebar.clothpath.com/assets/img/intro-poster.webp",
+      "uploadDate": "2026-12-27T01:43:59+08:00",
+      "duration": "PT20S",
+      "contentUrl": "https://fusebar.clothpath.com/assets/fusebar-intro.mp4"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fusebar.clothpath.com/es/#faqpage",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://fusebar.clothpath.com/es/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cómo evito que mi Mac entre en reposo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Inicia una sesión contra el reposo, que mantiene la pantalla encendida y el Mac activo hasta que la detengas o se acabe el tiempo. En FuseBar, abre Mantener activo y elige sin límite, 1 o 5 horas, o una hora concreta; al cerrar la tapa, el Mac entra igualmente en reposo. Formas de mantener activo un Mac"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo cambio rápido la salida de sonido en un Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Elige la salida desde un control de la barra de menús o escribe su nombre en un campo de búsqueda. FuseBar muestra primero las salidas usadas recientemente, incluidos los auriculares Bluetooth desconectados, y conecta y cambia en un solo paso. Cómo cambiar la salida de audio en un Mac"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo abro apps en un Mac sin el Dock?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Activa la ocultación automática del Dock y abre las apps escribiendo su nombre. El campo de búsqueda de FuseBar encuentra las apps instaladas por nombre, iniciales o pinyin, y su panel muestra hasta 12 apps abiertas. Cómo cambiar de app sin el Dock"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo oculto los iconos del sistema duplicados en la barra de menús del Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Desactívalos tú en Ajustes del Sistema → Barra de menús, o en Centro de Control en versiones anteriores de macOS. FuseBar muestra ese estado en su anillo y su panel, pero nunca cambia el ajuste por ti. Si quieres gestionar los iconos de otras apps"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿FuseBar es gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. FuseBar es gratis, sin cuenta, anuncios, suscripción ni compras dentro de la app. Se descarga desde GitHub Releases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿FuseBar oculta otros iconos de la barra de menús?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. FuseBar nunca oculta, mueve ni cambia los iconos de otras apps. Puedes ocultar tú los iconos del sistema duplicados en Ajustes del Sistema."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿En qué se diferencia FuseBar de Bartender?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bartender gestiona los iconos que ya tienes en la barra de menús. FuseBar lleva el estado del sistema y los controles habituales a su propio panel y no toca los demás iconos. Ver la comparativa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puede FuseBar sustituir a Caffeine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para mantener la pantalla encendida y el Mac activo, sí: usa Mantener activo sin límite, durante 1 o 5 horas, o hasta una hora concreta. Se detiene si el Mac se calienta demasiado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué FuseBar pide permiso de ubicación?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Solo porque macOS lo exige para mostrar los nombres de las redes Wi-Fi y buscar redes. Es opcional, y FuseBar nunca pide tus coordenadas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El Mac sigue activo con la tapa cerrada?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Al cerrar la tapa, el Mac entra igualmente en reposo, incluso con Mantener activo en marcha."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué Mac y versiones de macOS son compatibles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "macOS 14 o posterior, en Mac con chip de Apple y con Intel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿FuseBar recopila datos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. La app FuseBar no tiene analíticas ni servidores del desarrollador; las preferencias y las listas de uso reciente se quedan en tu Mac. Leer la política de privacidad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿FuseBar es de código abierto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. El código fuente es público en GitHub y cualquiera puede leerlo, pero el repositorio no tiene archivo de licencia, así que no concede los derechos que daría una licencia de código abierto, como reutilizar o redistribuir el código."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿FuseBar está en el Mac App Store?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. FuseBar no está disponible en el Mac App Store. Descárgalo desde GitHub Releases, donde las versiones están firmadas con Developer ID y notarizadas por Apple."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿FuseBar funciona en macOS 26 Tahoe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. FuseBar se desarrolla y se prueba en macOS 26 Tahoe. La versión más antigua compatible es macOS 14."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿En qué se diferencia FuseBar de Raycast o del Centro de Control?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Coinciden en algunas cosas, pero FuseBar gira en torno a un anillo en la barra de menús que muestra de un vistazo la batería, la red y el volumen, y abre un panel de estado y controles. Su campo de búsqueda abre apps y cambia de dispositivo. Raycast es un lanzador que se puede ampliar con extensiones. El Centro de Control viene con macOS y da acceso rápido a ajustes como AirDrop, Wi-Fi y los modos de concentración."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo desinstalo FuseBar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Desactiva «Abrir al iniciar sesión» en los ajustes de FuseBar, sal con el botón de encendido del panel y mueve FuseBar de Aplicaciones a la Papelera. Para eliminar también sus ajustes guardados, elige Ir → Ir a la carpeta en el Finder, abre ~/Library/Containers y tira a la Papelera la carpeta de FuseBar (com.clothpath.fusebar). Los archivos y las carpetas de proyecto que hayas añadido no se tocan. Si ocultaste iconos del sistema o activaste la ocultación automática del Dock, vuelve a cambiarlo en Ajustes del Sistema."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="#top" aria-label="FuseBar">
+        <img src="/assets/img/icon-48.png" alt="" width="24" height="24">
+        <span>FuseBar</span>
+      </a>
+      <nav class="nav__links" aria-label="Navegación de la página">
+        <a class="nav-link" href="#tour">Funciones</a>
+        <a class="nav-link" href="#details">Detalles</a>
+        <a class="nav-link" href="#faq">Preguntas frecuentes</a>
+      </nav>
+      <div class="nav__right">
+        <details class="lang-menu">
+          <summary class="lang-btn" aria-label="Español — Idioma">
+          <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+            <path d="M3 12h18"></path>
+          </svg>
+          <span>Español</span>
+          </summary>
+          <ul>
+            <li><a href="/" hreflang="en" lang="en" data-lang="en">English</a></li>
+            <li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a></li>
+            <li><a href="/ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li>
+            <li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li>
+            <li><a href="/es/" hreflang="es" lang="es" data-lang="es" aria-current="true">Español</a></li>
+          </ul>
+        </details>
+        <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">Descargar</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero__grid">
+        <div>
+          <h1 class="hero__title" id="hero-title">FuseBar, una app gratis para la barra de menús del Mac</h1>
+          <p class="hero__tagline">Más espacio para el código.</p>
+          <p class="hero__lede">FuseBar es una app nativa y gratuita para la barra de menús de macOS que reúne en un solo anillo el estado del sistema, el cambio de apps, el sonido, Bluetooth, las fuentes de entrada y Mantener activo.</p>
+          <p class="hero__more">Oculta el Dock y los iconos del sistema duplicados, y accede a todo desde ese anillo.</p>
+          <div class="hero__actions">
+            <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">Descargar para macOS</a>
+            <a class="link-inline" href="https://github.com/huanglizhuo/FuseBar">Código en GitHub ↗</a>
+          </div>
+          <p class="hero__meta">Gratis · macOS 14 o posterior · chip de Apple &amp; Intel · notarizada por Apple</p>
+          <p class="hero__meta hero__meta--version">Versión 1.6.3 · <time datetime="2026-12-26">publicada el 26 de diciembre de 2026</time> · <a href="/changelog/">Historial de cambios</a></p>
+        </div>
+        <figure class="hero__figure">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/home-panel-dark-es.webp">
+            <img src="/assets/img/home-panel-es.webp" alt="Panel de inicio de FuseBar con apps abiertas, búsqueda, filas de estado y control de volumen (datos de ejemplo)" width="632" height="956" fetchpriority="high">
+          </picture>
+          <figcaption>El panel de inicio, generado por la app con datos de ejemplo.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="intro container" aria-labelledby="intro-title">
+      <h2 id="intro-title">FuseBar en 20 segundos</h2>
+      <video class="intro__video" controls muted playsinline preload="none" poster="/assets/img/intro-poster.webp" width="800" height="450" aria-describedby="intro-desc">
+        <source src="/assets/fusebar-intro.mp4" type="video/mp4">
+        <a href="/assets/fusebar-intro.mp4">Descargar el vídeo de presentación (MP4)</a>
+      </video>
+      <p class="intro__desc" id="intro-desc">Una animación sin sonido: una barra de menús repleta y un Dock grande, cuatro iconos de estado que se funden en un anillo, el panel que se abre, el nombre de un dispositivo escrito para conectar unos AirPods, un atajo que abre una app, el Dock que se oculta para dejar más espacio al código y el anillo que se convierte en el icono de la app. Se generó a partir de una versión anterior (1.3.2) con datos de ejemplo; no es la grabación de un Mac real.</p>
+    </section>
+
+    <section class="tour container" id="tour" aria-label="Recorrido por la app">
+      <article class="tour-item">
+        <div class="tour-copy">
+          <h2>Cambia de Wi-Fi, Bluetooth y salida de sonido desde los menús laterales</h2>
+          <p>Sonido, Wi-Fi, Bluetooth, Batería, Fuente de entrada y Mantener activo se abren junto al panel. Las salidas de sonido se ordenan por uso reciente (incluidos los auriculares Bluetooth desconectados) y mantienen su posición mientras el menú está abierto.</p>
+          <ul class="key-list">
+            <li><span class="key-label">Salida</span><span>Conecta unos auriculares Bluetooth enlazados y cambia la salida en un solo paso.</span></li>
+            <li><span class="key-label">Wi-Fi</span><span>Conéctate a redes personales; el permiso para ver los nombres de red es opcional.</span></li>
+            <li><span class="key-label">Mantener activo</span><span>Como caffeinate: sin límite, 1 o 5 horas, o hasta una hora concreta, y se detiene si el Mac se calienta demasiado. Al cerrar la tapa, el Mac entra igualmente en reposo.</span></li>
+          </ul>
+          <p class="tour-more"><a href="/switch-audio-output-mac/">Cómo cambiar la salida de audio en un Mac</a>
+            <a href="/keep-mac-awake/">Cómo evitar que un Mac entre en reposo</a></p>
+        </div>
+        <figure class="tour-figure tour-figure--wide">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/side-wifi-dark-es-640.webp 640w, /assets/img/side-wifi-dark-es.webp 1276w" sizes="(min-width: 74rem) 37.5rem, (min-width: 60rem) 50vw, (min-width: 57rem) 52rem, (min-width: 32rem) 92vw, calc(100vw - 2.5rem)">
+            <img src="/assets/img/side-wifi-es.webp" srcset="/assets/img/side-wifi-es-640.webp 640w, /assets/img/side-wifi-es.webp 1276w" sizes="(min-width: 74rem) 37.5rem, (min-width: 60rem) 50vw, (min-width: 57rem) 52rem, (min-width: 32rem) 92vw, calc(100vw - 2.5rem)" alt="Panel principal de FuseBar junto al menú lateral de Wi-Fi (datos de ejemplo)" loading="lazy" width="1276" height="988">
+          </picture>
+          <figcaption>El menú lateral se abre junto a su fila y pasa al otro lado cerca del borde de la pantalla.</figcaption>
+        </figure>
+      </article>
+
+      <article class="tour-item tour-item--reverse" id="tour-end">
+        <div class="tour-copy">
+          <h2>Abre apps y conecta dispositivos escribiendo</h2>
+          <p>Escribe un nombre y pulsa Retorno. Un único campo de búsqueda abre las apps instaladas por nombre, iniciales o pinyin; además cambia la salida de sonido, conecta dispositivos Bluetooth, cambia de fuente de entrada y abre paneles de Ajustes del Sistema.</p>
+          <ul class="key-list">
+            <li><span class="key-label">Apertura rápida</span><span>Graba un atajo global que abre FuseBar con el cursor en el campo de búsqueda.</span></li>
+            <li><span class="key-label"><kbd class="kbd">↵</kbd></span><span>Ejecuta el resultado; su categoría y su acción aparecen junto al nombre.</span></li>
+            <li><span class="key-label"><kbd class="kbd">→</kbd> <kbd class="kbd">←</kbd></span><span>Abre un menú lateral de estado o vuelve atrás.</span></li>
+            <li><span class="key-label"><kbd class="kbd">⌘1–9</kbd></span><span>Cambia entre las nueve primeras apps abiertas sin cerrar el menú.</span></li>
+          </ul>
+          <p class="tour-more"><a href="/open-mac-apps-by-typing/">Cómo abrir apps del Mac escribiendo</a></p>
+        </div>
+        <figure class="tour-figure tour-figure--panel">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/search-dark-es.webp">
+            <img src="/assets/img/search-es.webp" alt="La búsqueda de FuseBar muestra salidas de sonido y un dispositivo Bluetooth, cada uno con su acción (datos de ejemplo)" loading="lazy" width="632" height="730">
+          </picture>
+          <figcaption>Los resultados de sonido y Bluetooth indican qué hará Retorno antes de que lo pulses.</figcaption>
+        </figure>
+      </article>
+
+      <article class="tour-item">
+        <div class="tour-copy">
+          <h2>Oculta el Dock y ten apps y proyectos a mano</h2>
+          <p>La vista de código sustituye las filas de estado por iconos compactos y accesos directos del proyecto actual: abre su carpeta, su URL de vista previa o su repositorio en las apps que ya usas.</p>
+          <ul class="key-list">
+            <li><span class="key-label">Apps</span><span>Hasta doce apps abiertas, las más recientes primero; clic derecho para salir.</span></li>
+            <li><span class="key-label">Proyectos</span><span>Ábrelos en Finder, VS Code, Cursor, Zed, Xcode o Terminal.</span></li>
+            <li><span class="key-label">Batería baja</span><span>Con menos del 20 % y sin corriente, el icono pasa a ser el porcentaje en rojo con un signo de exclamación; se puede desactivar en Ajustes.</span></li>
+          </ul>
+          <p class="tour-more"><a href="/switch-apps-without-dock/">Cómo cambiar de app sin el Dock</a></p>
+        </div>
+        <figure class="tour-figure tour-figure--panel">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/coding-dark-es.webp">
+            <img src="/assets/img/coding-es.webp" alt="Vista de código de FuseBar con apps abiertas, iconos de estado compactos y accesos del proyecto (datos de ejemplo)" loading="lazy" width="632" height="792">
+          </picture>
+          <figcaption>La vista de código deja el estado en una fila y coloca al lado el proyecto actual.</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section class="details container" id="details" aria-labelledby="details-title">
+      <div class="section-head">
+        <h2 id="details-title">Funciones, privacidad y límites de FuseBar</h2>
+        <p>Lo que hace y lo que no toca, según el comportamiento actual de la app.</p>
+      </div>
+      <dl class="spec-list">
+        <div class="spec-row">
+          <dt>Gratis y nativa</dt>
+          <dd>Creada con Swift y AppKit. Binario universal, firmado con Developer ID y notarizado por Apple.</dd>
+          <dd class="spec-note">Sin cuenta, anuncios, suscripción ni analíticas. Nunca busca actualizaciones en segundo plano.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>El anillo de la barra de menús</dt>
+          <dd>El arco exterior es la batería; en el centro, Wi-Fi o sonido; debajo, cuatro puntos de volumen y un indicador del estado prioritario.</dd>
+          <dd class="spec-note">Los datos que no puede obtener quedan en blanco o como desconocidos; nunca se adivinan.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Cinco idiomas</dt>
+          <dd>La app está disponible en inglés, chino simplificado, japonés, francés y español.</dd>
+          <dd class="spec-note">Sigue los idiomas preferidos de tu Mac.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Fuentes de entrada</dt>
+          <dd>Elige cualquier fuente de entrada activada por su icono nativo. Tras el cambio, el anillo puede mostrarla un momento o dejarla visible.</dd>
+          <dd class="spec-note">Los cambios de modo dentro de un método de entrada de terceros pueden no cambiar la fuente de entrada del sistema.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Datos locales y permisos</dt>
+          <dd>Las preferencias y las listas de uso reciente se quedan en los ajustes locales de tu Mac. El diagnóstico copiado omite los nombres de dispositivos, redes y proyectos.</dd>
+          <dd class="spec-note">El permiso de Bluetooth es opcional. La ubicación solo se pide para los nombres de redes Wi-Fi, nunca para las coordenadas.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Barra de menús y Dock</dt>
+          <dd>Tú ocultas los iconos del sistema duplicados en Ajustes del Sistema y activas la ocultación automática del Dock, en los paneles de ajustes que enlaza la app.</dd>
+          <dd class="spec-note">FuseBar nunca mueve ni oculta otros elementos de la barra de menús, no inyecta nada en ellos y nunca cambia los ajustes del Dock.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Límites de red y hardware</dt>
+          <dd>El estado de Wi-Fi indica la conexión, no si hay acceso a Internet.</dd>
+          <dd class="spec-note">Algunos accesorios Bluetooth LE y los dispositivos cuyo volumen solo se controla desde el propio aparato tienen limitaciones.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="details container" id="facts" aria-labelledby="facts-title">
+      <div class="section-head">
+        <h2 id="facts-title">Precio, requisitos y descarga de FuseBar</h2>
+      </div>
+      <div class="doc__table facts">
+        <table>
+          <thead><tr><th scope="col">Dato</th><th scope="col">FuseBar</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Precio</th><td>0 $, sin compras dentro de la app</td></tr>
+            <tr><th scope="row">Versión actual</th><td>1.6.3, publicada el <time datetime="2026-12-26">26 de diciembre de 2026</time></td></tr>
+            <tr><th scope="row">Descargar</th><td><a href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">FuseBar 1.6.3 ZIP</a> (3.2 MB)</td></tr>
+            <tr><th scope="row">Sistema</th><td>macOS 14 o posterior</td></tr>
+            <tr><th scope="row">Procesadores</th><td>Chip de Apple e Intel</td></tr>
+            <tr><th scope="row">Idiomas de la interfaz</th><td>Inglés, chino simplificado, japonés, francés y español</td></tr>
+            <tr><th scope="row">Permisos</th><td>Bluetooth y Localización, ambos opcionales</td></tr>
+            <tr><th scope="row">Distribución</th><td>GitHub Releases, firmada con Developer ID y notarizada por Apple</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Última comprobación de los datos: <time datetime="2026-12-27">2026-12-27</time></p>
+    </section>
+
+    <section class="details container" id="compare" aria-labelledby="compare-title">
+      <div class="section-head">
+        <h2 id="compare-title">¿FuseBar, Bartender o Caffeine?</h2>
+        <p>Son herramientas de distinto tipo. FuseBar no sustituye a un gestor de la barra de menús.</p>
+      </div>
+      <div class="doc__table compare" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Aspecto</th><th scope="col">FuseBar</th><th scope="col">Gestores de la barra de menús, como Bartender</th><th scope="col">Herramientas contra el reposo, como Caffeine</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Función principal</th><td>Estado, cambio de apps y control de dispositivos en un solo panel</td><td>Gestionar qué elementos se muestran en la barra de menús</td><td>Evitar que el Mac entre en reposo, que se atenúe la pantalla o que se active el salvapantallas</td></tr>
+            <tr><th scope="row">Oculta los iconos de otras apps</th><td>No</td><td>Sí</td><td>No figura entre sus funciones</td></tr>
+            <tr><th scope="row">Mantiene el Mac activo</th><td>Sí, con Mantener activo; al cerrar la tapa, el Mac entra igualmente en reposo</td><td>No figura entre sus funciones</td><td>Sí, con límite de tiempo opcional</td></tr>
+            <tr><th scope="row">Precio</th><td>Gratis</td><td>Bartender es de pago, con prueba gratuita</td><td>Caffeine es de código abierto (licencia MIT); su web no indica ningún precio</td></tr>
+            <tr><th scope="row">Elígelo si</th><td>Quieres el estado y los controles habituales en un solo sitio</td><td>Quieres ocultar o reordenar los iconos de otras apps</td><td>Solo quieres un interruptor en la barra de menús que evite el reposo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Fuentes: los datos de Bartender proceden de nuestra <a href="/fusebar-vs-bartender/">comparativa entre FuseBar y Bartender</a>, que enlaza a su web oficial; los de Caffeine, de <a href="https://www.caffeine-app.net/">caffeine-app.net</a>. Comprobado el <time datetime="2026-12-27">2026-12-27</time></p>
+    </section>
+
+    <section class="faq container" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">Preguntas sobre FuseBar</h2>
+      </div>
+      <div class="faq__list">
+        <div class="faq__item" id="stop-mac-sleeping">
+          <h3>¿Cómo evito que mi Mac entre en reposo?</h3>
+          <p>Inicia una sesión contra el reposo, que mantiene la pantalla encendida y el Mac activo hasta que la detengas o se acabe el tiempo. En FuseBar, abre Mantener activo y elige sin límite, 1 o 5 horas, o una hora concreta; al cerrar la tapa, el Mac entra igualmente en reposo. <a href="/keep-mac-awake/">Formas de mantener activo un Mac</a></p>
+        </div>
+        <div class="faq__item" id="switch-sound-output">
+          <h3>¿Cómo cambio rápido la salida de sonido en un Mac?</h3>
+          <p>Elige la salida desde un control de la barra de menús o escribe su nombre en un campo de búsqueda. FuseBar muestra primero las salidas usadas recientemente, incluidos los auriculares Bluetooth desconectados, y conecta y cambia en un solo paso. <a href="/switch-audio-output-mac/">Cómo cambiar la salida de audio en un Mac</a></p>
+        </div>
+        <div class="faq__item" id="open-apps-without-dock">
+          <h3>¿Cómo abro apps en un Mac sin el Dock?</h3>
+          <p>Activa la ocultación automática del Dock y abre las apps escribiendo su nombre. El campo de búsqueda de FuseBar encuentra las apps instaladas por nombre, iniciales o pinyin, y su panel muestra hasta 12 apps abiertas. <a href="/switch-apps-without-dock/">Cómo cambiar de app sin el Dock</a></p>
+        </div>
+        <div class="faq__item" id="hide-duplicate-system-icons">
+          <h3>¿Cómo oculto los iconos del sistema duplicados en la barra de menús del Mac?</h3>
+          <p>Desactívalos tú en Ajustes del Sistema → Barra de menús, o en Centro de Control en versiones anteriores de macOS. FuseBar muestra ese estado en su anillo y su panel, pero nunca cambia el ajuste por ti. <a href="/fusebar-vs-bartender/">Si quieres gestionar los iconos de otras apps</a></p>
+        </div>
+        <div class="faq__item" id="is-fusebar-free">
+          <h3>¿FuseBar es gratis?</h3>
+          <p>Sí. FuseBar es gratis, sin cuenta, anuncios, suscripción ni compras dentro de la app. Se descarga desde GitHub Releases.</p>
+        </div>
+        <div class="faq__item" id="hide-menu-bar-icons">
+          <h3>¿FuseBar oculta otros iconos de la barra de menús?</h3>
+          <p>No. FuseBar nunca oculta, mueve ni cambia los iconos de otras apps. Puedes ocultar tú los iconos del sistema duplicados en Ajustes del Sistema.</p>
+        </div>
+        <div class="faq__item" id="fusebar-vs-bartender">
+          <h3>¿En qué se diferencia FuseBar de Bartender?</h3>
+          <p>Bartender gestiona los iconos que ya tienes en la barra de menús. FuseBar lleva el estado del sistema y los controles habituales a su propio panel y no toca los demás iconos. <a href="/fusebar-vs-bartender/">Ver la comparativa</a>.</p>
+        </div>
+        <div class="faq__item" id="replace-caffeine">
+          <h3>¿Puede FuseBar sustituir a Caffeine?</h3>
+          <p>Para mantener la pantalla encendida y el Mac activo, sí: usa Mantener activo sin límite, durante 1 o 5 horas, o hasta una hora concreta. Se detiene si el Mac se calienta demasiado.</p>
+        </div>
+        <div class="faq__item" id="location-permission">
+          <h3>¿Por qué FuseBar pide permiso de ubicación?</h3>
+          <p>Solo porque macOS lo exige para mostrar los nombres de las redes Wi-Fi y buscar redes. Es opcional, y FuseBar nunca pide tus coordenadas.</p>
+        </div>
+        <div class="faq__item" id="closed-lid">
+          <h3>¿El Mac sigue activo con la tapa cerrada?</h3>
+          <p>No. Al cerrar la tapa, el Mac entra igualmente en reposo, incluso con Mantener activo en marcha.</p>
+        </div>
+        <div class="faq__item" id="supported-macs">
+          <h3>¿Qué Mac y versiones de macOS son compatibles?</h3>
+          <p>macOS 14 o posterior, en Mac con chip de Apple y con Intel.</p>
+        </div>
+        <div class="faq__item" id="data-collection">
+          <h3>¿FuseBar recopila datos?</h3>
+          <p>No. La app FuseBar no tiene analíticas ni servidores del desarrollador; las preferencias y las listas de uso reciente se quedan en tu Mac. <a href="/privacy/">Leer la política de privacidad</a>.</p>
+        </div>
+        <div class="faq__item" id="open-source">
+          <h3>¿FuseBar es de código abierto?</h3>
+          <p>No. El código fuente es público en <a href="https://github.com/huanglizhuo/FuseBar">GitHub</a> y cualquiera puede leerlo, pero el repositorio no tiene archivo de licencia, así que no concede los derechos que daría una licencia de código abierto, como reutilizar o redistribuir el código.</p>
+        </div>
+        <div class="faq__item" id="mac-app-store">
+          <h3>¿FuseBar está en el Mac App Store?</h3>
+          <p>No. FuseBar no está disponible en el Mac App Store. Descárgalo desde <a href="https://github.com/huanglizhuo/FuseBar/releases">GitHub Releases</a>, donde las versiones están firmadas con Developer ID y notarizadas por Apple.</p>
+        </div>
+        <div class="faq__item" id="macos-26-tahoe">
+          <h3>¿FuseBar funciona en macOS 26 Tahoe?</h3>
+          <p>Sí. FuseBar se desarrolla y se prueba en macOS 26 Tahoe. La versión más antigua compatible es macOS 14.</p>
+        </div>
+        <div class="faq__item" id="raycast-control-center">
+          <h3>¿En qué se diferencia FuseBar de Raycast o del Centro de Control?</h3>
+          <p>Coinciden en algunas cosas, pero FuseBar gira en torno a un anillo en la barra de menús que muestra de un vistazo la batería, la red y el volumen, y abre un panel de estado y controles. Su campo de búsqueda abre apps y cambia de dispositivo. <a href="https://www.raycast.com/">Raycast</a> es un lanzador que se puede ampliar con extensiones. El <a href="https://support.apple.com/guide/mac-help/mchl50f94f8f/mac">Centro de Control</a> viene con macOS y da acceso rápido a ajustes como AirDrop, Wi-Fi y los modos de concentración.</p>
+        </div>
+        <div class="faq__item" id="uninstall">
+          <h3>¿Cómo desinstalo FuseBar?</h3>
+          <p>Desactiva «Abrir al iniciar sesión» en los ajustes de FuseBar, sal con el botón de encendido del panel y mueve FuseBar de Aplicaciones a la Papelera. Para eliminar también sus ajustes guardados, elige Ir → Ir a la carpeta en el Finder, abre <code>~/Library/Containers</code> y tira a la Papelera la carpeta de FuseBar (<code>com.clothpath.fusebar</code>). Los archivos y las carpetas de proyecto que hayas añadido no se tocan. Si ocultaste iconos del sistema o activaste la ocultación automática del Dock, vuelve a cambiarlo en Ajustes del Sistema.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-band" id="install" aria-labelledby="install-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="install-title">Instala FuseBar en tu Mac</h2>
+          <p>Descarga, mueve y abre. Compilación universal, firmada y notarizada. El código fuente y el historial de versiones son públicos en GitHub.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-term">1. Descarga</span>
+            <span class="step-body">Descarga el ZIP más reciente de GitHub Releases, descomprímelo y mueve FuseBar a Aplicaciones. Sal de la versión anterior antes de sustituirla.</span>
+          </li>
+          <li>
+            <span class="step-term">2. Haz clic en el anillo</span>
+            <span class="step-body">Abre FuseBar y haz clic en su anillo en la barra de menús. No tiene icono en el Dock, y la guía del primer arranque explica qué hace cada parte.</span>
+          </li>
+          <li>
+            <span class="step-term">3. Recupera espacio en la barra</span>
+            <span class="step-body">En Ajustes del Sistema → Barra de menús, oculta tú los iconos del sistema duplicados y activa la ocultación automática del Dock si quieres recuperar toda la altura.</span>
+          </li>
+        </ol>
+        <div class="hero__actions">
+          <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">Descargar la última versión</a>
+          <a class="link-inline" href="https://github.com/huanglizhuo/FuseBar/releases">Notas de versión &amp; sumas de comprobación ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <strong>FuseBar</strong>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <span>Gratis · macOS 14+</span>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <span>Por <a href="https://github.com/huanglizhuo">Huang Lizhuo</a></span>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">Descargar</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar">GitHub</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="/changelog/">Historial de cambios</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="/keep-mac-awake/">Mantener activo un Mac</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="/switch-audio-output-mac/">Cambiar la salida de audio</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="/switch-apps-without-dock/">Apps sin el Dock</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="/open-mac-apps-by-typing/">Abrir apps escribiendo</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="/fusebar-vs-bartender/">FuseBar frente a Bartender</a>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <a class="foot-link" href="/privacy/">Política de privacidad</a>
+    </div>
+  </footer>
+
+  <aside class="sticky-cta" id="sticky-cta" aria-hidden="true" inert>
+    <span class="sticky-cta__note">Gratis · notarizada · macOS 14+</span>
+    <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">Descargar</a>
+  </aside>
+
+  <script src="/assets/landing.js?v=363070ffc5" defer></script>
+</body>
+</html>

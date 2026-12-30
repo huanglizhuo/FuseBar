@@ -1,6 +1,6 @@
 Canonical: https://fusebar.clothpath.com/zh/privacy/
 
-更新日期：2026-12-27
+更新日期：2026-12-30
 
 # FuseBar 隐私政策
 
@@ -57,3 +57,16 @@ App Sandbox 增加标准 `com.apple.security.network.client` 权限，用于 Cor
 联系 Huang Lizhuo： [lizhuo.huang@outlook.com](mailto:lizhuo.huang@outlook.com)，或使用 [GitHub Issues](https://github.com/huanglizhuo/FuseBar/issues)。
 
 本政策如有变更，将在此发布并更新生效日期。
+
+## 进一步了解 FuseBar
+
+[功能、隐私与限制](https://fusebar.clothpath.com/zh/#details) · [关于 FuseBar 的常见问题](https://fusebar.clothpath.com/zh/#faq)
+
+## 相关页面
+
+- [让 Mac 不睡眠](https://fusebar.clothpath.com/zh/keep-mac-awake/)
+- [切换声音输出](https://fusebar.clothpath.com/zh/switch-audio-output-mac/)
+- [不用程序坞切换应用](https://fusebar.clothpath.com/zh/switch-apps-without-dock/)
+- [打字打开应用](https://fusebar.clothpath.com/zh/open-mac-apps-by-typing/)
+- [FuseBar 和 Bartender 对比](https://fusebar.clothpath.com/zh/fusebar-vs-bartender/)
+- [FuseBar 首页](https://fusebar.clothpath.com/zh/)

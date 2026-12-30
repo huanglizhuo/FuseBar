@@ -7,3 +7,4 @@ xcuserdata/
 .zcode/
 videos/
 .wrangler/
+__pycache__/

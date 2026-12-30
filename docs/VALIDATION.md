@@ -757,4 +757,14 @@ Added Applications launcher and Mission Control buttons to the status panel. Ver
 - 响应头：`.md` 为 `text/markdown; charset=utf-8` 且带 `noindex`；`fusebar.pages.dev` 与本次部署的预览域名带 `noindex`；正式域名的 HTML 不带。
 - `/nope` 返回 404。已删除的 `/assets/tokens.css` 在 `pages.dev` 返回 404，在正式域名仍由边缘缓存返回 200；页面已不引用它。
 - 应用内浏览器打开正式域名 `/zh/`：无横向溢出、无损坏图片、控制台无错误，JSON-LD 可解析。首页的 ZIP 直链返回 200。
-- 未执行：IndexNow 提交。未验证：Google 富媒体结果测试、Safari 与真机移动浏览器、搜索引擎与 AI 实际引用。
+- IndexNow：首次运行因 python.org 版 Python 缺少根证书而失败，请求未发出；脚本改用 macOS 的 `/etc/ssl/cert.pem`（证书校验保持开启）后，8 个网址提交成功，返回 HTTP 202（已接收，密钥待对方验证）。
+- 未验证：IndexNow 的密钥验证结果、Google 富媒体结果测试、Safari 与真机移动浏览器、搜索引擎与 AI 实际引用。
+
+### 2026-12-30 落地页第三轮：指南、多语言、发布流程（本地验证）
+
+- 改动：新增 4 个中英文指南页（保持唤醒、切换声音输出、不用 Dock 切换应用、打字打开应用）和日、法、西语首页；中、日、法、西语首页使用对应语言的界面图，没有的回退英文图；统一 JSON-LD 实体并补 `WebPage`、`FAQPage`、面包屑；新增 Atom 订阅、`llms.txt`、视频与图片站点地图、每页分享图；CSS 内联、JS 带内容哈希；`--og`、`--strings`、`--deploy` 命令；`site.yml` 在 CI 运行 `--check`；新增 `Casks/fusebar.rb`。
+- `python3 Scripts/build-site.py --check` 通过（44 个文件）。无头 Chrome 检查 20 个页面 × 320/390/1280 px × 浅色/深色共 120 个视图：无横向溢出、脚本错误、4xx 或损坏图片。每页一个 H1，无重复 id，JSON-LD 可解析，站内链接与页内锚点均有效。
+- 本地 Lighthouse 移动端（`/`、`/ja/`、`/keep-mac-awake/`、`/zh/switch-audio-output-mac/`）：性能 99、99、100、100，无障碍、最佳实践、SEO 均为 100。
+- Cask 的 sha256 与 GitHub 附件摘要及实际下载文件一致，`brew style` 与 `actionlint` 通过；没有实际安装。
+- 界面图由应用视图配合示例数据渲染，不是真机截图。日、法、西语文案由模型翻译，未经母语者校对。
+- 未验证：Safari 与真机移动浏览器、Google 富媒体结果测试、社交平台分享预览、搜索引擎与 AI 实际引用。

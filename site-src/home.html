@@ -1,6 +1,6 @@
 title: [[FuseBar — Free Mac menu bar app for status, sound and Bluetooth||FuseBar — 免费 Mac 菜单栏工具：状态、声音、蓝牙收进一个圆环]]
 description: [[Free, native Mac menu bar app: system status, app switching, sound, Bluetooth, input sources and Keep Awake in one ring. macOS 14+, notarized.||FuseBar 是免费的原生 Mac 菜单栏工具：系统状态、应用切换、声音、蓝牙、输入源和保持唤醒收进一颗圆环。支持 macOS 14+，已通过 Apple 公证。]]
-updated: 2026-12-27
+updated: 2026-12-30
 checked: 2026-12-27
 
   <main id="top">
@@ -20,8 +20,8 @@ checked: 2026-12-27
         </div>
         <figure class="hero__figure">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/home-panel-dark.webp">
-            <img src="/assets/img/home-panel.webp" alt="[[FuseBar home panel with running apps, search, status rows, and volume control (sample data)||FuseBar 首页面板：运行中的应用、搜索、状态行和音量控制（示例数据）]]" width="632" height="956" fetchpriority="high">
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/home-panel-dark{{shot}}.webp">
+            <img src="/assets/img/home-panel{{shot}}.webp" alt="[[FuseBar home panel with running apps, search, status rows, and volume control (sample data)||FuseBar 首页面板：运行中的应用、搜索、状态行和音量控制（示例数据）]]" width="632" height="956" fetchpriority="high">
           </picture>
           <figcaption>[[The home panel, rendered by the app with sample data.||首页面板，由应用真实视图渲染示例数据。]]</figcaption>
         </figure>
@@ -47,11 +47,13 @@ checked: 2026-12-27
             <li><span class="key-label">Wi-Fi</span><span>[[Join personal networks; network-name permission is optional.||加入个人网络；网络名称权限可选开启。]]</span></li>
             <li><span class="key-label">[[Keep Awake||保持唤醒]]</span><span>[[Like caffeinate: indefinitely, 1 or 5 hours, or until a set time, and it stops if the Mac runs hot. Closing the lid still sleeps the Mac.||类似 caffeinate：不限时、1 或 5 小时，或直到设定时刻；Mac 过热时自动停止。合上屏幕仍会睡眠。]]</span></li>
           </ul>
+          <p class="tour-more"><a href="{{base}}/switch-audio-output-mac/">[[How to switch audio output on a Mac||Mac 如何切换声音输出]]</a>
+            <a href="{{base}}/keep-mac-awake/">[[How to keep a Mac awake||如何让 Mac 保持唤醒]]</a></p>
         </div>
         <figure class="tour-figure tour-figure--wide">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/side-wifi-dark.webp">
-            <img src="/assets/img/side-wifi.webp" alt="[[FuseBar main panel beside the Wi-Fi side menu (sample data)||FuseBar 主面板与 Wi-Fi 侧边子菜单（示例数据）]]" loading="lazy" width="1276" height="988">
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/side-wifi-dark{{shot}}-640.webp 640w, /assets/img/side-wifi-dark{{shot}}.webp 1276w" sizes="(min-width: 74rem) 37.5rem, (min-width: 60rem) 50vw, (min-width: 57rem) 52rem, (min-width: 32rem) 92vw, calc(100vw - 2.5rem)">
+            <img src="/assets/img/side-wifi{{shot}}.webp" srcset="/assets/img/side-wifi{{shot}}-640.webp 640w, /assets/img/side-wifi{{shot}}.webp 1276w" sizes="(min-width: 74rem) 37.5rem, (min-width: 60rem) 50vw, (min-width: 57rem) 52rem, (min-width: 32rem) 92vw, calc(100vw - 2.5rem)" alt="[[FuseBar main panel beside the Wi-Fi side menu (sample data)||FuseBar 主面板与 Wi-Fi 侧边子菜单（示例数据）]]" loading="lazy" width="1276" height="988">
           </picture>
           <figcaption>[[A side menu opens beside its parent row, flipping to the other side near a screen edge.||侧边子菜单贴在父行旁边展开，靠近屏幕边缘时由系统自动翻到另一侧。]]</figcaption>
         </figure>
@@ -67,11 +69,12 @@ checked: 2026-12-27
             <li><span class="key-label"><kbd class="kbd">→</kbd> <kbd class="kbd">←</kbd></span><span>[[Open a status side menu, or step back out of it.||打开状态侧边菜单，或退回面板。]]</span></li>
             <li><span class="key-label"><kbd class="kbd">⌘1–9</kbd></span><span>[[Switch the first nine running apps while the menu stays open.||菜单保持打开时，直接切换前九个运行中的应用。]]</span></li>
           </ul>
+          <p class="tour-more"><a href="{{base}}/open-mac-apps-by-typing/">[[How to open Mac apps by typing||如何打字打开 Mac 应用]]</a></p>
         </div>
         <figure class="tour-figure tour-figure--panel">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/search-dark.webp">
-            <img src="/assets/img/search.webp" alt="[[Searching in FuseBar lists sound outputs and a Bluetooth device, each labelled with its action (sample data)||在 FuseBar 中搜索时列出声音输出与蓝牙设备，并标明各自动作（示例数据）]]" loading="lazy" width="632" height="730">
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/search-dark{{shot}}.webp">
+            <img src="/assets/img/search{{shot}}.webp" alt="[[Searching in FuseBar lists sound outputs and a Bluetooth device, each labelled with its action (sample data)||在 FuseBar 中搜索时列出声音输出与蓝牙设备，并标明各自动作（示例数据）]]" loading="lazy" width="632" height="730">
           </picture>
           <figcaption>[[Sound and Bluetooth results state what Return will do before you press it.||声音与蓝牙结果会在你按回车前写明将要执行的动作。]]</figcaption>
         </figure>
@@ -86,11 +89,12 @@ checked: 2026-12-27
             <li><span class="key-label">[[Projects||项目]]</span><span>[[Open in Finder, VS Code, Cursor, Zed, Xcode, or Terminal.||在 Finder、VS Code、Cursor、Zed、Xcode 或终端中打开。]]</span></li>
             <li><span class="key-label">[[Low battery||低电提醒]]</span><span>[[Below 20% on battery, the icon becomes red percentage digits with an exclamation mark; switchable in Settings.||未接电源低于 20% 时，图标默认显示红色百分比和感叹号，可在设置中恢复圆环。]]</span></li>
           </ul>
+          <p class="tour-more"><a href="{{base}}/switch-apps-without-dock/">[[How to switch apps without the Dock||不用 Dock 如何切换应用]]</a></p>
         </div>
         <figure class="tour-figure tour-figure--panel">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/coding-dark.webp">
-            <img src="/assets/img/coding.webp" alt="[[FuseBar coding layout with running apps, compact status icons, and project shortcuts (sample data)||FuseBar 编码布局：运行应用、紧凑状态图标和项目入口（示例数据）]]" loading="lazy" width="632" height="792">
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/img/coding-dark{{shot}}.webp">
+            <img src="/assets/img/coding{{shot}}.webp" alt="[[FuseBar coding layout with running apps, compact status icons, and project shortcuts (sample data)||FuseBar 编码布局：运行应用、紧凑状态图标和项目入口（示例数据）]]" loading="lazy" width="632" height="792">
           </picture>
           <figcaption>[[Coding layout keeps status to one row and puts the current project next to it.||编码布局把状态收进一行，把当前项目放在手边。]]</figcaption>
         </figure>
@@ -188,6 +192,22 @@ checked: 2026-12-27
         <h2 id="faq-title">[[Questions about FuseBar||关于 FuseBar 的常见问题]]</h2>
       </div>
       <div class="faq__list">
+        <div class="faq__item" id="stop-mac-sleeping">
+          <h3>[[How do I stop my Mac from going to sleep?||怎样让 Mac 不进入睡眠？]]</h3>
+          <p>[[Run a keep-awake session, which holds the screen on and the Mac awake until you stop it or the time runs out. In FuseBar, open Keep Awake and choose indefinitely, 1 or 5 hours, or a set time; closing the lid still sleeps the Mac. <a href="{{base}}/keep-mac-awake/">Ways to keep a Mac awake</a>||开启一次“保持唤醒”会话，在你停止它或时间到之前，屏幕常亮、Mac 不睡眠。在 FuseBar 中打开“保持唤醒”，选择不限时、1 或 5 小时，或指定时刻；合上屏幕后 Mac 仍会睡眠。<a href="{{base}}/keep-mac-awake/">查看让 Mac 保持唤醒的方法</a>]]</p>
+        </div>
+        <div class="faq__item" id="switch-sound-output">
+          <h3>[[How can I switch the sound output on a Mac quickly?||怎样快速切换 Mac 的声音输出？]]</h3>
+          <p>[[Pick the output from a menu bar control, or type its name into a search box. FuseBar lists recently used outputs first, including disconnected Bluetooth headphones, and connects and switches in one step. <a href="{{base}}/switch-audio-output-mac/">How to switch audio output on a Mac</a>||在菜单栏里点选输出设备，或在搜索框里输入它的名字。FuseBar 把最近使用的输出排在前面（包括未连接的蓝牙耳机），连接和切换一步完成。<a href="{{base}}/switch-audio-output-mac/">查看 Mac 切换声音输出的方法</a>]]</p>
+        </div>
+        <div class="faq__item" id="open-apps-without-dock">
+          <h3>[[How do I open apps on a Mac without the Dock?||不用 Dock，怎样在 Mac 上打开应用？]]</h3>
+          <p>[[Turn on Dock auto-hide and open apps by typing their names. FuseBar's search box finds installed apps by name, initials or pinyin, and its panel lists up to 12 running apps. <a href="{{base}}/switch-apps-without-dock/">How to switch apps without the Dock</a>||开启 Dock 自动隐藏，然后输入名字来打开应用。FuseBar 的搜索框按名称、首字母或拼音查找已安装的应用，面板里列出最多 12 个运行中的应用。<a href="{{base}}/switch-apps-without-dock/">查看不用 Dock 切换应用的方法</a>]]</p>
+        </div>
+        <div class="faq__item" id="hide-duplicate-system-icons">
+          <h3>[[How do I hide duplicate system icons in the Mac menu bar?||怎样隐藏 Mac 菜单栏里重复的系统图标？]]</h3>
+          <p>[[Turn them off yourself in System Settings → Menu Bar, or Control Center on older macOS. FuseBar shows that status in its ring and panel but never changes the setting for you. <a href="{{base}}/fusebar-vs-bartender/">If you want to manage other apps' icons</a>||在“系统设置 → 菜单栏”（较早版本的 macOS 为“控制中心”）里手动关闭。FuseBar 在圆环和面板中显示这些状态，但不会替你修改设置。<a href="{{base}}/fusebar-vs-bartender/">如果你想管理其他应用的图标</a>]]</p>
+        </div>
         <div class="faq__item" id="is-fusebar-free">
           <h3>[[Is FuseBar free?||FuseBar 收费吗？]]</h3>
           <p>[[Yes. FuseBar is free, with no account, ads, subscription or in-app purchase. You download it from GitHub Releases.||免费。没有账号、广告、订阅和内购，从 GitHub Releases 下载即可。]]</p>

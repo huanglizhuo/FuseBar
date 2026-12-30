@@ -1,13 +1,14 @@
 (() => {
   // Remember the language only when the visitor picks one; read by the redirect on "/".
-  const langLink = document.getElementById('lang-btn');
-  const remember = () => {
+  const remember = (event) => {
     try {
-      localStorage.setItem('fusebar-lang', langLink.dataset.lang);
+      localStorage.setItem('fusebar-lang', event.currentTarget.dataset.lang);
     } catch {}
   };
-  langLink?.addEventListener('click', remember);
-  langLink?.addEventListener('auxclick', (event) => event.button === 1 && remember());
+  document.querySelectorAll('a[data-lang]').forEach((link) => {
+    link.addEventListener('click', remember);
+    link.addEventListener('auxclick', (event) => event.button === 1 && remember(event));
+  });
 
   const stickyCta = document.getElementById('sticky-cta');
   if (!stickyCta) return;
