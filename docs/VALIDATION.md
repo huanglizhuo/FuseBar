@@ -768,3 +768,12 @@ Added Applications launcher and Mission Control buttons to the status panel. Ver
 - Cask 的 sha256 与 GitHub 附件摘要及实际下载文件一致，`brew style` 与 `actionlint` 通过；没有实际安装。
 - 界面图由应用视图配合示例数据渲染，不是真机截图。日、法、西语文案由模型翻译，未经母语者校对。
 - 未验证：Safari 与真机移动浏览器、Google 富媒体结果测试、社交平台分享预览、搜索引擎与 AI 实际引用。
+
+### 2026-12-30 落地页第三轮上线验证
+
+- `7105b6f` 已推送 `main`，GitHub Actions 的 `site.yml` 通过；用 `python3 Scripts/build-site.py --deploy` 部署到正式域名。
+- 部署后立即逐一请求 135 个文件，有 7 个网址返回旧内容或 404；几分钟后复查，133 个与仓库逐字节一致，其余 2 个是隐私页，差异来自 Cloudflare 的邮箱保护。原因是边缘节点尚未同步，而 `--deploy` 当时只等首页更新。现已改为等站点地图内全部网址返回成功后再提交 IndexNow（用模拟网络测试，未再次实际部署）。
+- 无头 Chrome 对正式域名重复 120 个视图的检查，无问题。线上 Lighthouse 移动端：`/` 100、`/ja/` 98、`/zh/keep-mac-awake/` 100，其余各项均为 100。
+- 响应头符合预期：HTML 每次重新验证，`landing.js?v=` 长期缓存，订阅为 `application/atom+xml`，`llms.txt` 与 `.md` 带 `noindex`，不存在的路径返回 404。以 Googlebot、bingbot、GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 的 UA 请求指南页均为 200（仅模拟 UA）。
+- IndexNow：部署时与同步完成后各提交一次，19 个网址均返回 HTTP 200。
+- Homebrew 7 默认拒绝加载未信任的第三方 tap：`brew tap` 成功，`brew fetch` 被拒绝。两份 README 已补上 `brew trust --cask` 一步；没有在本机执行信任，因此完整的 Homebrew 安装流程仍未验证。

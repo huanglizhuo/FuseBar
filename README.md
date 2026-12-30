@@ -22,6 +22,7 @@ Or install it with Homebrew:
 
 ```sh
 brew tap huanglizhuo/fusebar https://github.com/huanglizhuo/FuseBar
+brew trust --cask huanglizhuo/fusebar/fusebar
 brew install --cask huanglizhuo/fusebar/fusebar
 ```
 

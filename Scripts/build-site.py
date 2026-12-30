@@ -750,20 +750,30 @@ def deploy(files, cards):
     # Cloudflare may add its analytics script before </body>, so compare only up to </main>.
     expected = files["index.html"].partition("</main>")[0]
     context = ssl.create_default_context(cafile="/etc/ssl/cert.pem")
+    pages = re.findall(r"<loc>(.*?)</loc>", files["sitemap.xml"])
     end, problem = time.monotonic() + 120, ""
     while time.monotonic() < end:
+        problem = ""
         try:
             request = urllib.request.Request(f"{SITE}/?deploy={int(time.time())}",
                                              headers={"User-Agent": "fusebar-build-site"})
             with urllib.request.urlopen(request, timeout=15, context=context) as response:
-                if response.read().decode("utf-8").partition("</main>")[0] == expected:
-                    print("live site serves the new home page")
-                    return indexnow(files)
+                current = response.read().decode("utf-8").partition("</main>")[0] == expected
+            if current:
+                # New pages can return 404 for a few seconds after the home page updates.
+                for problem in pages:
+                    urllib.request.urlopen(urllib.request.Request(
+                        problem, headers={"User-Agent": "fusebar-build-site"}), timeout=15, context=context).close()
+                print(f"live site serves the new home page and all {len(pages)} sitemap pages")
+                break
             problem = "still serving a different home page"
         except (OSError, UnicodeDecodeError) as error:
-            problem = str(error)
+            problem = f"{problem} {error}".strip()
         time.sleep(5)
-    raise SystemExit(f"deployed, but {SITE}/ did not update within 2 minutes ({problem}); IndexNow not submitted")
+    else:
+        raise SystemExit(f"deployed, but {SITE}/ did not fully update within 2 minutes ({problem}); "
+                         "IndexNow not submitted")
+    indexnow(files)
 
 
 if __name__ == "__main__":

@@ -20,6 +20,7 @@ FuseBar 是一款免费的原生 macOS 菜单栏应用，把系统状态、应�
 
 ```sh
 brew tap huanglizhuo/fusebar https://github.com/huanglizhuo/FuseBar
+brew trust --cask huanglizhuo/fusebar/fusebar
 brew install --cask huanglizhuo/fusebar/fusebar
 ```
 
