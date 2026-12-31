@@ -1,10 +1,10 @@
 Canonical: https://fusebar.clothpath.com/privacy/
 
-Updated: 2026-12-30
+Updated: 2026-12-31
 
 # FuseBar Privacy Policy
 
-Effective November 1, 2026. Last updated 2026-12-27. Developer: Huang Lizhuo.
+Effective November 1, 2026. Last updated 2026-12-31. Developer: Huang Lizhuo.
 
 FuseBar is a free macOS menu bar utility. It has no account, advertising, analytics SDK, or developer-operated backend. FuseBar does not collect or transmit your battery, Wi-Fi, Bluetooth, audio, or location information to the developer or third parties.
 
@@ -36,9 +36,15 @@ FuseBar reads enabled keyboard input sources, their names and icons, and the cur
 
 To sort the app shelf by recent use, FuseBar observes application activation and launch events and stores up to 100 application bundle identifiers in local preferences. It does not store window titles, document contents, or usage durations, and does not upload this ordering.
 
-## Wi-Fi sandbox access and sound connections (September 21, 2026)
+## Sound connections
 
-App Sandbox includes the standard `com.apple.security.network.client` entitlement, used by CoreWLAN to reach the system Wi-Fi service. The entitlement itself also permits outbound connections, but FuseBar has added no external requests, telemetry, or upload code. Location permission is still used only to read Wi-Fi names and to scan when you ask; no location collection is started. The Sound menu can show paired audio devices; clicking one tries a Bluetooth connection and selects the matching media output on this Mac. It does not disconnect headphones automatically or control the keyboard or mouse.
+The Sound menu can show paired audio devices; clicking one tries a Bluetooth connection and selects the matching media output on this Mac. It does not disconnect headphones automatically or control the keyboard or mouse.
+
+## Energy panel and App Sandbox (version 1.7.0 and later)
+
+While the Energy panel is open, FuseBar reads the path and CPU energy use of processes running under your user account, whether they prevent sleep (including the reason they give macOS), and whether they are playing sound. It does not read audio content. These readings stay in memory, stop when the panel closes, and are never written to disk or uploaded. FuseBar quits an app or ends a process only when you click.
+
+From version 1.7.0 FuseBar does not use the macOS App Sandbox, because the sandbox hides other apps' energy use and blocks quitting them. FuseBar still makes no network requests of its own; Location and Bluetooth remain optional and are used only as described above. On first launch, version 1.7.0 copies FuseBar's settings from its old sandbox container to the standard preferences location. The old file is left in place.
 
 ## Data from earlier versions
 

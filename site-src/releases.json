@@ -1,4 +1,7 @@
 [
+  {"version": "1.7.0", "date": "2026-12-31", "zip_bytes": 3378763,
+   "en": ["New Energy panel: whole-Mac power, the eight apps using the most CPU energy with their processes, suggestions and quit buttons. It measures only while open.", "FuseBar no longer uses the App Sandbox, which hides other apps' energy use and blocks quitting them. Settings carry over on first launch."],
+   "zh": ["新增能耗面板：整机功耗、CPU 能耗最高的 8 个应用及其进程、建议和退出按钮，只在打开时测量。", "不再使用 App 沙盒，因为沙盒会隐藏其他应用的能耗，也会阻止退出它们。首次启动时自动带入原有设置。"]},
   {"version": "1.6.3", "date": "2026-12-26", "zip_bytes": 3222701,
    "en": ["The Sound menu lists recently used outputs first, current output on top; row positions stay fixed while the menu is open.", "Narrower main panel and side menus."],
    "zh": ["声音菜单按最近使用排列输出设备，当前输出置顶；菜单打开期间行位置不变。", "主面板和侧边菜单收窄。"]},

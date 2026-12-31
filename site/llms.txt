@@ -4,7 +4,7 @@
 
 - Free: no account, ads, subscription, in-app purchase or analytics.
 - macOS 14 or later, Apple silicon and Intel; signed with Developer ID and notarized by Apple.
-- Current version 1.6.3, released 2026-12-26, from [GitHub Releases](https://github.com/huanglizhuo/FuseBar/releases).
+- Current version 1.7.0, released 2026-12-31, from [GitHub Releases](https://github.com/huanglizhuo/FuseBar/releases).
 - Interface languages: English, Simplified Chinese, Japanese, French and Spanish.
 - It never hides, moves or changes other apps' menu bar icons.
 - Keep Awake does not keep a Mac awake with the lid closed.
@@ -14,7 +14,7 @@
 
 - [FuseBar — Free Mac menu bar app for status, sound and Bluetooth](https://fusebar.clothpath.com/index.md): Free, native Mac menu bar app: system status, app switching, sound, Bluetooth, input sources and Keep Awake in one ring. macOS 14+, notarized.
 - [Privacy policy — FuseBar Mac menu bar app](https://fusebar.clothpath.com/privacy/index.md): How FuseBar, a free Mac menu bar app, handles your data: no account, ads or analytics, and status information stays on your Mac.
-- [Changelog — FuseBar, free Mac menu bar app](https://fusebar.clothpath.com/changelog/index.md): What changed in each release of FuseBar, the free Mac menu bar app. Latest: version 1.6.3, released December 26, 2026.
+- [Changelog — FuseBar, free Mac menu bar app](https://fusebar.clothpath.com/changelog/index.md): What changed in each release of FuseBar, the free Mac menu bar app. Latest: version 1.7.0, released December 31, 2026.
 - [FuseBar vs Bartender: two different Mac menu bar apps](https://fusebar.clothpath.com/fusebar-vs-bartender/index.md): Bartender manages other apps' menu bar icons. FuseBar is a free Mac menu bar app for status and controls that never touches them. Which to pick.
 - [How to keep a Mac awake: Settings, caffeinate, apps](https://fusebar.clothpath.com/keep-mac-awake/index.md): Stop a Mac from sleeping with System Settings, the caffeinate command, Caffeine or FuseBar Keep Awake, and see what each one does when the lid closes.
 - [How to switch audio output on a Mac](https://fusebar.clothpath.com/switch-audio-output-mac/index.md): Switch Mac sound between speakers, headphones and AirPods with Control Center or Sound settings, or connect and switch in one step with FuseBar.
@@ -25,7 +25,7 @@
 
 - [FuseBar — 免费 Mac 菜单栏工具：状态、声音、蓝牙收进一个圆环](https://fusebar.clothpath.com/zh/index.md): FuseBar 是免费的原生 Mac 菜单栏工具：系统状态、应用切换、声音、蓝牙、输入源和保持唤醒收进一颗圆环。支持 macOS 14+，已通过 Apple 公证。
 - [隐私政策 — FuseBar Mac 菜单栏工具](https://fusebar.clothpath.com/zh/privacy/index.md): 免费 Mac 菜单栏工具 FuseBar 如何处理数据：无账号、无广告、无统计埋点，状态信息只留在你的 Mac 上。
-- [更新日志 — FuseBar 免费 Mac 菜单栏工具](https://fusebar.clothpath.com/zh/changelog/index.md): 免费 Mac 菜单栏工具 FuseBar 各版本的改动。最新版本 1.6.3，2026 年 12 月 26 日发布。
+- [更新日志 — FuseBar 免费 Mac 菜单栏工具](https://fusebar.clothpath.com/zh/changelog/index.md): 免费 Mac 菜单栏工具 FuseBar 各版本的改动。最新版本 1.7.0，2026 年 12 月 31 日发布。
 - [FuseBar 和 Bartender 对比：两种不同的 Mac 菜单栏工具](https://fusebar.clothpath.com/zh/fusebar-vs-bartender/index.md): Bartender 管理其他应用的菜单栏图标；FuseBar 是免费的状态与控制工具，从不改动它们。看看该选哪个。
 - [怎么让 Mac 不睡眠：设置、caffeinate 与工具](https://fusebar.clothpath.com/zh/keep-mac-awake/index.md): 让 Mac 不自动睡眠的几种办法：系统设置、终端 caffeinate 命令、Caffeine，以及 FuseBar 的“保持唤醒”，附步骤、合盖限制和对比表。
 - [Mac 怎么切换声音输出设备](https://fusebar.clothpath.com/zh/switch-audio-output-mac/index.md): 在 Mac 上切换扬声器、耳机和 AirPods：用控制中心或声音设置，也可以用 FuseBar 一步完成蓝牙耳机的连接和声音切换，附限制说明。

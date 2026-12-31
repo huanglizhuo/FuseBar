@@ -1,6 +1,6 @@
 title: [[FuseBar — Free Mac menu bar app for status, sound and Bluetooth||FuseBar — 免费 Mac 菜单栏工具：状态、声音、蓝牙收进一个圆环]]
 description: [[Free, native Mac menu bar app: system status, app switching, sound, Bluetooth, input sources and Keep Awake in one ring. macOS 14+, notarized.||FuseBar 是免费的原生 Mac 菜单栏工具：系统状态、应用切换、声音、蓝牙、输入源和保持唤醒收进一颗圆环。支持 macOS 14+，已通过 Apple 公证。]]
-updated: 2026-12-30
+updated: 2026-12-31
 checked: 2026-12-27
 
   <main id="top">
@@ -126,6 +126,11 @@ checked: 2026-12-27
           <dt>[[Input sources||输入源]]</dt>
           <dd>[[Pick any enabled input source by its native icon. After a switch, the ring can flash it or keep it visible.||用原生图标选择任一已启用的输入源；切换后圆环可短暂提示，也可常驻显示。]]</dd>
           <dd class="spec-note">[[Mode switches inside a third-party input method may not change the system input source.||第三方输入法内部的中英切换可能不改变系统输入源。]]</dd>
+        </div>
+        <div class="spec-row">
+          <dt>[[Energy||能耗]]</dt>
+          <dd>[[See the whole Mac's power draw and the eight apps using the most CPU energy, with suggestions and a button to quit them.||查看整机功耗和 CPU 能耗最高的 8 个应用，给出建议，并可直接退出。]]</dd>
+          <dd class="spec-note">[[Measured only while the panel is open. App figures leave out the display and GPU.||只在面板打开时测量；应用数值不含屏幕和图形处理器。]]</dd>
         </div>
         <div class="spec-row">
           <dt>[[Local data and permissions||数据与权限]]</dt>
@@ -258,7 +263,7 @@ checked: 2026-12-27
         </div>
         <div class="faq__item" id="uninstall">
           <h3>[[How do I uninstall FuseBar?||怎么卸载 FuseBar？]]</h3>
-          <p>[[Turn off Launch at login in FuseBar's Settings, quit with the power button in the panel, and move FuseBar from Applications to the Trash. To delete its saved settings too, choose Go → Go to Folder in Finder, open <code>~/Library/Containers</code>, and trash the FuseBar folder (<code>com.clothpath.fusebar</code>). Files and project folders you added are not touched. If you hid system icons or turned on Dock auto-hide, change those back in System Settings.||先在 FuseBar 的设置中关闭“登录时启动”，点面板里的电源按钮退出，再把“应用程序”中的 FuseBar 移到废纸篓。如果连保存的设置也要删除，在访达中选择“前往 → 前往文件夹”，打开 <code>~/Library/Containers</code>，把 FuseBar 的文件夹（<code>com.clothpath.fusebar</code>）移到废纸篓。你添加过的文件和项目目录不受影响。如果之前手动隐藏过系统图标或开启过 Dock 自动隐藏，请在系统设置中改回。]]</p>
+          <p>[[Turn off Launch at login in FuseBar's Settings, quit with the power button in the panel, and move FuseBar from Applications to the Trash. To delete its saved settings too, choose Go → Go to Folder in Finder, open <code>~/Library/Preferences</code>, and trash <code>com.clothpath.fusebar.plist</code>. If you used a version before 1.7.0, also trash the FuseBar folder (<code>com.clothpath.fusebar</code>) in <code>~/Library/Containers</code>. Files and project folders you added are not touched. If you hid system icons or turned on Dock auto-hide, change those back in System Settings.||先在 FuseBar 的设置中关闭“登录时启动”，点面板里的电源按钮退出，再把“应用程序”中的 FuseBar 移到废纸篓。如果连保存的设置也要删除，在访达中选择“前往 → 前往文件夹”，打开 <code>~/Library/Preferences</code>，把 <code>com.clothpath.fusebar.plist</code> 移到废纸篓。如果用过 1.7.0 之前的版本，还要把 <code>~/Library/Containers</code> 中 FuseBar 的文件夹（<code>com.clothpath.fusebar</code>）移到废纸篓。你添加过的文件和项目目录不受影响。如果之前手动隐藏过系统图标或开启过 Dock 自动隐藏，请在系统设置中改回。]]</p>
         </div>
       </div>
     </section>

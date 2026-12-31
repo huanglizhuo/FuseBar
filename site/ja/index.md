@@ -1,6 +1,6 @@
 Canonical: https://fusebar.clothpath.com/ja/
 
-更新日：2026-12-30
+更新日：2026-12-31
 
 # FuseBar：Mac 用の無料メニューバーアプリ
 
@@ -10,11 +10,11 @@ FuseBar は、システムの状態、アプリ切り替え、サウンド、Blu
 
 Dock と重複するシステムアイコンを隠して、すべてはこのリングから。
 
-[macOS 版をダウンロード](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip) [GitHub でソースを見る ↗](https://github.com/huanglizhuo/FuseBar)
+[macOS 版をダウンロード](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip) [GitHub でソースを見る ↗](https://github.com/huanglizhuo/FuseBar)
 
 無料 · macOS 14 以降 · Apple シリコン & Intel · Apple の公証済み
 
-バージョン 1.6.3 · 2026年12月26日公開 · [更新履歴](https://fusebar.clothpath.com/changelog/)
+バージョン 1.7.0 · 2026年12月31日公開 · [更新履歴](https://fusebar.clothpath.com/changelog/)
 
 ![実行中のアプリ、検索、状態の行、音量調節がある FuseBar のホームパネル（サンプルデータ）](https://fusebar.clothpath.com/assets/img/home-panel-ja.webp)
 
@@ -97,6 +97,12 @@ Mac の優先する言語に合わせて表示されます。
 
 サードパーティ製の入力メソッド内でのモード切り替えは、システムの入力ソースを変えない場合があります。
 
+**エネルギー**
+
+Mac 全体の消費電力と、CPU の電力消費が多い上位 8 個のアプリを表示し、対策を提案します。その場でアプリを終了することもできます。
+
+測定するのはパネルを開いている間だけです。アプリの数値にディスプレイと GPU は含まれません。
+
 **ローカルのデータと権限**
 
 環境設定と最近使った項目のリストは、Mac 内の設定にのみ保存されます。コピーする診断情報には、デバイス名、ネットワーク名、プロジェクト名は含まれません。
@@ -120,8 +126,8 @@ Wi-Fi の状態は接続状況を示すもので、インターネットに到�
 | 項目 | FuseBar |
 | --- | --- |
 | 価格 | $0、アプリ内課金なし |
-| 現在のバージョン | 1.6.3、2026年12月26日公開 |
-| ダウンロード | [FuseBar 1.6.3 ZIP](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip)（3.2 MB） |
+| 現在のバージョン | 1.7.0、2026年12月31日公開 |
+| ダウンロード | [FuseBar 1.7.0 ZIP](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip)（3.4 MB） |
 | システム | macOS 14 以降 |
 | プロセッサ | Apple シリコンと Intel |
 | 表示言語 | 英語、簡体字中国語、日本語、フランス語、スペイン語 |
@@ -212,7 +218,7 @@ macOS 14 以降で、Apple シリコンと Intel の両方の Mac に対応し�
 
 ### FuseBar をアンインストールするには？
 
-FuseBar の設定で「ログイン時に起動」をオフにし、パネルの電源ボタンで終了してから、「アプリケーション」にある FuseBar をゴミ箱に入れます。保存された設定も削除するには、Finder で「移動」→「フォルダへ移動」を選び、`~/Library/Containers` を開いて、FuseBar のフォルダ（`com.clothpath.fusebar`）をゴミ箱に入れます。追加したファイルやプロジェクトフォルダには影響しません。システムアイコンを隠したり、Dock の自動非表示をオンにしたりした場合は、システム設定で元に戻してください。
+FuseBar の設定で「ログイン時に起動」をオフにし、パネルの電源ボタンで終了してから、「アプリケーション」にある FuseBar をゴミ箱に入れます。保存された設定も削除するには、Finder で「移動」→「フォルダへ移動」を選び、`~/Library/Preferences` を開いて、`com.clothpath.fusebar.plist` をゴミ箱に入れます。1.7.0 より前のバージョンを使っていた場合は、`~/Library/Containers` にある FuseBar のフォルダ（`com.clothpath.fusebar`）もゴミ箱に入れます。追加したファイルやプロジェクトフォルダには影響しません。システムアイコンを隠したり、Dock の自動非表示をオンにしたりした場合は、システム設定で元に戻してください。
 
 ## Mac に FuseBar をインストール
 
@@ -222,4 +228,4 @@ FuseBar の設定で「ログイン時に起動」をオフにし、パネルの
 2. リングをクリック — FuseBar を開き、メニューバーのリングをクリックします。Dock にアイコンは表示されません。初回起動時のガイドで各部分の役割を確認できます。
 3. メニューバーを整理 — 「システム設定」→「メニューバー」で重複するシステムアイコンをご自身で隠します。画面の高さをフルに使いたい場合は、Dock の自動非表示をオンにします。
 
-[最新版をダウンロード](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip) [リリースノート & チェックサム ↗](https://github.com/huanglizhuo/FuseBar/releases)
+[最新版をダウンロード](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip) [リリースノート & チェックサム ↗](https://github.com/huanglizhuo/FuseBar/releases)

@@ -78,7 +78,7 @@ macOS steps were checked against Apple's pages on 2026-12-30.
 - [Apple: Turn your Mac volume up or down](https://support.apple.com/guide/mac-help/mchl1f98810b/mac)
 - [Apple: Connect a Bluetooth device with your Mac](https://support.apple.com/guide/mac-help/blth1004/mac)
 
-[Download FuseBar for macOS](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip)
+[Download FuseBar for macOS](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip)
 
 ## Related pages
 

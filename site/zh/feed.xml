@@ -2,10 +2,17 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hans">
   <id>https://fusebar.clothpath.com/zh/feed.xml</id>
   <title>FuseBar 版本更新</title>
-  <updated>2026-12-26T00:00:00Z</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <author><name>Huang Lizhuo</name><uri>https://github.com/huanglizhuo</uri></author>
   <link rel="self" type="application/atom+xml" href="https://fusebar.clothpath.com/zh/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://fusebar.clothpath.com/zh/changelog/"/>
+  <entry>
+    <id>https://fusebar.clothpath.com/zh/changelog/#v1-7-0</id>
+    <title>FuseBar 1.7.0</title>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fusebar.clothpath.com/zh/changelog/#v1-7-0"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;新增能耗面板：整机功耗、CPU 能耗最高的 8 个应用及其进程、建议和退出按钮，只在打开时测量。&lt;/li&gt;&lt;li&gt;不再使用 App 沙盒，因为沙盒会隐藏其他应用的能耗，也会阻止退出它们。首次启动时自动带入原有设置。&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://fusebar.clothpath.com/zh/changelog/#v1-6-3</id>
     <title>FuseBar 1.6.3</title>

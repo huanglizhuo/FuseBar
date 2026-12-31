@@ -1,12 +1,17 @@
 Canonical: https://fusebar.clothpath.com/zh/changelog/
 
-更新日期：2026-12-30
+更新日期：2026-12-31
 
 # 更新日志
 
 按发布说明精简整理。完整说明、下载和校验和见 [GitHub Releases](https://github.com/huanglizhuo/FuseBar/releases)。
 
 看看 [FuseBar 现在能做什么](https://fusebar.clothpath.com/zh/#tour)，或用 [Atom 订阅](https://fusebar.clothpath.com/zh/feed.xml)关注新版本。
+
+## [1.7.0](https://github.com/huanglizhuo/FuseBar/releases/tag/v1.7.0) 2026-12-31
+
+- 新增能耗面板：整机功耗、CPU 能耗最高的 8 个应用及其进程、建议和退出按钮，只在打开时测量。
+- 不再使用 App 沙盒，因为沙盒会隐藏其他应用的能耗，也会阻止退出它们。首次启动时自动带入原有设置。
 
 ## [1.6.3](https://github.com/huanglizhuo/FuseBar/releases/tag/v1.6.3) 2026-12-26
 

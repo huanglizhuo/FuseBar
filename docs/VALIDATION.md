@@ -13,6 +13,7 @@
 - 界面：中英文、浅色和深色由离屏渲染生成，均已目视检查，含展开进程的状态。
 - 实机升级（本机 1.6.2 → 发布前的开发构建，版本号当时仍为 1.6.3，Developer ID 签名，未公证，两架构）：签名符合旧版的 designated requirement。首次启动后旧设置迁移完成，“保持唤醒”自动恢复；定位状态仍为 AuthorizedAlways，bluetoothd 日志显示蓝牙会话正常建立，无新崩溃报告。
 - 例外：`recentAudioOutputs` 未迁移，因为早先的测试数据仍在 cfprefsd 缓存中，迁移不覆盖已有的键。仅影响运行过这些测试的机器；已从备份补回。注意 `defaults read com.clothpath.fusebar` 在容器存在时读的是旧容器，核对时应读 `~/Library/Preferences` 中的文件。
+- 发布：从 GitHub 公开地址重新下载 ZIP，SHA-256 与 `SHA256SUMS.txt` 一致，Gatekeeper 判定为 Notarized Developer ID，公证票据有效，含 x86_64 与 arm64，权限仅定位一项。
 - 尚未验证：面板中的 Wi-Fi 名称、蓝牙设备列表和能耗数值；真实菜单中的点击与悬停；Intel、桌面 Mac 和较早的 macOS。
 
 ## 2026-10-19：1.4.1 (10) 权限说明与 self-hosted 发布准备

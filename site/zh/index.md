@@ -1,6 +1,6 @@
 Canonical: https://fusebar.clothpath.com/zh/
 
-更新日期：2026-12-30
+更新日期：2026-12-31
 
 # FuseBar：免费的 Mac 菜单栏工具
 
@@ -10,11 +10,11 @@ FuseBar 是一款免费的原生 macOS 菜单栏应用，把系统状态、应�
 
 收起 Dock 和重复的系统图标，常用的事都从这颗圆环进入。
 
-[下载 macOS 版](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip) [在 GitHub 查看源码 ↗](https://github.com/huanglizhuo/FuseBar)
+[下载 macOS 版](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip) [在 GitHub 查看源码 ↗](https://github.com/huanglizhuo/FuseBar)
 
 免费 · 需要 macOS 14 或更高版本 · 支持 Apple 芯片与 Intel · 已通过 Apple 公证
 
-版本 1.6.3 · 2026 年 12 月 26 日发布 · [更新日志](https://fusebar.clothpath.com/zh/changelog/)
+版本 1.7.0 · 2026 年 12 月 31 日发布 · [更新日志](https://fusebar.clothpath.com/zh/changelog/)
 
 ![FuseBar 首页面板：运行中的应用、搜索、状态行和音量控制（示例数据）](https://fusebar.clothpath.com/assets/img/home-panel-zh.webp)
 
@@ -97,6 +97,12 @@ FuseBar 是一款免费的原生 macOS 菜单栏应用，把系统状态、应�
 
 第三方输入法内部的中英切换可能不改变系统输入源。
 
+**能耗**
+
+查看整机功耗和 CPU 能耗最高的 8 个应用，给出建议，并可直接退出。
+
+只在面板打开时测量；应用数值不含屏幕和图形处理器。
+
 **数据与权限**
 
 偏好与最近使用列表只保存在本机设置中；复制的诊断摘要会隐去设备、网络和项目名称。
@@ -120,8 +126,8 @@ Wi-Fi 状态只代表网络连接状态，不代表互联网一定可达。
 | 项目 | FuseBar |
 | --- | --- |
 | 价格 | 0 元，没有内购 |
-| 当前版本 | 1.6.3，2026 年 12 月 26 日发布 |
-| 下载 | [FuseBar 1.6.3 ZIP](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip)（3.2 MB） |
+| 当前版本 | 1.7.0，2026 年 12 月 31 日发布 |
+| 下载 | [FuseBar 1.7.0 ZIP](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip)（3.4 MB） |
 | 系统要求 | macOS 14 或更高版本 |
 | 处理器 | Apple 芯片与 Intel |
 | 界面语言 | 简体中文、英文、日文、法文和西班牙文 |
@@ -212,7 +218,7 @@ macOS 14 或更高版本，Apple 芯片和 Intel 机型都支持。
 
 ### 怎么卸载 FuseBar？
 
-先在 FuseBar 的设置中关闭“登录时启动”，点面板里的电源按钮退出，再把“应用程序”中的 FuseBar 移到废纸篓。如果连保存的设置也要删除，在访达中选择“前往 → 前往文件夹”，打开 `~/Library/Containers`，把 FuseBar 的文件夹（`com.clothpath.fusebar`）移到废纸篓。你添加过的文件和项目目录不受影响。如果之前手动隐藏过系统图标或开启过 Dock 自动隐藏，请在系统设置中改回。
+先在 FuseBar 的设置中关闭“登录时启动”，点面板里的电源按钮退出，再把“应用程序”中的 FuseBar 移到废纸篓。如果连保存的设置也要删除，在访达中选择“前往 → 前往文件夹”，打开 `~/Library/Preferences`，把 `com.clothpath.fusebar.plist` 移到废纸篓。如果用过 1.7.0 之前的版本，还要把 `~/Library/Containers` 中 FuseBar 的文件夹（`com.clothpath.fusebar`）移到废纸篓。你添加过的文件和项目目录不受影响。如果之前手动隐藏过系统图标或开启过 Dock 自动隐藏，请在系统设置中改回。
 
 ## 在 Mac 上安装 FuseBar
 
@@ -222,4 +228,4 @@ macOS 14 或更高版本，Apple 芯片和 Intel 机型都支持。
 2. 点开圆环 — 打开 FuseBar，点击菜单栏上的圆环。它不占用 Dock 图标，首次使用引导会说明各部分的作用。
 3. 收起多余图标 — 在“系统设置 → 菜单栏”中手动隐藏重复的系统图标；需要完整屏幕高度时，再开启 Dock 自动隐藏。
 
-[下载最新版本](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip) [发布说明与校验和 ↗](https://github.com/huanglizhuo/FuseBar/releases)
+[下载最新版本](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip) [发布说明与校验和 ↗](https://github.com/huanglizhuo/FuseBar/releases)

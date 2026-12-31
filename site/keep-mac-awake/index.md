@@ -86,7 +86,7 @@ Checked on 2026-12-30. `caffeinate` options are from its manual page in macOS.
 - [Apple: the same guide for macOS 14](https://support.apple.com/guide/mac-help/mchle41a6ccd/14.0/mac/14.0)
 - [caffeine-app.net](https://www.caffeine-app.net/)
 
-[Download FuseBar for macOS](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip)
+[Download FuseBar for macOS](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip)
 
 ## Related pages
 

@@ -72,7 +72,7 @@ Canonical: https://fusebar.clothpath.com/zh/open-mac-apps-by-typing/
 - [Apple：通过“聚焦”查找所需内容](https://support.apple.com/zh-cn/guide/mac-help/mchlp1008/mac)
 - [Apple：Mac 键盘快捷键](https://support.apple.com/zh-cn/102650)
 
-[下载 FuseBar（macOS）](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip)
+[下载 FuseBar（macOS）](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip)
 
 ## 相关页面
 

@@ -78,7 +78,7 @@ macOS 步骤于 2026-12-30 对照 Apple 官方页面核对。
 - [Apple：调高或调低 Mac 音量（英文）](https://support.apple.com/guide/mac-help/mchl1f98810b/mac)
 - [Apple：将蓝牙设备与 Mac 连接（英文）](https://support.apple.com/guide/mac-help/blth1004/mac)
 
-[下载 FuseBar（macOS）](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip)
+[下载 FuseBar（macOS）](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip)
 
 ## 相关页面
 

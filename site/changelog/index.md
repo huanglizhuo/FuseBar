@@ -1,12 +1,17 @@
 Canonical: https://fusebar.clothpath.com/changelog/
 
-Updated: 2026-12-30
+Updated: 2026-12-31
 
 # Changelog
 
 Condensed from the release notes. Full notes, downloads and checksums are on [GitHub Releases](https://github.com/huanglizhuo/FuseBar/releases).
 
 See [what FuseBar does today](https://fusebar.clothpath.com/#tour), or follow new releases in the [Atom feed](https://fusebar.clothpath.com/feed.xml).
+
+## [1.7.0](https://github.com/huanglizhuo/FuseBar/releases/tag/v1.7.0) 2026-12-31
+
+- New Energy panel: whole-Mac power, the eight apps using the most CPU energy with their processes, suggestions and quit buttons. It measures only while open.
+- FuseBar no longer uses the App Sandbox, which hides other apps' energy use and blocks quitting them. Settings carry over on first launch.
 
 ## [1.6.3](https://github.com/huanglizhuo/FuseBar/releases/tag/v1.6.3) 2026-12-26
 

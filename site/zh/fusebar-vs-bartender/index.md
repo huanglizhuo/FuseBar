@@ -58,7 +58,7 @@ Bartender 的信息于 2026-12-27 在其官网核对。核对时页面没有显�
 - [macbartender.com](https://www.macbartender.com/)
 - [Bartender 支持页面](https://www.macbartender.com/Bartender6/support/)
 
-[下载 FuseBar（macOS）](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip)
+[下载 FuseBar（macOS）](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip)
 
 ## 相关页面
 

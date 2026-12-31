@@ -1036,12 +1036,12 @@ white-space: nowrap;
       ],
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "macOS 14 or later",
-      "softwareVersion": "1.6.3",
-      "fileSize": "3.2 MB",
+      "softwareVersion": "1.7.0",
+      "fileSize": "3.4 MB",
       "datePublished": "2026-09-15",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-31",
       "releaseNotes": "https://fusebar.clothpath.com/changelog/",
-      "downloadUrl": "https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip",
+      "downloadUrl": "https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -1066,7 +1066,7 @@ white-space: nowrap;
       "name": "隐私政策 — FuseBar Mac 菜单栏工具",
       "description": "免费 Mac 菜单栏工具 FuseBar 如何处理数据：无账号、无广告、无统计埋点，状态信息只留在你的 Mac 上。",
       "inLanguage": "zh-Hans",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "isPartOf": {
         "@id": "https://fusebar.clothpath.com/#website"
       },
@@ -1124,7 +1124,7 @@ white-space: nowrap;
           </svg>
           <span>中文</span>
         </a>
-        <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">下载</a>
+        <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip">下载</a>
       </div>
     </div>
   </header>
@@ -1132,7 +1132,7 @@ white-space: nowrap;
   <main id="top" class="doc container">
     <nav class="breadcrumb" aria-label="面包屑导航"><ol><li><a href="/zh/">FuseBar</a></li><li aria-current="page">隐私政策</li></ol></nav>
     <h1>FuseBar 隐私政策</h1>
-    <p>生效日期：2026 年 11 月 1 日。最后更新：<time datetime="2026-12-27">2026-12-27</time>。开发者：Huang Lizhuo。</p>
+    <p>生效日期：2026 年 11 月 1 日。最后更新：<time datetime="2026-12-31">2026-12-31</time>。开发者：Huang Lizhuo。</p>
     <p>FuseBar 是一款免费的 macOS 菜单栏工具，没有账号、广告、统计 SDK，也没有开发者运营的后端。FuseBar 不会收集你的电量、Wi-Fi、蓝牙、音频或位置信息，也不会将其发送给开发者或第三方。</p>
 
     <h2 id="on-your-mac">在你的 Mac 上处理的信息</h2>
@@ -1153,8 +1153,12 @@ white-space: nowrap;
     <p>FuseBar 在本机读取已启用的键盘输入源、其名称和图标以及当前选择。你选择某个输入源时，它请求 macOS 切换。FuseBar 不读取按键、输入的文字或输入法候选词，也不发送输入源信息。</p>
     <p>为了按最近使用排列应用，FuseBar 监听应用激活和启动事件，并在本机偏好中保存最多 100 个应用的 bundle identifier。它不保存窗口标题、文档内容或使用时长，也不上传这一排序。</p>
 
-    <h2 id="wifi-sound">Wi-Fi 沙盒访问与声音连接补充（2026 年 9 月 21 日）</h2>
-    <p>App Sandbox 增加标准 <code>com.apple.security.network.client</code> 权限，用于 CoreWLAN 访问系统 Wi-Fi 服务；此权限本身也允许出站连接，但 FuseBar 未新增外部请求、遥测或上传代码。定位授权仍仅用于读取 Wi-Fi 名称和用户按需扫描，不启动位置采集。声音菜单可显示已配对音频设备，点击后尝试蓝牙连接并选择对应的本机媒体输出；不会自动断开耳机或操作键盘鼠标。</p>
+    <h2 id="wifi-sound">声音连接</h2>
+    <p>声音菜单可显示已配对音频设备，点击后尝试蓝牙连接并选择对应的本机媒体输出；不会自动断开耳机或操作键盘鼠标。</p>
+
+    <h2 id="energy">能耗面板与 App 沙盒（1.7.0 及以后版本）</h2>
+    <p>能耗面板打开时，FuseBar 读取当前用户各进程的路径和 CPU 能耗、是否阻止睡眠（包括它们向 macOS 说明的原因），以及是否正在播放声音，不读取音频内容。这些数据只留在内存中，关闭面板即停止读取，不写入磁盘，也不上传。只有在你点击时，FuseBar 才会退出应用或结束进程。</p>
+    <p>从 1.7.0 起，FuseBar 不再使用 macOS 的 App 沙盒，因为沙盒会隐藏其他应用的能耗，也会阻止退出它们。FuseBar 自身仍不发起任何网络请求；定位和蓝牙仍是可选权限，用途如上文所述。1.7.0 首次启动时，会把旧沙盒容器中的 FuseBar 设置复制到标准偏好设置位置，原文件保留。</p>
 
     <h2 id="earlier-versions">旧版本遗留数据</h2>
     <p>早期版本可能保存过固定应用的标识与书签（<code>pinnedApplications</code>、<code>applicationBookmarks</code>）以及最近使用过的菜单操作标识（<code>menuRecentActions</code>）。当前版本既不读取也不写入这些键；已有的值仅留在你 Mac 上的 FuseBar 本机偏好中。</p>
@@ -1182,7 +1186,7 @@ white-space: nowrap;
       <span class="footer__sep" aria-hidden="true">·</span>
       <span>作者 <a href="https://github.com/huanglizhuo">Huang Lizhuo</a></span>
       <span class="footer__sep" aria-hidden="true">·</span>
-      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">下载</a>
+      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip">下载</a>
       <span class="footer__sep" aria-hidden="true">·</span>
       <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar">GitHub</a>
       <span class="footer__sep" aria-hidden="true">·</span>

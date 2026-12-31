@@ -1042,12 +1042,12 @@ white-space: nowrap;
       ],
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "macOS 14 or later",
-      "softwareVersion": "1.6.3",
-      "fileSize": "3.2 MB",
+      "softwareVersion": "1.7.0",
+      "fileSize": "3.4 MB",
       "datePublished": "2026-09-15",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-31",
       "releaseNotes": "https://fusebar.clothpath.com/changelog/",
-      "downloadUrl": "https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip",
+      "downloadUrl": "https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -1072,7 +1072,7 @@ white-space: nowrap;
       "name": "FuseBar — Barre des menus Mac gratuite : son et Bluetooth",
       "description": "App Mac gratuite pour la barre des menus : état du système, apps, son, Bluetooth, sources de saisie et Rester éveillé. macOS 14+, notarisée.",
       "inLanguage": "fr",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "isPartOf": {
         "@id": "https://fusebar.clothpath.com/#website"
       },
@@ -1238,7 +1238,7 @@ white-space: nowrap;
           "name": "Comment désinstaller FuseBar ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Désactivez « Ouvrir à la connexion » dans les réglages de FuseBar, quittez avec le bouton d’alimentation du panneau, puis placez FuseBar, depuis le dossier Applications, dans la Corbeille. Pour supprimer aussi ses réglages enregistrés, choisissez Aller → Aller au dossier dans le Finder, ouvrez ~/Library/Containers et placez le dossier FuseBar (com.clothpath.fusebar) dans la Corbeille. Les fichiers et les dossiers de projet que vous avez ajoutés ne sont pas touchés. Si vous avez masqué des icônes système ou activé le masquage automatique du Dock, rétablissez ces réglages dans Réglages Système."
+            "text": "Désactivez « Ouvrir à la connexion » dans les réglages de FuseBar, quittez avec le bouton d’alimentation du panneau, puis placez FuseBar, depuis le dossier Applications, dans la Corbeille. Pour supprimer aussi ses réglages enregistrés, choisissez Aller → Aller au dossier dans le Finder, ouvrez ~/Library/Preferences et placez com.clothpath.fusebar.plist dans la Corbeille. Si vous avez utilisé une version antérieure à la 1.7.0, placez aussi dans la Corbeille le dossier FuseBar (com.clothpath.fusebar) situé dans ~/Library/Containers. Les fichiers et les dossiers de projet que vous avez ajoutés ne sont pas touchés. Si vous avez masqué des icônes système ou activé le masquage automatique du Dock, rétablissez ces réglages dans Réglages Système."
           }
         }
       ]
@@ -1277,7 +1277,7 @@ white-space: nowrap;
             <li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li>
           </ul>
         </details>
-        <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">Télécharger</a>
+        <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip">Télécharger</a>
       </div>
     </div>
   </header>
@@ -1291,11 +1291,11 @@ white-space: nowrap;
           <p class="hero__lede">FuseBar est une app macOS native et gratuite pour la barre des menus, qui réunit dans un seul anneau l’état du système, le changement d’app, le son, le Bluetooth, les sources de saisie et Rester éveillé.</p>
           <p class="hero__more">Masquez le Dock et les icônes système en double, et accédez à tout depuis cet anneau.</p>
           <div class="hero__actions">
-            <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">Télécharger pour macOS</a>
+            <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip">Télécharger pour macOS</a>
             <a class="link-inline" href="https://github.com/huanglizhuo/FuseBar">Code source sur GitHub ↗</a>
           </div>
           <p class="hero__meta">Gratuit · macOS 14 ou ultérieur · puce Apple &amp; Intel · notarisé par Apple</p>
-          <p class="hero__meta hero__meta--version">Version 1.6.3 · <time datetime="2026-12-26">publiée le 26 décembre 2026</time> · <a href="/changelog/">Notes de version</a></p>
+          <p class="hero__meta hero__meta--version">Version 1.7.0 · <time datetime="2026-12-31">publiée le 31 décembre 2026</time> · <a href="/changelog/">Notes de version</a></p>
         </div>
         <figure class="hero__figure">
           <picture>
@@ -1407,6 +1407,11 @@ white-space: nowrap;
           <dd class="spec-note">Un changement de mode au sein d’une méthode de saisie tierce peut ne pas modifier la source de saisie du système.</dd>
         </div>
         <div class="spec-row">
+          <dt>Énergie</dt>
+          <dd>Affiche la puissance consommée par tout le Mac et les huit apps qui utilisent le plus d’énergie CPU, avec des suggestions et un bouton pour les quitter.</dd>
+          <dd class="spec-note">Mesures effectuées uniquement quand le panneau est ouvert. Les chiffres par app excluent l’écran et le GPU.</dd>
+        </div>
+        <div class="spec-row">
           <dt>Données locales et autorisations</dt>
           <dd>Les préférences et les listes d’éléments récents restent dans les réglages locaux de votre Mac. Le diagnostic copié omet les noms d’appareils, de réseaux et de projets.</dd>
           <dd class="spec-note">L’autorisation Bluetooth est facultative. La localisation n’est demandée que pour les noms de réseau Wi-Fi, jamais pour vos coordonnées.</dd>
@@ -1433,8 +1438,8 @@ white-space: nowrap;
           <thead><tr><th scope="col">Information</th><th scope="col">FuseBar</th></tr></thead>
           <tbody>
             <tr><th scope="row">Prix</th><td>0 $, sans achat intégré</td></tr>
-            <tr><th scope="row">Version actuelle</th><td>1.6.3, publiée le <time datetime="2026-12-26">26 décembre 2026</time></td></tr>
-            <tr><th scope="row">Télécharger</th><td><a href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">FuseBar 1.6.3 ZIP</a> (3.2 MB)</td></tr>
+            <tr><th scope="row">Version actuelle</th><td>1.7.0, publiée le <time datetime="2026-12-31">31 décembre 2026</time></td></tr>
+            <tr><th scope="row">Télécharger</th><td><a href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip">FuseBar 1.7.0 ZIP</a> (3.4 MB)</td></tr>
             <tr><th scope="row">Système</th><td>macOS 14 ou ultérieur</td></tr>
             <tr><th scope="row">Processeurs</th><td>Puce Apple et Intel</td></tr>
             <tr><th scope="row">Langues de l’interface</th><td>Anglais, chinois simplifié, japonais, français et espagnol</td></tr>
@@ -1537,7 +1542,7 @@ white-space: nowrap;
         </div>
         <div class="faq__item" id="uninstall">
           <h3>Comment désinstaller FuseBar ?</h3>
-          <p>Désactivez « Ouvrir à la connexion » dans les réglages de FuseBar, quittez avec le bouton d’alimentation du panneau, puis placez FuseBar, depuis le dossier Applications, dans la Corbeille. Pour supprimer aussi ses réglages enregistrés, choisissez Aller → Aller au dossier dans le Finder, ouvrez <code>~/Library/Containers</code> et placez le dossier FuseBar (<code>com.clothpath.fusebar</code>) dans la Corbeille. Les fichiers et les dossiers de projet que vous avez ajoutés ne sont pas touchés. Si vous avez masqué des icônes système ou activé le masquage automatique du Dock, rétablissez ces réglages dans Réglages Système.</p>
+          <p>Désactivez « Ouvrir à la connexion » dans les réglages de FuseBar, quittez avec le bouton d’alimentation du panneau, puis placez FuseBar, depuis le dossier Applications, dans la Corbeille. Pour supprimer aussi ses réglages enregistrés, choisissez Aller → Aller au dossier dans le Finder, ouvrez <code>~/Library/Preferences</code> et placez <code>com.clothpath.fusebar.plist</code> dans la Corbeille. Si vous avez utilisé une version antérieure à la 1.7.0, placez aussi dans la Corbeille le dossier FuseBar (<code>com.clothpath.fusebar</code>) situé dans <code>~/Library/Containers</code>. Les fichiers et les dossiers de projet que vous avez ajoutés ne sont pas touchés. Si vous avez masqué des icônes système ou activé le masquage automatique du Dock, rétablissez ces réglages dans Réglages Système.</p>
         </div>
       </div>
     </section>
@@ -1563,7 +1568,7 @@ white-space: nowrap;
           </li>
         </ol>
         <div class="hero__actions">
-          <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">Télécharger la dernière version</a>
+          <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip">Télécharger la dernière version</a>
           <a class="link-inline" href="https://github.com/huanglizhuo/FuseBar/releases">Notes de version &amp; sommes de contrôle ↗</a>
         </div>
       </div>
@@ -1579,7 +1584,7 @@ white-space: nowrap;
       <span class="footer__sep" aria-hidden="true">·</span>
       <span>Par <a href="https://github.com/huanglizhuo">Huang Lizhuo</a></span>
       <span class="footer__sep" aria-hidden="true">·</span>
-      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">Télécharger</a>
+      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip">Télécharger</a>
       <span class="footer__sep" aria-hidden="true">·</span>
       <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar">GitHub</a>
       <span class="footer__sep" aria-hidden="true">·</span>
@@ -1601,7 +1606,7 @@ white-space: nowrap;
 
   <aside class="sticky-cta" id="sticky-cta" aria-hidden="true" inert>
     <span class="sticky-cta__note">Gratuit · notarisé · macOS 14+</span>
-    <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">Télécharger</a>
+    <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip">Télécharger</a>
   </aside>
 
   <script src="/assets/landing.js?v=363070ffc5" defer></script>

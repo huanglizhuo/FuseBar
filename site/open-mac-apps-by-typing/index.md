@@ -72,7 +72,7 @@ Spotlight steps were checked against Apple's pages on 2026-12-30.
 - [Apple: Find what you need with Spotlight on Mac](https://support.apple.com/guide/mac-help/mchlp1008/mac)
 - [Apple: Mac keyboard shortcuts](https://support.apple.com/102650)
 
-[Download FuseBar for macOS](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip)
+[Download FuseBar for macOS](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip)
 
 ## Related pages
 

@@ -1,6 +1,6 @@
 cask "fusebar" do
-  version "1.6.3"
-  sha256 "9ad1cc45ecd5516cf35654e99af8b49a12d84cd2e4bc48056b673e21a27fc4c2"
+  version "1.7.0"
+  sha256 "31163dfa1a69624ff436b45ab288602a285b415d31510951745b12f473043dd3"
 
   url "https://github.com/huanglizhuo/FuseBar/releases/download/v#{version}/FuseBar-#{version}-macOS.zip"
   name "FuseBar"
@@ -18,5 +18,8 @@ cask "fusebar" do
 
   uninstall quit: "com.clothpath.fusebar"
 
-  zap trash: "~/Library/Containers/com.clothpath.fusebar"
+  zap trash: [
+    "~/Library/Containers/com.clothpath.fusebar",
+    "~/Library/Preferences/com.clothpath.fusebar.plist",
+  ]
 end

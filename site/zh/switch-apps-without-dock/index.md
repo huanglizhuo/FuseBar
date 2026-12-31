@@ -76,7 +76,7 @@ macOS 步骤和快捷键于 2026-12-30 对照 Apple 官方页面核对。
 - [Apple：Mac 键盘快捷键](https://support.apple.com/zh-cn/102650)
 - [Apple：在 Mac 上打开 App](https://support.apple.com/zh-cn/guide/mac-help/mchlp1014/mac)
 
-[下载 FuseBar（macOS）](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip)
+[下载 FuseBar（macOS）](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip)
 
 ## 相关页面
 

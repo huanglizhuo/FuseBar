@@ -1,6 +1,6 @@
 Canonical: https://fusebar.clothpath.com/fr/
 
-Mise à jour : 2026-12-30
+Mise à jour : 2026-12-31
 
 # FuseBar, une app gratuite pour la barre des menus du Mac
 
@@ -10,11 +10,11 @@ FuseBar est une app macOS native et gratuite pour la barre des menus, qui réuni
 
 Masquez le Dock et les icônes système en double, et accédez à tout depuis cet anneau.
 
-[Télécharger pour macOS](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip) [Code source sur GitHub ↗](https://github.com/huanglizhuo/FuseBar)
+[Télécharger pour macOS](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip) [Code source sur GitHub ↗](https://github.com/huanglizhuo/FuseBar)
 
 Gratuit · macOS 14 ou ultérieur · puce Apple & Intel · notarisé par Apple
 
-Version 1.6.3 · publiée le 26 décembre 2026 · [Notes de version](https://fusebar.clothpath.com/changelog/)
+Version 1.7.0 · publiée le 31 décembre 2026 · [Notes de version](https://fusebar.clothpath.com/changelog/)
 
 ![Panneau d’accueil de FuseBar avec les apps ouvertes, la recherche, les lignes d’état et le réglage du volume (données d’exemple)](https://fusebar.clothpath.com/assets/img/home-panel-fr.webp)
 
@@ -97,6 +97,12 @@ Choisissez une source de saisie activée grâce à son icône native. Après un 
 
 Un changement de mode au sein d’une méthode de saisie tierce peut ne pas modifier la source de saisie du système.
 
+**Énergie**
+
+Affiche la puissance consommée par tout le Mac et les huit apps qui utilisent le plus d’énergie CPU, avec des suggestions et un bouton pour les quitter.
+
+Mesures effectuées uniquement quand le panneau est ouvert. Les chiffres par app excluent l’écran et le GPU.
+
 **Données locales et autorisations**
 
 Les préférences et les listes d’éléments récents restent dans les réglages locaux de votre Mac. Le diagnostic copié omet les noms d’appareils, de réseaux et de projets.
@@ -120,8 +126,8 @@ Certains accessoires Bluetooth LE et les appareils au volume réglable uniquemen
 | Information | FuseBar |
 | --- | --- |
 | Prix | 0 $, sans achat intégré |
-| Version actuelle | 1.6.3, publiée le 26 décembre 2026 |
-| Télécharger | [FuseBar 1.6.3 ZIP](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip) (3.2 MB) |
+| Version actuelle | 1.7.0, publiée le 31 décembre 2026 |
+| Télécharger | [FuseBar 1.7.0 ZIP](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip) (3.4 MB) |
 | Système | macOS 14 ou ultérieur |
 | Processeurs | Puce Apple et Intel |
 | Langues de l’interface | Anglais, chinois simplifié, japonais, français et espagnol |
@@ -212,7 +218,7 @@ Ils se recoupent par endroits, mais FuseBar s’articule autour d’un anneau da
 
 ### Comment désinstaller FuseBar ?
 
-Désactivez « Ouvrir à la connexion » dans les réglages de FuseBar, quittez avec le bouton d’alimentation du panneau, puis placez FuseBar, depuis le dossier Applications, dans la Corbeille. Pour supprimer aussi ses réglages enregistrés, choisissez Aller → Aller au dossier dans le Finder, ouvrez `~/Library/Containers` et placez le dossier FuseBar (`com.clothpath.fusebar`) dans la Corbeille. Les fichiers et les dossiers de projet que vous avez ajoutés ne sont pas touchés. Si vous avez masqué des icônes système ou activé le masquage automatique du Dock, rétablissez ces réglages dans Réglages Système.
+Désactivez « Ouvrir à la connexion » dans les réglages de FuseBar, quittez avec le bouton d’alimentation du panneau, puis placez FuseBar, depuis le dossier Applications, dans la Corbeille. Pour supprimer aussi ses réglages enregistrés, choisissez Aller → Aller au dossier dans le Finder, ouvrez `~/Library/Preferences` et placez `com.clothpath.fusebar.plist` dans la Corbeille. Si vous avez utilisé une version antérieure à la 1.7.0, placez aussi dans la Corbeille le dossier FuseBar (`com.clothpath.fusebar`) situé dans `~/Library/Containers`. Les fichiers et les dossiers de projet que vous avez ajoutés ne sont pas touchés. Si vous avez masqué des icônes système ou activé le masquage automatique du Dock, rétablissez ces réglages dans Réglages Système.
 
 ## Installez FuseBar sur votre Mac
 
@@ -222,4 +228,4 @@ Téléchargez, déplacez, ouvrez. Version universelle, signée et notarisée. Le
 2. Cliquez sur l’anneau — Ouvrez FuseBar et cliquez sur son anneau dans la barre des menus. L’app n’a pas d’icône dans le Dock, et le guide de premier lancement explique le rôle de chaque élément.
 3. Libérez la barre des menus — Dans Réglages Système → Barre des menus, masquez vous-même les icônes système en double, et activez le masquage automatique du Dock si vous voulez récupérer toute la hauteur de l’écran.
 
-[Télécharger la dernière version](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip) [Notes de version & sommes de contrôle ↗](https://github.com/huanglizhuo/FuseBar/releases)
+[Télécharger la dernière version](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip) [Notes de version & sommes de contrôle ↗](https://github.com/huanglizhuo/FuseBar/releases)

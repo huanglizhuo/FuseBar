@@ -1036,12 +1036,12 @@ white-space: nowrap;
       ],
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "macOS 14 or later",
-      "softwareVersion": "1.6.3",
-      "fileSize": "3.2 MB",
+      "softwareVersion": "1.7.0",
+      "fileSize": "3.4 MB",
       "datePublished": "2026-09-15",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-31",
       "releaseNotes": "https://fusebar.clothpath.com/changelog/",
-      "downloadUrl": "https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip",
+      "downloadUrl": "https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -1066,7 +1066,7 @@ white-space: nowrap;
       "name": "Privacy policy — FuseBar Mac menu bar app",
       "description": "How FuseBar, a free Mac menu bar app, handles your data: no account, ads or analytics, and status information stays on your Mac.",
       "inLanguage": "en",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "isPartOf": {
         "@id": "https://fusebar.clothpath.com/#website"
       },
@@ -1124,7 +1124,7 @@ white-space: nowrap;
           </svg>
           <span>English</span>
         </a>
-        <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">Download</a>
+        <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip">Download</a>
       </div>
     </div>
   </header>
@@ -1132,7 +1132,7 @@ white-space: nowrap;
   <main id="top" class="doc container">
     <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">FuseBar</a></li><li aria-current="page">Privacy policy</li></ol></nav>
     <h1>FuseBar Privacy Policy</h1>
-    <p>Effective November 1, 2026. Last updated <time datetime="2026-12-27">2026-12-27</time>. Developer: Huang Lizhuo.</p>
+    <p>Effective November 1, 2026. Last updated <time datetime="2026-12-31">2026-12-31</time>. Developer: Huang Lizhuo.</p>
     <p>FuseBar is a free macOS menu bar utility. It has no account, advertising, analytics SDK, or developer-operated backend. FuseBar does not collect or transmit your battery, Wi-Fi, Bluetooth, audio, or location information to the developer or third parties.</p>
 
     <h2 id="on-your-mac">Information processed on your Mac</h2>
@@ -1153,8 +1153,12 @@ white-space: nowrap;
     <p>FuseBar reads enabled keyboard input sources, their names and icons, and the current selection locally. When you select an input source, it asks macOS to switch to it. FuseBar does not read keystrokes, typed text, or input-method candidates, and does not transmit input-source information.</p>
     <p>To sort the app shelf by recent use, FuseBar observes application activation and launch events and stores up to 100 application bundle identifiers in local preferences. It does not store window titles, document contents, or usage durations, and does not upload this ordering.</p>
 
-    <h2 id="wifi-sound">Wi-Fi sandbox access and sound connections (September 21, 2026)</h2>
-    <p>App Sandbox includes the standard <code>com.apple.security.network.client</code> entitlement, used by CoreWLAN to reach the system Wi-Fi service. The entitlement itself also permits outbound connections, but FuseBar has added no external requests, telemetry, or upload code. Location permission is still used only to read Wi-Fi names and to scan when you ask; no location collection is started. The Sound menu can show paired audio devices; clicking one tries a Bluetooth connection and selects the matching media output on this Mac. It does not disconnect headphones automatically or control the keyboard or mouse.</p>
+    <h2 id="wifi-sound">Sound connections</h2>
+    <p>The Sound menu can show paired audio devices; clicking one tries a Bluetooth connection and selects the matching media output on this Mac. It does not disconnect headphones automatically or control the keyboard or mouse.</p>
+
+    <h2 id="energy">Energy panel and App Sandbox (version 1.7.0 and later)</h2>
+    <p>While the Energy panel is open, FuseBar reads the path and CPU energy use of processes running under your user account, whether they prevent sleep (including the reason they give macOS), and whether they are playing sound. It does not read audio content. These readings stay in memory, stop when the panel closes, and are never written to disk or uploaded. FuseBar quits an app or ends a process only when you click.</p>
+    <p>From version 1.7.0 FuseBar does not use the macOS App Sandbox, because the sandbox hides other apps' energy use and blocks quitting them. FuseBar still makes no network requests of its own; Location and Bluetooth remain optional and are used only as described above. On first launch, version 1.7.0 copies FuseBar's settings from its old sandbox container to the standard preferences location. The old file is left in place.</p>
 
     <h2 id="earlier-versions">Data from earlier versions</h2>
     <p>Earlier versions could store pinned app identifiers and bookmarks (<code>pinnedApplications</code>, <code>applicationBookmarks</code>) and the identifiers of recently used menu actions (<code>menuRecentActions</code>). Current versions neither read nor write these keys; any existing values remain only in FuseBar's local preferences on your Mac.</p>
@@ -1182,7 +1186,7 @@ white-space: nowrap;
       <span class="footer__sep" aria-hidden="true">·</span>
       <span>By <a href="https://github.com/huanglizhuo">Huang Lizhuo</a></span>
       <span class="footer__sep" aria-hidden="true">·</span>
-      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">Download</a>
+      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip">Download</a>
       <span class="footer__sep" aria-hidden="true">·</span>
       <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar">GitHub</a>
       <span class="footer__sep" aria-hidden="true">·</span>

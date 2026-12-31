@@ -1,6 +1,6 @@
 Canonical: https://fusebar.clothpath.com/
 
-Updated: 2026-12-30
+Updated: 2026-12-31
 
 # FuseBar, a free Mac menu bar app
 
@@ -10,11 +10,11 @@ FuseBar is a free, native macOS menu bar app that puts system status, app switch
 
 Hide the Dock and duplicate system icons, and reach everything from that ring.
 
-[Download for macOS](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip) [Source on GitHub ↗](https://github.com/huanglizhuo/FuseBar)
+[Download for macOS](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip) [Source on GitHub ↗](https://github.com/huanglizhuo/FuseBar)
 
 Free · macOS 14 or later · Apple silicon & Intel · Notarized by Apple
 
-Version 1.6.3 · released December 26, 2026 · [Changelog](https://fusebar.clothpath.com/changelog/)
+Version 1.7.0 · released December 31, 2026 · [Changelog](https://fusebar.clothpath.com/changelog/)
 
 ![FuseBar home panel with running apps, search, status rows, and volume control (sample data)](https://fusebar.clothpath.com/assets/img/home-panel.webp)
 
@@ -97,6 +97,12 @@ Pick any enabled input source by its native icon. After a switch, the ring can f
 
 Mode switches inside a third-party input method may not change the system input source.
 
+**Energy**
+
+See the whole Mac's power draw and the eight apps using the most CPU energy, with suggestions and a button to quit them.
+
+Measured only while the panel is open. App figures leave out the display and GPU.
+
 **Local data and permissions**
 
 Preferences and recent-use lists stay in local settings on your Mac. Copied diagnostics withhold device, network, and project names.
@@ -120,8 +126,8 @@ Some Bluetooth LE accessories and devices with hardware-only volume controls hav
 | Fact | FuseBar |
 | --- | --- |
 | Price | $0, with no in-app purchase |
-| Current version | 1.6.3, released December 26, 2026 |
-| Download | [FuseBar 1.6.3 ZIP](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip) (3.2 MB) |
+| Current version | 1.7.0, released December 31, 2026 |
+| Download | [FuseBar 1.7.0 ZIP](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip) (3.4 MB) |
 | System | macOS 14 or later |
 | Processors | Apple silicon and Intel |
 | Interface languages | English, Simplified Chinese, Japanese, French and Spanish |
@@ -212,7 +218,7 @@ They overlap in places, but FuseBar is built around a menu bar ring that shows b
 
 ### How do I uninstall FuseBar?
 
-Turn off Launch at login in FuseBar's Settings, quit with the power button in the panel, and move FuseBar from Applications to the Trash. To delete its saved settings too, choose Go → Go to Folder in Finder, open `~/Library/Containers`, and trash the FuseBar folder (`com.clothpath.fusebar`). Files and project folders you added are not touched. If you hid system icons or turned on Dock auto-hide, change those back in System Settings.
+Turn off Launch at login in FuseBar's Settings, quit with the power button in the panel, and move FuseBar from Applications to the Trash. To delete its saved settings too, choose Go → Go to Folder in Finder, open `~/Library/Preferences`, and trash `com.clothpath.fusebar.plist`. If you used a version before 1.7.0, also trash the FuseBar folder (`com.clothpath.fusebar`) in `~/Library/Containers`. Files and project folders you added are not touched. If you hid system icons or turned on Dock auto-hide, change those back in System Settings.
 
 ## Install FuseBar on your Mac
 
@@ -222,4 +228,4 @@ Download, move, open. Universal build, signed and notarized. Source code and rel
 2. Click the ring — Open FuseBar and click its ring in the menu bar. It lives without a Dock icon, and the first-run guide shows what each part does.
 3. Reclaim the bar — In System Settings → Menu Bar, hide duplicate system icons yourself, and turn on Dock auto-hide if you want the full height back.
 
-[Download latest release](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip) [Release notes & checksums ↗](https://github.com/huanglizhuo/FuseBar/releases)
+[Download latest release](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip) [Release notes & checksums ↗](https://github.com/huanglizhuo/FuseBar/releases)

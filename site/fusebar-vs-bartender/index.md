@@ -58,7 +58,7 @@ Bartender details were checked on its official site on 2026-12-27. Prices are le
 - [macbartender.com](https://www.macbartender.com/)
 - [Bartender support page](https://www.macbartender.com/Bartender6/support/)
 
-[Download FuseBar for macOS](https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip)
+[Download FuseBar for macOS](https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip)
 
 ## Related pages
 

@@ -1042,12 +1042,12 @@ white-space: nowrap;
       ],
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "macOS 14 or later",
-      "softwareVersion": "1.6.3",
-      "fileSize": "3.2 MB",
+      "softwareVersion": "1.7.0",
+      "fileSize": "3.4 MB",
       "datePublished": "2026-09-15",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-31",
       "releaseNotes": "https://fusebar.clothpath.com/changelog/",
-      "downloadUrl": "https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip",
+      "downloadUrl": "https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -1072,7 +1072,7 @@ white-space: nowrap;
       "name": "FuseBar｜Mac無料メニューバーアプリ 音・Bluetooth",
       "description": "Mac の無料ネイティブメニューバーアプリ。状態、アプリ切り替え、音、Bluetooth、入力ソース、スリープ防止をひとつのリングに。macOS 14+、公証済み。",
       "inLanguage": "ja",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "isPartOf": {
         "@id": "https://fusebar.clothpath.com/#website"
       },
@@ -1238,7 +1238,7 @@ white-space: nowrap;
           "name": "FuseBar をアンインストールするには？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "FuseBar の設定で「ログイン時に起動」をオフにし、パネルの電源ボタンで終了してから、「アプリケーション」にある FuseBar をゴミ箱に入れます。保存された設定も削除するには、Finder で「移動」→「フォルダへ移動」を選び、~/Library/Containers を開いて、FuseBar のフォルダ（com.clothpath.fusebar）をゴミ箱に入れます。追加したファイルやプロジェクトフォルダには影響しません。システムアイコンを隠したり、Dock の自動非表示をオンにしたりした場合は、システム設定で元に戻してください。"
+            "text": "FuseBar の設定で「ログイン時に起動」をオフにし、パネルの電源ボタンで終了してから、「アプリケーション」にある FuseBar をゴミ箱に入れます。保存された設定も削除するには、Finder で「移動」→「フォルダへ移動」を選び、~/Library/Preferences を開いて、com.clothpath.fusebar.plist をゴミ箱に入れます。1.7.0 より前のバージョンを使っていた場合は、~/Library/Containers にある FuseBar のフォルダ（com.clothpath.fusebar）もゴミ箱に入れます。追加したファイルやプロジェクトフォルダには影響しません。システムアイコンを隠したり、Dock の自動非表示をオンにしたりした場合は、システム設定で元に戻してください。"
           }
         }
       ]
@@ -1277,7 +1277,7 @@ white-space: nowrap;
             <li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li>
           </ul>
         </details>
-        <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">ダウンロード</a>
+        <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip">ダウンロード</a>
       </div>
     </div>
   </header>
@@ -1291,11 +1291,11 @@ white-space: nowrap;
           <p class="hero__lede">FuseBar は、システムの状態、アプリ切り替え、サウンド、Bluetooth、入力ソース、スリープ防止をメニューバーのひとつのリングにまとめる、無料の macOS ネイティブアプリです。</p>
           <p class="hero__more">Dock と重複するシステムアイコンを隠して、すべてはこのリングから。</p>
           <div class="hero__actions">
-            <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">macOS 版をダウンロード</a>
+            <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip">macOS 版をダウンロード</a>
             <a class="link-inline" href="https://github.com/huanglizhuo/FuseBar">GitHub でソースを見る ↗</a>
           </div>
           <p class="hero__meta">無料 · macOS 14 以降 · Apple シリコン &amp; Intel · Apple の公証済み</p>
-          <p class="hero__meta hero__meta--version">バージョン 1.6.3 · <time datetime="2026-12-26">2026年12月26日公開</time> · <a href="/changelog/">更新履歴</a></p>
+          <p class="hero__meta hero__meta--version">バージョン 1.7.0 · <time datetime="2026-12-31">2026年12月31日公開</time> · <a href="/changelog/">更新履歴</a></p>
         </div>
         <figure class="hero__figure">
           <picture>
@@ -1407,6 +1407,11 @@ white-space: nowrap;
           <dd class="spec-note">サードパーティ製の入力メソッド内でのモード切り替えは、システムの入力ソースを変えない場合があります。</dd>
         </div>
         <div class="spec-row">
+          <dt>エネルギー</dt>
+          <dd>Mac 全体の消費電力と、CPU の電力消費が多い上位 8 個のアプリを表示し、対策を提案します。その場でアプリを終了することもできます。</dd>
+          <dd class="spec-note">測定するのはパネルを開いている間だけです。アプリの数値にディスプレイと GPU は含まれません。</dd>
+        </div>
+        <div class="spec-row">
           <dt>ローカルのデータと権限</dt>
           <dd>環境設定と最近使った項目のリストは、Mac 内の設定にのみ保存されます。コピーする診断情報には、デバイス名、ネットワーク名、プロジェクト名は含まれません。</dd>
           <dd class="spec-note">Bluetooth の権限は任意です。位置情報の権限は Wi-Fi 名の取得にのみ使い、座標は取得しません。</dd>
@@ -1433,8 +1438,8 @@ white-space: nowrap;
           <thead><tr><th scope="col">項目</th><th scope="col">FuseBar</th></tr></thead>
           <tbody>
             <tr><th scope="row">価格</th><td>$0、アプリ内課金なし</td></tr>
-            <tr><th scope="row">現在のバージョン</th><td>1.6.3、<time datetime="2026-12-26">2026年12月26日公開</time></td></tr>
-            <tr><th scope="row">ダウンロード</th><td><a href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">FuseBar 1.6.3 ZIP</a>（3.2 MB）</td></tr>
+            <tr><th scope="row">現在のバージョン</th><td>1.7.0、<time datetime="2026-12-31">2026年12月31日公開</time></td></tr>
+            <tr><th scope="row">ダウンロード</th><td><a href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip">FuseBar 1.7.0 ZIP</a>（3.4 MB）</td></tr>
             <tr><th scope="row">システム</th><td>macOS 14 以降</td></tr>
             <tr><th scope="row">プロセッサ</th><td>Apple シリコンと Intel</td></tr>
             <tr><th scope="row">表示言語</th><td>英語、簡体字中国語、日本語、フランス語、スペイン語</td></tr>
@@ -1537,7 +1542,7 @@ white-space: nowrap;
         </div>
         <div class="faq__item" id="uninstall">
           <h3>FuseBar をアンインストールするには？</h3>
-          <p>FuseBar の設定で「ログイン時に起動」をオフにし、パネルの電源ボタンで終了してから、「アプリケーション」にある FuseBar をゴミ箱に入れます。保存された設定も削除するには、Finder で「移動」→「フォルダへ移動」を選び、<code>~/Library/Containers</code> を開いて、FuseBar のフォルダ（<code>com.clothpath.fusebar</code>）をゴミ箱に入れます。追加したファイルやプロジェクトフォルダには影響しません。システムアイコンを隠したり、Dock の自動非表示をオンにしたりした場合は、システム設定で元に戻してください。</p>
+          <p>FuseBar の設定で「ログイン時に起動」をオフにし、パネルの電源ボタンで終了してから、「アプリケーション」にある FuseBar をゴミ箱に入れます。保存された設定も削除するには、Finder で「移動」→「フォルダへ移動」を選び、<code>~/Library/Preferences</code> を開いて、<code>com.clothpath.fusebar.plist</code> をゴミ箱に入れます。1.7.0 より前のバージョンを使っていた場合は、<code>~/Library/Containers</code> にある FuseBar のフォルダ（<code>com.clothpath.fusebar</code>）もゴミ箱に入れます。追加したファイルやプロジェクトフォルダには影響しません。システムアイコンを隠したり、Dock の自動非表示をオンにしたりした場合は、システム設定で元に戻してください。</p>
         </div>
       </div>
     </section>
@@ -1563,7 +1568,7 @@ white-space: nowrap;
           </li>
         </ol>
         <div class="hero__actions">
-          <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">最新版をダウンロード</a>
+          <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip">最新版をダウンロード</a>
           <a class="link-inline" href="https://github.com/huanglizhuo/FuseBar/releases">リリースノート &amp; チェックサム ↗</a>
         </div>
       </div>
@@ -1579,7 +1584,7 @@ white-space: nowrap;
       <span class="footer__sep" aria-hidden="true">·</span>
       <span>作者 <a href="https://github.com/huanglizhuo">Huang Lizhuo</a></span>
       <span class="footer__sep" aria-hidden="true">·</span>
-      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">ダウンロード</a>
+      <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip">ダウンロード</a>
       <span class="footer__sep" aria-hidden="true">·</span>
       <a class="foot-link" href="https://github.com/huanglizhuo/FuseBar">GitHub</a>
       <span class="footer__sep" aria-hidden="true">·</span>
@@ -1601,7 +1606,7 @@ white-space: nowrap;
 
   <aside class="sticky-cta" id="sticky-cta" aria-hidden="true" inert>
     <span class="sticky-cta__note">無料 · 公証済み · macOS 14+</span>
-    <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.6.3/FuseBar-1.6.3-macOS.zip">ダウンロード</a>
+    <a class="btn btn-primary" href="https://github.com/huanglizhuo/FuseBar/releases/download/v1.7.0/FuseBar-1.7.0-macOS.zip">ダウンロード</a>
   </aside>
 
   <script src="/assets/landing.js?v=363070ffc5" defer></script>
