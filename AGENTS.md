@@ -1,15 +1,14 @@
-# FuseBar development
+# FuseBar
 
-Use codebase-memory-mcp for code discovery. If this project has no graph, run index_repository first. Prefer search_graph, trace_path, get_code_snippet, query_graph and search_code to grep/glob for code symbols. Fall back to rg for literals, config, documentation or insufficient graph results.
+Discover code with codebase-memory-mcp (index_repository if unindexed). Prefer search_graph, trace_path, get_code_snippet, query_graph and search_code for symbols. Use rg for literals, config, docs or graph gaps.
 
-Read docs/PLAN.md before changing product scope. Keep data local, native system icons under user control, unknown states explicit, and positions in OrbView stable. No new runtime dependency without a concrete reason.
+Read docs/PLAN.md before scope changes. Keep data local, native icons user-controlled, unknown states explicit and OrbView positions stable. Justify new runtime dependencies.
 
-Build: `zsh Scripts/build.sh`. Test: `zsh Scripts/test.sh`. Localization tests cover English and Simplified Chinese (`en` and `zh-Hans`) only; do not add catalog parity or runtime string tests for other bundled languages. Regenerate FuseBar.xcodeproj with `xcodegen generate` after adding sources or changing project.yml. Update docs/VALIDATION.md with observed results; don't label simulated screenshots as live hardware verification.
+After adding sources or editing project.yml run `xcodegen generate`. Build with `zsh Scripts/build.sh`, test with `zsh Scripts/test.sh`. Restrict localization, catalog parity and runtime string tests to en and zh-Hans. Record observations in docs/VALIDATION.md. Never present simulations as hardware verification.
 
-## Release flow
+## Releases (Distribution/README.md)
 
-1. Bump `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in `project.yml`, run `xcodegen generate`, build and test.
-2. Write release notes (default `Distribution/RELEASE_NOTES.md`; pass another file as the second argument).
-3. Commit and push the release commit, then run `zsh Scripts/release.sh vX.Y.Z` from a clean tree. The script validates the tag against `MARKETING_VERSION`, then tests, archives, notarizes, exports the stapled Developer ID app, pushes the git tag (which triggers the Action) and creates a **draft** release with the signed ZIP.
-4. The tag push automatically triggers `.github/workflows/release.yml` (Actions → Verify and publish release). The Action downloads the draft asset and verifies Developer ID Team `N9Q47Y2LQ4`, bundle ID, version, universal architectures, signature and stapled notarization; only then it attaches `SHA256SUMS.txt` and publishes. `workflow_dispatch` with a tag input is the manual retry path.
-5. Full detail lives in `Distribution/README.md`. Never publish an unsigned or un-notarized build to work around a pending notarization.
+1. Bump MARKETING_VERSION and CURRENT_PROJECT_VERSION in project.yml, regenerate, build and test.
+2. Write Distribution/RELEASE_NOTES.md or pass a notes file as argument 2.
+3. Commit and push. From a clean tree run `zsh Scripts/release.sh vX.Y.Z` to validate version, test, archive, notarize, export the stapled Developer ID app, push tag and draft the signed ZIP release.
+4. Tag triggers .github/workflows/release.yml. Require Team N9Q47Y2LQ4, bundle ID, version, universal architectures, signature and stapled notarization checks before SHA256SUMS.txt and publication. Retry via workflow_dispatch with tag. Never publish unsigned or unnotarized builds.
