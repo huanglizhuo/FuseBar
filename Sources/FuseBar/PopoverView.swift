@@ -25,6 +25,8 @@ struct PopoverView: View {
     /// True when this presentation opened because onboarding has not been seen yet.
     /// The durable flag is written on first appearance so even an Esc-dismiss counts.
     @State private var onboardingDue: Bool
+    /// Read once each time the popover opens; the energy panel keeps its own reading current.
+    @State private var systemWatts: Double?
     private let preview: Bool
     private let isSubmenu: Bool
     private let onOpenApplication: ((URL) -> Void)?
@@ -32,7 +34,7 @@ struct PopoverView: View {
     private let onQuickAction: ((QuickAction) -> Void)?
     private let onOpenSettings: ((SettingsTab) -> Void)?
     private let searchKeys: SearchKeys?
-    enum Page: String, Hashable { case battery, status, guide, sound, wifi, bluetooth, files, inputSources, keepAwake }
+    enum Page: String, Hashable { case battery, status, guide, sound, wifi, bluetooth, files, inputSources, keepAwake, energy }
 
     init(store: StatusStore, initialPage: Page = .status, preview: Bool = false, initialQuery: String = "", isSubmenu: Bool = false, focusSearch: Bool = false, onSelectInputSource: ((String) -> Void)? = nil, onQuickAction: ((QuickAction) -> Void)? = nil, onOpenApplication: ((URL) -> Void)? = nil, onOpenSettings: ((SettingsTab) -> Void)? = nil, onSwitchApplication: ((ShelfApplication) -> Void)? = nil, searchKeys: SearchKeys? = nil, shelf: ApplicationShelf? = nil) {
         _shelf = StateObject(wrappedValue: shelf ?? ApplicationShelf.shared)
@@ -84,6 +86,7 @@ struct PopoverView: View {
             case .sound: SoundPanel(store: store, preview: preview, isSubmenu: isSubmenu)
             case .bluetooth: BluetoothPanel(store: store, preview: preview, isSubmenu: isSubmenu)
             case .keepAwake: KeepAwakePanel(awake: store.keepAwake, isSubmenu: isSubmenu)
+            case .energy: EnergyPanel(shelf: shelf, preview: preview, isSubmenu: isSubmenu) { confirmForceQuit($0) }
             case .inputSources: inputSourceList
             default: EmptyView()
             }
@@ -363,7 +366,7 @@ struct PopoverView: View {
         let actions: [(String, String, String)] = [
             ("battery", L("电池"), "battery.100percent"), ("wifi", "Wi-Fi", "wifi"),
             ("sound", L("声音输出"), "speaker.wave.2"), ("bluetooth", L("蓝牙"), StatusSymbols.bluetooth),
-            ("inputSources", L("输入源"), "keyboard"), ("settings", L("设置…"), "gearshape"),
+            ("inputSources", L("输入源"), "keyboard"), ("energy", L("能耗"), StatusSymbols.energy), ("settings", L("设置…"), "gearshape"),
             ("files", L("文件与文件夹"), "folder"), ("projects", L("项目工作台"), "hammer"),
             ("applications", L("应用启动器"), "square.grid.3x3"), ("windows", L("所有窗口"), "rectangle.3.group")]
         let awake = store.keepAwake.status == nil
@@ -452,7 +455,7 @@ struct PopoverView: View {
             projects.open(project)
         case .settings(let destination): destination.open()
         case .action(let id):
-            if let destination = Page(rawValue: id), Self.codingStatusPages.contains(destination) {
+            if let destination = Page(rawValue: id), destination == .energy || Self.codingStatusPages.contains(destination) {
                 openSubmenu(destination, anchor: searchAnchor(entry))
                 return
             }
@@ -626,6 +629,8 @@ struct PopoverView: View {
             }
             inputSourcePicker
             statusRow(L("保持唤醒"), detail: store.snapshot.keepAwake?.until ?? L("已关闭"), symbol: StatusSymbols.keepAwake, destination: .keepAwake)
+            statusRow(L("能耗"), detail: energyDetail, symbol: StatusSymbols.energy, destination: .energy)
+                .task { if !preview { systemWatts = SystemReader.systemWatts() } }
             statusRow(L("声音"), detail: store.snapshot.sound.available ? store.snapshot.sound.deviceName : store.snapshot.sound.detail, symbol: StatusSymbols.sound(store.snapshot.sound), destination: .sound)
             HStack(spacing: 10) {
                 MuteButton(sound: store.snapshot.sound, store: store,
@@ -719,19 +724,9 @@ struct PopoverView: View {
     func confirmForceQuit(_ app: ShelfApplication,
                           runAlert: ((NSAlert) -> NSApplication.ModalResponse)? = nil,
                           terminate: ((ShelfApplication) -> String?)? = nil) {
-        let alert = NSAlert()
-        alert.alertStyle = .warning
-        alert.messageText = L("强制退出“%@”？", app.name)
-        alert.informativeText = L("未存储的更改可能会丢失。请先尝试正常退出应用。")
-        alert.addButton(withTitle: L("取消"))
-        alert.addButton(withTitle: L("强制退出"))
-        // Make Cancel the default; the destructive action requires an explicit click.
-        alert.buttons[1].keyEquivalent = ""
-        alert.window.defaultButtonCell = alert.buttons[0].cell as? NSButtonCell
-        let response: NSApplication.ModalResponse
-        if let runAlert { response = runAlert(alert) }
-        else { response = SystemPanelPresentation.shared.run(alert) }
-        guard response == .alertSecondButtonReturn else { return }
+        guard confirmDestructive(title: L("强制退出“%@”？", app.name),
+                                 detail: L("未存储的更改可能会丢失。请先尝试正常退出应用。"),
+                                 action: L("强制退出"), runAlert: runAlert) else { return }
         if let terminate { store.errorMessage = terminate(app) }
         else { store.errorMessage = shelf.terminate(app, force: true) }
     }
@@ -772,14 +767,17 @@ struct PopoverView: View {
         case .wifi: return store.snapshot.wifi.detail
         case .bluetooth: return store.snapshot.bluetooth.detail
         case .keepAwake: return store.snapshot.keepAwake?.until ?? L("已关闭")
+        case .energy: return energyDetail
         default: return store.snapshot.sound.detail
         }
     }
 
+    private var energyDetail: String { systemWatts.map(EnergyPanel.watts) ?? L("按 App 查看") }
+
     private static let codingStatusPages: [Page] = [.battery, .wifi, .sound, .bluetooth, .inputSources]
 
     private func moveStatusFocus(from current: Page, offset: Int) {
-        let order: [Page] = codingLayout ? Self.codingStatusPages : [.battery, .wifi, .bluetooth, .inputSources, .keepAwake, .sound]
+        let order: [Page] = codingLayout ? Self.codingStatusPages : [.battery, .wifi, .bluetooth, .inputSources, .keepAwake, .energy, .sound]
         guard let index = order.firstIndex(of: current) else { return }
         let next = index + offset
         if next < 0 { searchFocused = true }

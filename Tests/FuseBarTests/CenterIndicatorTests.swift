@@ -5,7 +5,7 @@ import XCTest
 
 final class CenterIndicatorTests: XCTestCase {
     @MainActor func testDefaultPersistenceAndInvalidValueFallback() {
-        let name = "FuseBar.CenterTests.\(UUID())"
+        let name = "FuseBarTests.Center.\(UUID())"
         let defaults = UserDefaults(suiteName: name)!
         defer { defaults.removePersistentDomain(forName: name) }
         let store = StatusStore(defaults: defaults, demo: true)

@@ -37,6 +37,7 @@ Move FuseBar to Applications and open it. It lives in the menu bar and has no Do
 - **Input sources.** Pick any enabled input source by its native icon. After a switch, the ring shows the new source for two seconds, or always if you prefer.
 - **Coding layout.** Compact status icons plus each project's folder, preview, and repository links. Open the folder in the app you choose, such as Finder, Visual Studio Code, Cursor, Zed, Xcode, or Terminal.
 - **Keep Awake** (`caffeinate`). Keep the screen on and the Mac awake, like Caffeine, indefinitely, for 1 or 5 hours, or until a set time; it stops if the Mac runs hot. Closing the lid still sleeps the Mac. Guide: [keep a Mac awake](https://fusebar.clothpath.com/keep-mac-awake/).
+- **Energy.** Shows the whole Mac's power draw and the eight apps using the most CPU energy; expand one to see its processes. Suggestions point out apps that keep using a lot of energy or keep the Mac awake, with a button to quit them. FuseBar measures only while the panel is open.
 - **Keyboard.** Record a quick-open shortcut to open FuseBar with search focused. ↑/↓ and Return pick a result, even while pinyin is composing; → opens a status's side menu and ← closes it; Escape closes the side menu, then the panel.
 - **Diagnostics.** Settings can copy a summary without Wi-Fi, device, file, or project names for a bug report. Error text is withheld from the copy and stays visible inside the app. FuseBar never checks for updates in the background.
 
@@ -68,13 +69,14 @@ The intro and screenshots use sample data with native FuseBar views, not recordi
 
 ## Privacy
 
-Your data stays on your Mac. Bluetooth access is optional. Location permission is requested only if you want Wi-Fi network names and nearby-network scans, and FuseBar never asks for your coordinates. Basic features keep working if you decline. Read the [privacy policy](docs/PRIVACY.md).
+Your data stays on your Mac. Bluetooth access is optional. Location permission is requested only if you want Wi-Fi network names and nearby-network scans, and FuseBar never asks for your coordinates. Basic features keep working if you decline. Energy readings stay in memory and are never saved. FuseBar does not run in the App Sandbox, which would hide other apps' energy use and block quitting them. Read the [privacy policy](docs/PRIVACY.md).
 
 ## Limitations
 
 - FuseBar never hides, moves, or changes other menu bar icons or your Dock settings. Hide duplicate system icons in System Settings → Menu Bar (Control Center on older macOS), and turn on Dock auto-hide yourself through the **Dock auto-hide settings** link.
 - Notification Center, privacy indicators, and the active app's menus stay under macOS control. See the [capability map](docs/SYSTEM_CAPABILITY_RESEARCH.md) (Chinese).
 - Wi-Fi status shows the connection, not whether the internet is reachable. Some Bluetooth LE accessories may not be listed, and some external audio devices don't support software volume.
+- App energy figures cover the CPU only, not the display or GPU, and leave out processes of the system and other users. Whole-Mac power is unknown on Macs without a battery.
 - Switching modes inside a third-party input method may not change the system input source.
 
 Hardware coverage and open checks are tracked in the [validation notes](docs/VALIDATION.md) (mostly Chinese).

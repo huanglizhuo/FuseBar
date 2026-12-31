@@ -332,3 +332,30 @@
 "网络密码" = "Password";
 
 "使用指南" = "Guide";
+
+"能耗" = "Energy";
+"按 App 查看" = "View by app";
+"App 的 CPU 能耗 · 近 1 分钟平均" = "App CPU power · last-minute average";
+"App 的 CPU 占用（估算）· 近 1 分钟平均" = "App CPU use (estimate) · last-minute average";
+"正在测量…" = "Measuring…";
+"只统计 CPU。屏幕和图形处理器的耗电无法分摊到 App；系统和其他用户的进程无法读取。" = "CPU only. Display and GPU power cannot be split by app, and processes owned by the system or other users cannot be read.";
+"整机功耗未知" = "Mac power unknown";
+"整机功耗 · 约每分钟更新" = "Whole-Mac power · updates about once a minute";
+"这台 Mac 没有提供整机功耗读数。" = "This Mac does not report its total power.";
+"显示进程" = "Show processes";
+"收起进程" = "Hide processes";
+"退出“%@”" = "Quit “%@”";
+"结束进程“%@”" = "End process “%@”";
+"结束进程“%@”？" = "End process “%@”?";
+"它正在做的工作会中断，未保存的进度可能会丢失。" = "Whatever it is doing will stop, and unsaved progress may be lost.";
+"结束" = "End";
+"结束…" = "End…";
+"另有 %@ 个进程" = "%@ more processes";
+"建议" = "Suggestions";
+"持续高耗能" = "High energy use for a while";
+"正在阻止 Mac 睡眠" = "Keeping the Mac awake";
+"正在阻止 Mac 睡眠：%@" = "Keeping the Mac awake: %@";
+"再观察片刻，才能判断是否持续高耗能。" = "Watching a little longer to tell whether high use lasts.";
+"没有需要处理的 App。" = "No apps need attention.";
+"这个进程已经结束。" = "This process has already ended.";
+"macOS 不允许结束这个进程。" = "macOS did not allow this process to be ended.";

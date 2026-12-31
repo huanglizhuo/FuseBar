@@ -169,7 +169,7 @@ final class PanelPresentationTests: XCTestCase {
     @MainActor private func windowWithComposingSearchField() throws -> (NSWindow, NSTextView) {
         let suite = "FuseBarTests.Composition.\(UUID())"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
-        defaults.removePersistentDomain(forName: suite)
+        defer { defaults.removePersistentDomain(forName: suite) }
         let window = NSWindow(contentRect: NSRect(x: 200, y: 200, width: 320, height: 800),
                               styleMask: .titled, backing: .buffered, defer: false)
         window.alphaValue = 0

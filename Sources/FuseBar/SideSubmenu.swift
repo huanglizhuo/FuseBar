@@ -53,12 +53,18 @@ final class SideSubmenu: NSObject, ObservableObject, NSPopoverDelegate {
         let parent = parentWindow
         hideAnchorPointer()
         popover.performClose(nil)
+        discardContent()
         selection = nil
         parentWindow = nil
         if restoreParent, parent?.isVisible == true { parent?.makeKey() }
     }
 
-    func popoverDidClose(_ notification: Notification) { hideAnchorPointer(); selection = nil }
+    func popoverDidClose(_ notification: Notification) { hideAnchorPointer(); discardContent(); selection = nil }
+
+    /// A closed popover keeps its content alive, and with it the content's tasks (energy sampling).
+    private func discardContent() {
+        if !popover.isShown { popover.contentViewController = nil }
+    }
 
     /// A small material triangle bridging the submenu to its parent row. The two
     /// rounded panels meet flush; without it the corner notch reads as an odd

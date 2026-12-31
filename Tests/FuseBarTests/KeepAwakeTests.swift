@@ -69,8 +69,8 @@ final class KeepAwakeTests: XCTestCase {
 
     @MainActor
     func testUnknownPersistedPresetFallsBackToIndefinite() {
-        let defaults = UserDefaults(suiteName: "KeepAwakeTests")!
-        defer { defaults.removePersistentDomain(forName: "KeepAwakeTests") }
+        let defaults = UserDefaults(suiteName: "FuseBarTests.KeepAwake")!
+        defer { defaults.removePersistentDomain(forName: "FuseBarTests.KeepAwake") }
         for raw in ["m15", "h2", "", "nonsense"] {
             defaults.set(raw, forKey: "keepAwakePreset")
             XCTAssertEqual(KeepAwake(defaults: defaults).preset, .indefinite, raw)

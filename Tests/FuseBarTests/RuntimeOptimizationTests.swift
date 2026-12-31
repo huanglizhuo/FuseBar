@@ -13,7 +13,10 @@ struct RuntimeOptimizationTests {
 
     @MainActor @Test func listRefreshDoesNotBlockSelectionOrOverwriteItsResult() async throws {
         let reader = BlockedOutputReader()
-        let store = StatusStore(startMonitoring: false, readAudioChoices: { reader.read() }, selectOutput: { _ in nil })
+        let suite = "FuseBarTests.ListRefresh.\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = StatusStore(defaults: defaults, startMonitoring: false, readAudioChoices: { reader.read() }, selectOutput: { _ in nil })
         defer { reader.gate.signal(); store.stop() }
         store.refreshAudioOutputs()
         try await eventually { reader.reads == 1 }

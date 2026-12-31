@@ -4,6 +4,7 @@ import SwiftUI
 enum StatusSymbols {
     static let charging = "bolt.fill"
     static let keepAwake = "cup.and.saucer.fill"
+    static let energy = "gauge.with.dots.needle.50percent"
     // SF Symbols has no Bluetooth glyph; these app-defined names resolve to the
     // drawn rune in StatusIcon.
     static let bluetooth = "fusebar.bluetooth"

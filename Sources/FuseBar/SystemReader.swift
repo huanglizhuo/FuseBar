@@ -35,6 +35,17 @@ enum SystemReader {
         return details
     }
 
+    /// Whole-Mac power from the battery controller, which refreshes it about once a minute. nil on Macs without one.
+    static func systemWatts() -> Double? {
+        let service = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("AppleSmartBattery"))
+        guard service != 0 else { return nil }
+        defer { IOObjectRelease(service) }
+        let telemetry = IORegistryEntryCreateCFProperty(service, "PowerTelemetryData" as CFString, kCFAllocatorDefault, 0)?
+            .takeRetainedValue() as? [String: Any]
+        guard let milliwatts = telemetry?["SystemLoad"] as? Int, milliwatts > 0 else { return nil }
+        return Double(milliwatts) / 1000
+    }
+
     static func wifi(path: WiFiPathState? = nil) -> WiFiStatus {
         guard let interface = CWWiFiClient.shared().interface() else {
             if path?.connected == true { return resolveWiFi(mode: .none, name: nil, rssi: 0, path: path) }

@@ -332,3 +332,30 @@
 "网络密码" = "Contraseña";
 
 "使用指南" = "Guía";
+
+"能耗" = "Energía";
+"按 App 查看" = "Ver por app";
+"App 的 CPU 能耗 · 近 1 分钟平均" = "Consumo de CPU por app · media del último minuto";
+"App 的 CPU 占用（估算）· 近 1 分钟平均" = "Uso de CPU por app (estimación) · media del último minuto";
+"正在测量…" = "Midiendo…";
+"只统计 CPU。屏幕和图形处理器的耗电无法分摊到 App；系统和其他用户的进程无法读取。" = "Solo CPU. El consumo de la pantalla y la GPU no se puede repartir por app, y los procesos del sistema o de otros usuarios no se pueden leer.";
+"整机功耗未知" = "Consumo del Mac desconocido";
+"整机功耗 · 约每分钟更新" = "Consumo total del Mac · se actualiza cada minuto aprox.";
+"这台 Mac 没有提供整机功耗读数。" = "Este Mac no informa de su consumo total.";
+"显示进程" = "Mostrar procesos";
+"收起进程" = "Ocultar procesos";
+"退出“%@”" = "Salir de “%@”";
+"结束进程“%@”" = "Finalizar el proceso “%@”";
+"结束进程“%@”？" = "¿Finalizar el proceso “%@”?";
+"它正在做的工作会中断，未保存的进度可能会丢失。" = "Lo que esté haciendo se interrumpirá y puede perderse el progreso no guardado.";
+"结束" = "Finalizar";
+"结束…" = "Finalizar…";
+"另有 %@ 个进程" = "%@ procesos más";
+"建议" = "Sugerencias";
+"持续高耗能" = "Consumo alto sostenido";
+"正在阻止 Mac 睡眠" = "Impide que el Mac entre en reposo";
+"正在阻止 Mac 睡眠：%@" = "Impide que el Mac entre en reposo: %@";
+"再观察片刻，才能判断是否持续高耗能。" = "Observando un poco más para saber si el consumo alto se mantiene.";
+"没有需要处理的 App。" = "Ninguna app requiere atención.";
+"这个进程已经结束。" = "Este proceso ya ha finalizado.";
+"macOS 不允许结束这个进程。" = "macOS no permitió finalizar este proceso.";

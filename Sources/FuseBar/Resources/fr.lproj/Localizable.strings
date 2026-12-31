@@ -332,3 +332,30 @@
 "网络密码" = "Mot de passe";
 
 "使用指南" = "Guide";
+
+"能耗" = "Énergie";
+"按 App 查看" = "Voir par app";
+"App 的 CPU 能耗 · 近 1 分钟平均" = "Puissance CPU des apps · moyenne sur 1 min";
+"App 的 CPU 占用（估算）· 近 1 分钟平均" = "Utilisation CPU des apps (estimation) · moyenne sur 1 min";
+"正在测量…" = "Mesure en cours…";
+"只统计 CPU。屏幕和图形处理器的耗电无法分摊到 App；系统和其他用户的进程无法读取。" = "CPU uniquement. La consommation de l’écran et du GPU ne peut pas être répartie par app, et les processus du système ou d’autres utilisateurs ne sont pas lisibles.";
+"整机功耗未知" = "Puissance du Mac inconnue";
+"整机功耗 · 约每分钟更新" = "Puissance totale du Mac · mise à jour environ chaque minute";
+"这台 Mac 没有提供整机功耗读数。" = "Ce Mac ne fournit pas sa puissance totale.";
+"显示进程" = "Afficher les processus";
+"收起进程" = "Masquer les processus";
+"退出“%@”" = "Quitter « %@ »";
+"结束进程“%@”" = "Terminer le processus « %@ »";
+"结束进程“%@”？" = "Terminer le processus « %@ » ?";
+"它正在做的工作会中断，未保存的进度可能会丢失。" = "Son travail en cours sera interrompu et la progression non enregistrée peut être perdue.";
+"结束" = "Terminer";
+"结束…" = "Terminer…";
+"另有 %@ 个进程" = "%@ autres processus";
+"建议" = "Suggestions";
+"持续高耗能" = "Consommation élevée prolongée";
+"正在阻止 Mac 睡眠" = "Empêche le Mac de dormir";
+"正在阻止 Mac 睡眠：%@" = "Empêche le Mac de dormir : %@";
+"再观察片刻，才能判断是否持续高耗能。" = "Encore un peu d’observation pour savoir si la consommation élevée dure.";
+"没有需要处理的 App。" = "Aucune app ne nécessite d’intervention.";
+"这个进程已经结束。" = "Ce processus est déjà terminé.";
+"macOS 不允许结束这个进程。" = "macOS n’a pas autorisé l’arrêt de ce processus.";

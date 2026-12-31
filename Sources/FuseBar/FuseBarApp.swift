@@ -8,6 +8,14 @@ private enum StatusItemIcon: Equatable {
 }
 
 @main
+enum Main {
+    static func main() {
+        // Before anything reads UserDefaults: AppDelegate's stores do so as they are created.
+        SandboxMigration.run()
+        FuseBarApp.main()
+    }
+}
+
 struct FuseBarApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     var body: some Scene { Settings { EmptyView() } }
