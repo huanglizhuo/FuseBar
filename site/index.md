@@ -1,6 +1,6 @@
 Canonical: https://fusebar.clothpath.com/
 
-Updated: 2026-12-31
+Updated: 2027-01-01
 
 # FuseBar, a free Mac menu bar app
 
@@ -20,11 +20,11 @@ Version 1.7.0 · released December 31, 2026 · [Changelog](https://fusebar.cloth
 
 The home panel, rendered by the app with sample data.
 
-## FuseBar in 20 seconds
+## FuseBar in 24 seconds
 
 [Download the intro video (MP4)](https://fusebar.clothpath.com/assets/fusebar-intro.mp4)
 
-A silent animation: a packed menu bar and a large Dock, four status icons merging into one ring, the panel opening, typing a device name to connect AirPods, one shortcut opening an app, the Dock hiding to give code more room, and the ring becoming the app icon. It was rendered from an earlier version (1.3.2) with sample data; it is not a recording of a real Mac.
+An animation with music and captions, no voiceover: the menu bar shows a red 15%, the Energy panel lists the apps using the most power, a forgotten node process is found and ended after a confirmation, four status icons merge into one ring, typing connects AirPods and opens Xcode, Keep Awake keeps the screen on, the Dock hides, ⌘1–⌘3 switch apps, and the ring becomes the app icon. The panels were rendered from FuseBar 1.7.0 with sample data; it is not a recording of a real Mac.
 
 ## Switch Wi-Fi, Bluetooth and sound output from side menus
 

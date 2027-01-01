@@ -12,7 +12,7 @@ FuseBar is a free, native macOS menu bar app that puts system status, app switch
 
 Free and native for macOS 14 or later. No account, ads, subscription, or analytics.
 
-<img src="docs/previews/fusebar-intro.webp" alt="20-second FuseBar intro: a packed menu bar and a Dock that eats the screen, four status icons fuse into one orb, the panel opens, typing a device name connects AirPods, one shortcut opens any app, the Dock hides to give code more room, and the orb becomes the app icon" width="800">
+<img src="docs/previews/fusebar-intro.webp" alt="24-second FuseBar intro: a red 15% battery warning, the Energy panel lists the apps using the most power, a forgotten node process is found and ended, four status icons fuse into one orb, typing connects AirPods and opens Xcode, Keep Awake keeps the screen on, the Dock hides, and the orb becomes the app icon" width="800">
 
 ## Download
 

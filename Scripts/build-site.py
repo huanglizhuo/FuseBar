@@ -42,8 +42,8 @@ FEATURES = [
     "Coding layout with project shortcuts",
 ]
 # Date the intro video was first committed.
-VIDEO_UPLOADED = "2026-12-27T01:43:59+08:00"
-VIDEO_SECONDS = 20
+VIDEO_UPLOADED = "2027-01-01T23:46:55+08:00"
+VIDEO_SECONDS = 24
 # Only "/" redirects, and only on an explicit choice or (with none) a Chinese browser.
 REDIRECT = """  <script>try{var s=localStorage.getItem('fusebar-lang');if(s==='zh'||(!s&&/^zh/i.test(navigator.language)))location.replace('/zh/'+location.search+location.hash)}catch(e){}</script>
 """

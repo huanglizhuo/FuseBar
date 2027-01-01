@@ -793,3 +793,10 @@ Added Applications launcher and Mission Control buttons to the status panel. Ver
 - 响应头符合预期：HTML 每次重新验证，`landing.js?v=` 长期缓存，订阅为 `application/atom+xml`，`llms.txt` 与 `.md` 带 `noindex`，不存在的路径返回 404。以 Googlebot、bingbot、GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 的 UA 请求指南页均为 200（仅模拟 UA）。
 - IndexNow：部署时与同步完成后各提交一次，19 个网址均返回 HTTP 200。
 - Homebrew 7 默认拒绝加载未信任的第三方 tap：`brew tap` 成功，`brew fetch` 被拒绝。两份 README 已补上 `brew trust --cask` 一步；没有在本机执行信任，因此完整的 Homebrew 安装流程仍未验证。
+
+### 2027-01-01 介绍片换成 1.7.0 v3（24 秒）
+
+- 来源：`videos/fusebar-24s-v3`（未纳入 git）用 HyperFrames 0.8.137 渲染，1920×1080、30 fps、24.000 s、720 帧，带配乐。面板由 1.7.0 源码配合示例数据离屏渲染，桌面和窗口是绘制的，不是实机录屏。配乐为 sdacfn 的 “Still”（CC0，https://opengameart.org/content/still）。
+- README：隔帧取 360 帧，缩到 800×450，`img2webp -kmax 1 -sharp_yuv -lossy -q 70 -m 6`，相同帧合并后 351 帧，3,829,544 字节，无限循环、无声。
+- 官网：1280×720 H.264 + AAC，2,257,024 字节，默认静音、可在播放器里打开声音；封面换成片头画面。五种语言的标题和说明同步改写，日、法、西语由模型翻译，未经母语者校对。
+- 检查：浏览器内量了 53 个动作落点，52 个与节拍相差 30 ms 以内，开场变焦约早 87 ms；成片音轨与配乐源文件无偏移；响度 -16.8 LUFS，真峰值 -2.6 dBFS。成片由用户看过并确认。

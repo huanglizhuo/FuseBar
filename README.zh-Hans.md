@@ -10,7 +10,7 @@ FuseBar 是一款免费的原生 macOS 菜单栏应用，把系统状态、应�
 
 免费、原生，支持 macOS 14 及以上版本。无需账号，没有广告、订阅和数据统计。
 
-<img src="docs/previews/fusebar-intro.webp" alt="FuseBar 20 秒介绍片：菜单栏图标挤满、Dock 占掉屏幕，四个状态图标合成一个圆环，点开面板，输入设备名连上 AirPods，一个快捷键打开任意应用，隐藏 Dock 给代码腾出空间，最后圆环变成应用图标" width="800">
+<img src="docs/previews/fusebar-intro.webp" alt="FuseBar 24 秒介绍片：电量只剩 15% 的红色提示，能耗面板列出最耗电的 App，找到并结束忘了关的 node 进程，四个状态图标合成一个圆环，打字连上 AirPods、打开 Xcode，保持唤醒让屏幕常亮，收起 Dock，最后圆环变成应用图标" width="800">
 
 ## 下载
 

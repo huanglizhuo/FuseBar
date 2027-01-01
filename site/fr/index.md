@@ -1,6 +1,6 @@
 Canonical: https://fusebar.clothpath.com/fr/
 
-Mise à jour : 2026-12-31
+Mise à jour : 2027-01-01
 
 # FuseBar, une app gratuite pour la barre des menus du Mac
 
@@ -20,11 +20,11 @@ Version 1.7.0 · publiée le 31 décembre 2026 · [Notes de version](https://fus
 
 Le panneau d’accueil, généré par l’app avec des données d’exemple.
 
-## FuseBar en 20 secondes
+## FuseBar en 24 secondes
 
 [Télécharger la vidéo de présentation (MP4)](https://fusebar.clothpath.com/assets/fusebar-intro.mp4)
 
-Une animation sans son : une barre des menus encombrée et un grand Dock, quatre icônes d’état qui fusionnent en un anneau, le panneau qui s’ouvre, le nom d’un appareil saisi pour connecter des AirPods, un raccourci qui ouvre une app, le Dock qui se masque pour laisser plus de place au code, puis l’anneau qui devient l’icône de l’app. Elle a été générée à partir d’une version antérieure (1.3.2) avec des données d’exemple ; ce n’est pas l’enregistrement d’un vrai Mac.
+Une animation avec musique et sous-titres, sans voix off : la barre des menus affiche 15 % en rouge, le panneau Énergie liste les apps qui consomment le plus, un processus node oublié est repéré puis arrêté après confirmation, quatre icônes d’état fusionnent en un anneau, quelques lettres suffisent pour connecter des AirPods et ouvrir Xcode, l’écran reste allumé, le Dock se masque, ⌘1 à ⌘3 changent d’app, puis l’anneau devient l’icône de l’app. Les panneaux ont été générés à partir de FuseBar 1.7.0 avec des données d’exemple ; ce n’est pas l’enregistrement d’un vrai Mac.
 
 ## Changez de Wi-Fi, d’appareil Bluetooth et de sortie audio depuis les menus latéraux
 

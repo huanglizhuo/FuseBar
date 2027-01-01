@@ -43,4 +43,4 @@ Dark and compact-state previews: [status dark](status-dark-en.png), [battery dar
 
 Store/marketing previews: [status + Wi-Fi](../store-screenshots/01-status.png) · [search + sound](../store-screenshots/02-search.png) · [ring preferences](../store-screenshots/03-preferences.png). Regenerate them with `zsh Scripts/render-store-screenshots.sh`.
 
-Intro film: [fusebar-intro.webp](fusebar-intro.webp) is an older preview from FuseBar 1.3.2 renders (not re-rendered in this UI pass).
+Intro film: [fusebar-intro.webp](fusebar-intro.webp) shows panels rendered from FuseBar 1.7.0 source with sample data; it is not a screen recording.
